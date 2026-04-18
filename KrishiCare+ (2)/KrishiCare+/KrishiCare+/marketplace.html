@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KrishiCare+ | Marketplace</title>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --text:#e8eefc;
+      --muted:#a9b5d1;
+      --border:rgba(255,255,255,.10);
+      --shadow: 0 20px 60px rgba(0,0,0,.45);
+      --radius: 18px;
+      --primary:#22c55e;
+      --primary2:#16a34a;
+    }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+      color:var(--text);
+      padding:24px;
+      background: linear-gradient(180deg, #070b14, var(--bg));
+      position:relative;
+      overflow-x:hidden;
+    }
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      background-image:
+        radial-gradient(1200px 700px at 20% 10%, rgba(34,197,94,.22), transparent 60%),
+        radial-gradient(1000px 600px at 85% 30%, rgba(59,130,246,.20), transparent 55%),
+        linear-gradient(180deg, #070b14, var(--bg));
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      filter: saturate(1.05) contrast(1.05);
+      transform: scale(1.02);
+      z-index:-2;
+    }
+    body::after{
+      content:"";
+      position:fixed;
+      inset:0;
+      background:
+        radial-gradient(1000px 600px at 20% 10%, rgba(34,197,94,.20), transparent 60%),
+        radial-gradient(900px 500px at 85% 30%, rgba(59,130,246,.18), transparent 55%),
+        linear-gradient(180deg, rgba(7,11,20,.86), rgba(11,18,32,.96));
+      z-index:-1;
+    }
+    .wrap{
+      max-width: 980px;
+      margin: 0 auto;
+      display:grid;
+      gap:16px;
+    }
+    .top{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+    .top a{
+      color:#b9d7ff;
+      text-decoration:none;
+      font-size:14px;
+    }
+    .top a:hover{ text-decoration:underline; }
+    .panel{
+      border:1px solid var(--border);
+      background: rgba(15,27,46,.78);
+      backdrop-filter: blur(12px);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:24px;
+    }
+    h1{ margin:0; font-size:24px; letter-spacing:.2px; }
+    p{ margin:10px 0 0; color: var(--muted); font-size:14px; line-height:1.5; }
+    .form-grid{
+      display:grid;
+      gap:14px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .field{
+      width:100%;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.04);
+      color:var(--text);
+      padding:14px 12px;
+      border-radius:14px;
+      outline:none;
+      transition: box-shadow .15s ease, border-color .15s ease;
+    }
+    .field:focus{
+      border-color: rgba(34,197,94,.45);
+      box-shadow: 0 0 0 4px rgba(34,197,94,.12);
+    }
+    label{ display:block; margin-bottom:6px; font-size:13px; color:var(--muted); }
+    .full-width{ grid-column: span 2; }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      border:none;
+      cursor:pointer;
+      background: linear-gradient(135deg, var(--primary), var(--primary2));
+      color:#05210f;
+      font-weight:800;
+      padding:14px 18px;
+      border-radius:14px;
+      transition: transform .08s ease, filter .15s ease;
+    }
+    .btn:hover{ filter: brightness(1.03); }
+    .btn:active{ transform: translateY(1px); }
+    .result{
+      margin-top:20px;
+      padding:20px;
+      background: rgba(255,255,255,.05);
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.08);
+    }
+    .result h2{ margin:0 0 12px; font-size:20px; }
+    .result p{ margin:10px 0; }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding:6px 12px;
+      border-radius:999px;
+      background: rgba(34,197,94,.14);
+      color:#dfffe9;
+      font-size:13px;
+      border:1px solid rgba(255,255,255,.10);
+    }
+    .lang-bar{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-bottom:18px;
+    }
+    .lang-bar .lang-label{
+      white-space:nowrap;
+      color: var(--muted);
+      font-size:14px;
+    }
+@media (max-width: 720px){
+      .form-grid{ grid-template-columns: 1fr; }
+      .full-width{ grid-column: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">    <div class="lang-bar">
+      <label for="langSelect" class="lang-label" data-i18n="common_language">Language</label>
+      <select id="langSelect" class="field" aria-label="Select language"></select>
+    </div>
+
+      <a href="./dashboard.html">← Dashboard</a>
+      <div style="text-align: center;">
+        <img src="bg4.jpg" alt="Marketplace Logo" class="logo" style="width: 50px; height: 50px; border-radius: 10px; margin-bottom: 10px;">
+        <h1>Marketplace Pricing</h1>
+      </div>
+    </div>
+
+    <section class="panel">
+      <p>Enter your produce details and location to get a real-world market recommendation for selling your crop.</p>
+
+      <form id="marketplaceForm">
+        <div class="form-grid">
+          <div>
+            <label for="product">Product</label>
+            <select id="product" class="field" required>
+              <option value="">Select product</option>
+              <option value="wheat">Wheat</option>
+              <option value="rice">Rice</option>
+              <option value="onion">Onion</option>
+              <option value="tomato">Tomato</option>
+              <option value="potato">Potato</option>
+              <option value="banana">Banana</option>
+              <option value="mango">Mango</option>
+            </select>
+          </div>
+          <div>
+            <label for="quantity">Quantity (kg)</label>
+            <input id="quantity" class="field" type="number" min="1" step="1" placeholder="e.g., 500" required />
+          </div>
+          <div>
+            <label for="quality">Quality Grade</label>
+            <select id="quality" class="field" required>
+              <option value="">Select grade</option>
+              <option value="a">A (Premium)</option>
+              <option value="b">B (Standard)</option>
+              <option value="c">C (Low quality)</option>
+            </select>
+          </div>
+          <div>
+            <label for="location">Market location</label>
+            <input id="location" class="field" type="text" placeholder="e.g., Punjab" required />
+          </div>
+          <div class="full-width">
+            <label for="sellMode">Preferred sell mode</label>
+            <select id="sellMode" class="field" required>
+              <option value="">Select mode</option>
+              <option value="wholesale">Wholesale buyer</option>
+              <option value="retail">Retail outlet</option>
+              <option value="direct">Direct consumer sales</option>
+              <option value="export">Export channel</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn" type="submit">Get Recommendation</button>
+      </form>
+
+      <div id="result" class="result" style="display:none;"></div>
+    </section>
+  </div>
+
+  <script src="./i18n.js"></script>
+  <script>
+    const form = document.getElementById('marketplaceForm');
+    const resultDiv = document.getElementById('result');
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      const product = document.getElementById('product').value;
+      const quantity = Number(document.getElementById('quantity').value);
+      const quality = document.getElementById('quality').value;
+      const locationInput = document.getElementById('location').value.trim();
+      const sellMode = document.getElementById('sellMode').value;
+
+      if (!product || !quantity || !quality || !locationInput || !sellMode) {
+        alert('Please fill in every field before getting the recommendation.');
+        return;
+      }
+
+      try {
+        const response = await fetch('/api/marketplace', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            product,
+            quantity,
+            quality,
+            location: locationInput,
+            sellMode: sellMode
+          })
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.message || 'Unable to get marketplace recommendation.');
+
+        resultDiv.innerHTML = `
+          <h2>Recommendation</h2>
+          <p><span class="badge">${data.product.charAt(0).toUpperCase() + data.product.slice(1)}</span> <span class="badge">${data.quality.toUpperCase()} grade</span> <span class="badge">${data.location.charAt(0).toUpperCase() + data.location.slice(1)}</span></p>
+          <p><strong>Recommended price:</strong> ₹${data.recommendedPrice} per quintal</p>
+          <p><strong>Quantity:</strong> ${data.quantity} kg</p>
+          <p><strong>Estimated revenue:</strong> ₹${data.estimatedRevenue}</p>
+          <p><strong>Best selling channel:</strong> ${data.sellMode.charAt(0).toUpperCase() + data.sellMode.slice(1)}</p>
+          <p><strong>Market advice:</strong> ${data.recommendation}</p>
+          <p><small>Updated on ${new Date().toLocaleString()}</small></p>
+        `;
+        resultDiv.style.display = 'block';
+      } catch (error) {
+        resultDiv.innerHTML = `<h2>Error</h2><p>${error.message}</p>`;
+        resultDiv.style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>

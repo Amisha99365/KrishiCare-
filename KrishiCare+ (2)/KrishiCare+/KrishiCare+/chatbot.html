@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KrishiCare+ | Chatbot</title>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --panel:#111827;
+      --text:#e8eefc;
+      --muted:#a9b5d1;
+      --border:rgba(255,255,255,.12);
+      --primary:#22c55e;
+      --primary2:#16a34a;
+      --shadow: 0 18px 40px rgba(0,0,0,.4);
+      --radius: 20px;
+    }
+    *{ box-sizing:border-box; }
+    body{ margin:0; min-height:100vh; color:var(--text); background: linear-gradient(180deg, #020617 0%, #081426 100%); font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif; }
+    .wrap{ max-width: 920px; margin: 0 auto; padding: 20px; display:grid; gap:18px; }
+    .top{ display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+        .lang-bar{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:10px;
+    }
+    .lang-bar .lang-label{
+      white-space:nowrap;
+      color: var(--muted);
+      font-size:14px;
+    }
+.top h1{ margin:0; font-size:26px; letter-spacing:.2px; }
+    .top a{ color:#b9d7ff; text-decoration:none; font-size:14px; }
+    .top a:hover{text-decoration:underline;}
+    .panel{ background: rgba(10,18,36,.92); border:1px solid rgba(255,255,255,.08); border-radius: var(--radius); box-shadow: var(--shadow); overflow:hidden; }
+    .panel-header{ padding:22px 24px 10px; display:flex; justify-content:space-between; align-items:center; gap:12px; }
+    .panel-header h2{ margin:0; font-size:20px; }
+    .panel-header select{ border:1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.05); color:var(--text); padding:10px 12px; border-radius:14px; outline:none; }
+    .chat-window{ max-height:560px; overflow:auto; padding:0 24px 24px; display:grid; gap:14px; }
+    .message{ display:grid; gap:8px; max-width:82%; }
+    .message.user{ justify-self:end; text-align:right; }
+    .message.bot{ justify-self:start; text-align:left; }
+    .bubble{ padding:14px 16px; border-radius:18px; line-height:1.5; word-break: break-word; }
+    .message.user .bubble{ background: linear-gradient(135deg, rgba(34,197,94,.15), rgba(34,197,94,.25)); border:1px solid rgba(34,197,94,.30); color:#e7ffe8; }
+    .message.bot .bubble{ background: rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); }
+    .meta{ font-size:12px; color:var(--muted); }
+    .input-area{ padding:20px 24px 24px; display:grid; gap:12px; }
+    .input-row{ display:grid; gap:12px; grid-template-columns: 1fr auto; }
+    .input-row input{ width:100%; border:1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.05); color:var(--text); padding:14px 16px; border-radius:14px; outline:none; }
+    .input-row button{ border:none; background: linear-gradient(135deg, var(--primary), var(--primary2)); color:#05210f; font-weight:700; padding:14px 20px; border-radius:14px; cursor:pointer; transition: transform .08s ease, filter .15s ease; }
+    .input-row button:hover{ filter: brightness(1.03); }
+    .input-row button:active{ transform: translateY(1px); }
+    .hint{ font-size:13px; color:var(--muted); }
+    @media (max-width: 720px){ .panel-header{ flex-direction:column; align-items:flex-start; } .message{ max-width:100%; } .input-row{ grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <img src="bg2.jpg" alt="KrishiCare+ Logo" class="logo" style="width: 50px; height: 50px; border-radius: 10px; margin-bottom: 10px;">
+        <h1>KrishiCare+ Chatbot</h1>
+        <p class="hint">Ask a farming question in English, Hindi, or Hinglish. Say hi, hello, namaste, good morning, good afternoon, or good evening.</p>
+      </div>
+      <a href="./dashboard.html">← Back to Dashboard</a>
+      <div class="lang-bar">
+        <label for="langSelect" class="lang-label" data-i18n="common_language">Language</label>
+        <select id="langSelect" class="field" aria-label="Select language"></select>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <h2>Live Farm Assistant</h2>
+        <select id="languageSelect" aria-label="Response language">
+          <option value="english">English</option>
+          <option value="hinglish">Hinglish</option>
+        </select>
+      </div>
+      <div id="chatWindow" class="chat-window" aria-live="polite"></div>
+      <div class="input-area">
+        <div class="input-row">
+          <input id="userInput" type="text" placeholder="Type your question here..." aria-label="Chat input" />
+          <button id="sendBtn">Send</button>
+        </div>
+        <div class="hint">Example: "Which fertiliser is best for wheat?" or "Pani kab dena hai?"</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./i18n.js"></script>
+  <script>
+    const chatWindow = document.getElementById('chatWindow');
+    const userInput = document.getElementById('userInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const languageSelect = document.getElementById('languageSelect');
+
+    const greetings = ['hi', 'hello', 'hey', 'namaste', 'good morning', 'good afternoon', 'good evening'];
+    const greetingReplies = {
+      english: {
+        hi: 'Hello! How can I help with your farming question today?',
+        namaste: 'Namaste! How can I assist you with farming?',
+        default: 'Hello farmer! Ask me anything about agriculture.'
+      },
+      hinglish: {
+        hi: 'Hello! Kaise madad kar sakta hoon aapki kheti mein?',
+        namaste: 'Namaste! Aapke kheti ke sawalon mein madad karoon?',
+        default: 'Hello kisan bhai, aap agriculture ke sawaal pooch sakte hain.'
+      }
+    };
+
+    const categoryRules = [
+      { name: 'fertilizer', keywords: ['fertilizer', 'fertiliser', 'khad', 'manure', 'nitrogen', 'phosphorus', 'potash', 'npk'], responseKey: 'fertilizer' },
+      { name: 'irrigation', keywords: ['water', 'pani', 'irrigation', 'drip', 'sprinkler', 'sow', 'sow', 'rain', 'watering'], responseKey: 'irrigation' },
+      { name: 'pest', keywords: ['pest', 'keet', 'insect', 'pesticide', 'disease', 'fungus', 'maggot', 'aphid', 'borer', 'worm'], responseKey: 'pest' },
+      { name: 'crop', keywords: ['wheat', 'rice', 'maize', 'corn', 'cotton', 'sugarcane', 'mango', 'banana', 'vegetable', 'onion', 'tomato', 'potato', 'pulse'], responseKey: 'crop' },
+      { name: 'soil', keywords: ['soil', 'mitti', 'ph', 'moisture', 'nitrogen', 'phosphorus', 'potassium', 'organic'], responseKey: 'soil' },
+      { name: 'harvest', keywords: ['harvest', 'katayi', 'cut', 'maturity', 'bhusa', 'yield', 'productivity'], responseKey: 'harvest' },
+      { name: 'market', keywords: ['market', 'price', 'bazaar', 'daam', 'sell', 'purchase', 'mandi', 'rate'], responseKey: 'market' },
+      { name: 'weather', keywords: ['weather', 'mausam', 'temperature', 'heat', 'cold', 'rain', 'storm', 'hail', 'humidity'], responseKey: 'weather' },
+      { name: 'seed', keywords: ['seed', 'beeja', 'variety', 'hybrid', 'sowing', 'planting', 'seeding'], responseKey: 'seed' },
+      { name: 'storage', keywords: ['storage', 'bhandaran', 'cold storage', 'preserve', 'shelf life', 'store'], responseKey: 'storage' },
+      { name: 'organic', keywords: ['organic', 'bio', 'natural', 'vermicompost', 'cow dung', 'gypsum'], responseKey: 'organic' },
+      { name: 'livestock', keywords: ['cow', 'buffalo', 'goat', 'poultry', 'animal', 'dairy'], responseKey: 'livestock' }
+    ];
+
+    const responses = {
+      english: {
+        fertilizer: 'For fertilizer, use NPK based on crop need: nitrogen for leafy growth, phosphorus for roots, and potassium for grain and fruit. Apply according to soil test recommendations.',
+        irrigation: 'Irrigate based on crop stage and soil moisture. Use drip irrigation for water efficiency and avoid overwatering to reduce root rot risk.',
+        pest: 'For pests and diseases, first identify the problem. Use targeted pesticide treatment, neem oil, or biocontrol, and practice crop rotation.',
+        crop: 'Select crop varieties suited to your region. Choose high-yield seeds and follow recommended spacing, fertilization, and irrigation.',
+        soil: 'Soil health depends on pH, nutrients, and texture. Test your soil and add lime for acidity or gypsum for alkalinity and balance N-P-K nutrients.',
+        harvest: 'Harvest when the crop reaches maturity and moisture levels are appropriate. Dry and store produce properly to preserve quality.',
+        market: 'For market price, sell when demand is high and quality is good. Check local mandi rates and consider wholesale or direct sales depending on volume.',
+        weather: 'Monitor weather forecasts closely. Delay spraying before rain and avoid transplanting during extreme heat or cold.',
+        seed: 'Choose certified seeds of the right variety for your climate and soil. Use quality seed treatment before sowing.',
+        storage: 'Store crops in dry, cool, and ventilated conditions. Use good packaging and protect from pests, moisture, and heat.',
+        organic: 'Organic farming uses compost, vermicompost, and natural pest control. Maintain soil fertility with green manure and organics.',
+        livestock: 'Manage livestock with clean housing, balanced feed, and regular vaccinations. Keep water and bedding clean.'
+      },
+      hinglish: {
+        fertilizer: 'Khad ka istemal crop ke hisaab se karein. Nitrogen patton ke liye, phosphorus jad ke liye aur potassium phal aur dane ke liye. Soil test ke hisaab se apply karein.',
+        irrigation: 'Paani dene ka samay crop stage aur mitti ke moisture par nirbhar karta hai. Drip irrigation water bachata hai aur overwatering se bachaata hai.',
+        pest: 'Pest ya disease pehle pehchaan karein. Targeted pesticide, neem oil ya biocontrol ka istemal karein, aur crop rotation karein.',
+        crop: 'Apne kshetra ke liye sahi crop variety chunein. High-yield beej lein aur sahi distance, khad aur paani ka dhyaan rakhein.',
+        soil: 'Mitti ki sehat pH, nutrients aur texture par depend karti hai. Soil test karein aur acidity mein lime, alkalinity mein gypsum use karein.',
+        harvest: 'Kheti tab katni chahiye jab crop mature ho aur moisture sahi ho. Achhi tarah sukhayein aur store karein taaki quality bani rahe.',
+        market: 'Bazar daam check karein. Jab demand achhi ho aur quality acchi ho tab bechna behtar hai. Wholesale ya direct sale crop quantity ke hisaab se chunen.',
+        weather: 'Mausam ka forecast dekhte rahen. Baarish se pehle spray na karein aur tez garmi ya thand mein transplanting se bachen.',
+        seed: 'Certified seed lein jo aapke climate aur mitti ke liye ho. Beej boyaane se pehle seed treatment zaroor karein.',
+        storage: 'Fasal ko dry, thanda aur hawa daar jagah par rakhein. Pest, moisture aur garmi se bachayein.',
+        organic: 'Organic kheti mein compost, vermicompost aur natural pest control use hota hai. Green manure aur organic matter se mitti ki fertility badhayein.',
+        livestock: 'Livestock ko saaf awaas, balanced chara aur tikaav se manage karein. Pani aur bedding saaf rakhein.'
+      }
+    };
+
+    const faqTemplates = [
+      'How to', 'How do I', 'How can I', 'What is the best way to', 'When should I', 'Which is the best', 'Why is', 'What causes', 'How much', 'Do I need', 'Can I', 'Should I',
+      'What should I do if', 'Which type of', 'How often should I', 'What fertilizer should I use for', 'What is the ideal', 'How to protect', 'How to control', 'How to improve',
+      'What is the right time for', 'Which crop is best for', 'How to increase yield of', 'How to store', 'How to sell', 'What is the market price of', 'How to treat',
+      'How to prepare land for', 'When to irrigate', 'How to identify', 'How to manage', 'What precautions to take for', 'What is the recommended dose of', 'How much water for', 'When to sow',
+      'How to prepare nursery for', 'What are symptoms of', 'How to prevent', 'How to reduce', 'What are common pests of', 'How to improve soil for', 'Which irrigation method is best for',
+      'What are signs of', 'How to check', 'How to increase resistance against', 'What is the difference between', 'How to choose', 'How to plan', 'What documents are required for',
+      'How to apply for', 'What government schemes support', 'What is the benefit of', 'How to maintain', 'How to store seed for', 'How to detect', 'What is the safest pesticide for',
+      'How to estimate cost of', 'How to protect crop from', 'What should I do before', 'How to maintain crop health during', 'How to manage weeds in', 'What is the harvest window for',
+      'How to dry', 'When to apply', 'How to enrich soil with', 'What is the best practice for', 'How to monitor', 'How to improve drainage for', 'What is the ideal spacing for',
+      'How to time', 'How to respond to', 'How to choose seed variety for', 'How to conserve', 'How to interpret soil test for', 'How to store vegetables after', 'How to prepare crop for',
+      'What rotation works with', 'How to increase organic matter in', 'How to reduce labor cost for', 'How to forecast market for', 'How to protect harvest from', 'How to reduce post-harvest losses for'
+    ];
+
+    const faqTopics = [
+      'wheat', 'rice', 'maize', 'corn', 'cotton', 'sugarcane', 'pulses', 'oilseeds', 'vegetables', 'fruits', 'mango', 'banana', 'onion', 'tomato', 'potato', 'chillies',
+      'groundnut', 'mustard', 'soybean', 'sunflower', 'barley', 'sugar beet', 'paddy', 'hybrid seeds', 'organic manure', 'vermicompost', 'compost', 'cow dung', 'soil pH',
+      'soil moisture', 'nitrogen', 'phosphorus', 'potassium', 'soil fertility', 'drip irrigation', 'sprinkler irrigation', 'rainwater harvesting', 'pest control',
+      'disease management', 'fungal infection', 'bacterial wilt', 'viral disease', 'insect pest', 'aphids', 'borers', 'armyworm', 'stem borer', 'whitefly', 'thrips', 'blast',
+      'late blight', 'leaf spot', 'powdery mildew', 'rust', 'storage pest', 'cold storage', 'warehousing', 'market price', 'mandi rate', 'government subsidy', 'crop insurance',
+      'harvest timing', 'seed treatment', 'nursery management', 'crop rotation', 'weed management', 'mulch', 'green manure', 'cover crop', 'post-harvest loss', 'food safety',
+      'irrigation scheduling', 'fertilizer application', 'soil test', 'land preparation', 'nursery bed', 'transplanting', 'fertilization schedule', 'pest scouting', 'yield estimation',
+      'market demand', 'farm mechanization', 'tractor', 'water management', 'climate change', 'weather forecast', 'farm labour', 'financial planning', 'seed variety',
+      'harvest method', 'seed germination', 'crop health', 'seed storage'
+    ];
+
+    const faqQuestions = faqTemplates.flatMap(template => faqTopics.map(topic => `${template} ${topic}?`));
+
+    // Group questions by category for better organization
+    const categorizedQuestions = {
+      soil: faqQuestions.filter(q => q.toLowerCase().includes('soil') || q.toLowerCase().includes('ph') || q.toLowerCase().includes('moisture') || q.toLowerCase().includes('nitrogen') || q.toLowerCase().includes('phosphorus') || q.toLowerCase().includes('potassium') || q.toLowerCase().includes('organic')),
+      fertilizer: faqQuestions.filter(q => q.toLowerCase().includes('fertilizer') || q.toLowerCase().includes('khad') || q.toLowerCase().includes('manure') || q.toLowerCase().includes('nitrogen') || q.toLowerCase().includes('phosphorus') || q.toLowerCase().includes('potash') || q.toLowerCase().includes('npk') || q.toLowerCase().includes('organic')),
+      irrigation: faqQuestions.filter(q => q.toLowerCase().includes('water') || q.toLowerCase().includes('pani') || q.toLowerCase().includes('irrigation') || q.toLowerCase().includes('drip') || q.toLowerCase().includes('sprinkler') || q.toLowerCase().includes('rain') || q.toLowerCase().includes('watering')),
+      pest: faqQuestions.filter(q => q.toLowerCase().includes('pest') || q.toLowerCase().includes('keet') || q.toLowerCase().includes('insect') || q.toLowerCase().includes('pesticide') || q.toLowerCase().includes('disease') || q.toLowerCase().includes('fungus') || q.toLowerCase().includes('aphid') || q.toLowerCase().includes('borer') || q.toLowerCase().includes('worm') || q.toLowerCase().includes('blast') || q.toLowerCase().includes('blight') || q.toLowerCase().includes('mildew') || q.toLowerCase().includes('rust')),
+      crop: faqQuestions.filter(q => q.toLowerCase().includes('wheat') || q.toLowerCase().includes('rice') || q.toLowerCase().includes('maize') || q.toLowerCase().includes('corn') || q.toLowerCase().includes('cotton') || q.toLowerCase().includes('sugarcane') || q.toLowerCase().includes('mango') || q.toLowerCase().includes('banana') || q.toLowerCase().includes('vegetable') || q.toLowerCase().includes('onion') || q.toLowerCase().includes('tomato') || q.toLowerCase().includes('potato') || q.toLowerCase().includes('pulse') || q.toLowerCase().includes('seed') || q.toLowerCase().includes('variety') || q.toLowerCase().includes('hybrid') || q.toLowerCase().includes('sowing') || q.toLowerCase().includes('planting')),
+      harvest: faqQuestions.filter(q => q.toLowerCase().includes('harvest') || q.toLowerCase().includes('katayi') || q.toLowerCase().includes('cut') || q.toLowerCase().includes('maturity') || q.toLowerCase().includes('bhusa') || q.toLowerCase().includes('yield') || q.toLowerCase().includes('productivity') || q.toLowerCase().includes('storage') || q.toLowerCase().includes('bhandaran') || q.toLowerCase().includes('preserve') || q.toLowerCase().includes('shelf life') || q.toLowerCase().includes('store')),
+      market: faqQuestions.filter(q => q.toLowerCase().includes('market') || q.toLowerCase().includes('price') || q.toLowerCase().includes('bazaar') || q.toLowerCase().includes('daam') || q.toLowerCase().includes('sell') || q.toLowerCase().includes('purchase') || q.toLowerCase().includes('mandi') || q.toLowerCase().includes('rate')),
+      weather: faqQuestions.filter(q => q.toLowerCase().includes('weather') || q.toLowerCase().includes('mausam') || q.toLowerCase().includes('temperature') || q.toLowerCase().includes('heat') || q.toLowerCase().includes('cold') || q.toLowerCase().includes('rain') || q.toLowerCase().includes('storm') || q.toLowerCase().includes('hail') || q.toLowerCase().includes('humidity')),
+      livestock: faqQuestions.filter(q => q.toLowerCase().includes('cow') || q.toLowerCase().includes('buffalo') || q.toLowerCase().includes('goat') || q.toLowerCase().includes('poultry') || q.toLowerCase().includes('animal') || q.toLowerCase().includes('dairy')),
+      general: faqQuestions.filter(q => !q.toLowerCase().includes('soil') && !q.toLowerCase().includes('fertilizer') && !q.toLowerCase().includes('khad') && !q.toLowerCase().includes('water') && !q.toLowerCase().includes('pani') && !q.toLowerCase().includes('irrigation') && !q.toLowerCase().includes('pest') && !q.toLowerCase().includes('keet') && !q.toLowerCase().includes('disease') && !q.toLowerCase().includes('wheat') && !q.toLowerCase().includes('rice') && !q.toLowerCase().includes('maize') && !q.toLowerCase().includes('harvest') && !q.toLowerCase().includes('market') && !q.toLowerCase().includes('weather') && !q.toLowerCase().includes('mausam') && !q.toLowerCase().includes('cow') && !q.toLowerCase().includes('buffalo') && !q.toLowerCase().includes('animal'))
+    };
+
+    function isGreeting(text) {
+      const lower = text.toLowerCase();
+      return greetings.find(g => lower.includes(g));
+    }
+
+    function detectLanguage(text) {
+      const hindiWords = ['namaste', 'dhanyavaad', 'shukriya', 'paani', 'mitti', 'khet', 'kisan', 'bhai', 'shayad', 'kab', 'kaise', 'beej', 'kharif', 'rabi'];
+      const lower = text.toLowerCase();
+      if (hindiWords.some(word => lower.includes(word))) return 'hinglish';
+      return languageSelect.value;
+    }
+
+    function matchCategory(text) {
+      const lower = text.toLowerCase();
+      return categoryRules.find(rule => rule.keywords.some(keyword => lower.includes(keyword)));
+    }
+
+    function replyText(userText, lang) {
+      const greeting = isGreeting(userText);
+      if (greeting) {
+        const normalized = greeting.includes('namaste') ? 'namaste' : greeting.includes('good morning') ? 'good morning' : greeting.includes('good afternoon') ? 'good afternoon' : greeting.includes('good evening') ? 'good evening' : greeting.includes('hi') ? 'hi' : greeting.includes('hello') ? 'hi' : 'default';
+        const reply = greetingReplies[lang][normalized] || greetingReplies[lang].default;
+        return reply;
+      }
+
+      const category = matchCategory(userText);
+      if (category) {
+        const response = responses[lang][category.responseKey];
+        return response || (lang === 'hinglish' ? 'Yeh sawal kheti se juda hai. Main aapki madad karta hoon.' : 'This is an agriculture question. I can help.');
+      }
+
+      const isAgriculture = faqQuestions.some(q => userText.toLowerCase().includes(q.replace(/[?]/g, '').toLowerCase()));
+      if (isAgriculture) {
+        const category2 = matchCategory(userText) || { responseKey: 'crop' };
+        return responses[lang][category2.responseKey];
+      }
+
+      return lang === 'hinglish'
+        ? 'Yeh invalid question hai. Main sirf agriculture se sambandhit sawalon ka jawab de sakta hoon.'
+        : 'Invalid question. I can answer only agriculture-related questions.';
+    }
+
+    function appendMessage(text, sender) {
+      const message = document.createElement('div');
+      message.className = `message ${sender}`;
+      message.innerHTML = `<div class="bubble">${text}</div>`;
+      chatWindow.appendChild(message);
+      chatWindow.scrollTop = chatWindow.scrollHeight;
+    }
+
+    async function sendMessage() {
+      const text = userInput.value.trim();
+      if (!text) return;
+      await appendMessage(text, 'user');
+      userInput.value = '';
+      const language = languageSelect.value || 'english';
+
+      try {
+        const response = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text, language })
+        });
+
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.message || 'Chatbot service unavailable.');
+        await appendMessage(data.text, 'bot');
+      } catch (error) {
+        await appendMessage('Unable to connect to the chatbot service. Please try again later.', 'bot');
+        console.error(error);
+      }
+    }
+
+    sendBtn.addEventListener('click', sendMessage);
+    userInput.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        sendMessage();
+      }
+    });
+
+    appendMessage('Welcome to KrishiCare+ chatbot. Ask an agriculture question or say hello.', 'bot');
+  </script>
+</body>
+</html>

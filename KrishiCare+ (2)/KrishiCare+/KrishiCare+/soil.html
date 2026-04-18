@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KrishiCare+ | Soil Health</title>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --text:#e8eefc;
+      --muted:#a9b5d1;
+      --border:rgba(255,255,255,.10);
+      --shadow: 0 20px 60px rgba(0,0,0,.45);
+      --radius: 18px;
+      --primary:#22c55e;
+      --primary2:#16a34a;
+    }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+      color:var(--text);
+      padding:24px;
+      background: linear-gradient(180deg, #070b14, var(--bg));
+      position:relative;
+      overflow-x:hidden;
+    }
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      background-image:
+        radial-gradient(1200px 700px at 20% 10%, rgba(34,197,94,.22), transparent 60%),
+        radial-gradient(1000px 600px at 85% 30%, rgba(59,130,246,.20), transparent 55%),
+        linear-gradient(180deg, #070b14, var(--bg));
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      filter: saturate(1.05) contrast(1.05);
+      transform: scale(1.02);
+      z-index:-2;
+    }
+    body::after{
+      content:"";
+      position:fixed;
+      inset:0;
+      background:
+        radial-gradient(1000px 600px at 20% 10%, rgba(34,197,94,.20), transparent 60%),
+        radial-gradient(900px 500px at 85% 30%, rgba(59,130,246,.18), transparent 55%),
+        linear-gradient(180deg, rgba(7,11,20,.82), rgba(11,18,32,.90));
+      z-index:-1;
+    }
+    .wrap{
+      max-width: 840px;
+      margin: 0 auto;
+      display:grid;
+      gap:16px;
+    }
+    .top{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+    .top a{
+      color:#b9d7ff;
+      text-decoration:none;
+      font-size:14px;
+    }
+    .top a:hover{ text-decoration:underline; }
+    .panel{
+      border:1px solid var(--border);
+      background: rgba(15,27,46,.75);
+      backdrop-filter: blur(12px);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:24px;
+    }
+    h1{ margin:0; font-size:26px; letter-spacing:.2px; }
+    p{ margin:10px 0 0; color: var(--muted); font-size:14px; line-height:1.6; }
+    .form-grid{
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap:16px;
+      margin-top:20px;
+    }
+    label{
+      display:block;
+      font-size:13px;
+      color:var(--muted);
+      margin-bottom:8px;
+    }
+    .field{
+      width:100%;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.04);
+      color:var(--text);
+      padding:14px 12px;
+      border-radius:14px;
+      outline:none;
+      transition: box-shadow .15s ease, border-color .15s ease;
+    }
+    .field:focus{
+      border-color: rgba(34,197,94,.45);
+      box-shadow: 0 0 0 4px rgba(34,197,94,.12);
+    }
+    .full-width{ grid-column: span 2; }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      width:100%;
+      gap:10px;
+      border:none;
+      cursor:pointer;
+      background: linear-gradient(135deg, var(--primary), var(--primary2));
+      color:#05210f;
+      font-weight:800;
+      padding:14px 18px;
+      border-radius:14px;
+      transition: transform .08s ease, filter .15s ease;
+      margin-top:10px;
+    }
+    .btn:hover{ filter: brightness(1.03); }
+    .btn:active{ transform: translateY(1px); }
+    .result{
+      margin-top:24px;
+      padding:22px;
+      background: rgba(255,255,255,.05);
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.08);
+    }
+    .result h2{ margin:0 0 14px; font-size:20px; }
+    .result p{ margin:10px 0; }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      padding:6px 12px;
+      border-radius:999px;
+      background: rgba(34,197,94,.14);
+      color:#dfffe9;
+      font-size:13px;
+      border:1px solid rgba(255,255,255,.10);
+    }
+        .lang-bar{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-bottom:18px;
+    }
+    .lang-bar .lang-label{
+      white-space:nowrap;
+      color: var(--muted);
+      font-size:14px;
+    }
+@media (max-width:720px){
+      .form-grid{ grid-template-columns: 1fr; }
+      .full-width{ grid-column:auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a href="./dashboard.html">← Dashboard</a>
+      <div style="text-align: center;">
+    <div class="lang-bar">
+      <label for="langSelect" class="lang-label" data-i18n="common_language">Language</label>
+      <select id="langSelect" class="field" aria-label="Select language"></select>
+    </div>
+        <img src="bg6.jpg" alt="Soil Health Logo" class="logo" style="width: 50px; height: 50px; border-radius: 10px; margin-bottom: 10px;">
+        <h1>Soil Health Analyzer</h1>
+      </div>
+    </div>
+
+    <section class="panel">
+      <p>Enter your soil test values to get a real-time recommendation for soil amendments and crop suitability.</p>
+
+      <form id="soilForm">
+        <div class="form-grid">
+          <div>
+            <label for="ph">Soil pH</label>
+            <input id="ph" class="field" type="number" step="0.1" min="3.5" max="9.0" placeholder="e.g., 6.5" required />
+          </div>
+          <div>
+            <label for="moisture">Soil Moisture (%)</label>
+            <input id="moisture" class="field" type="number" step="1" min="0" max="100" placeholder="e.g., 30" required />
+          </div>
+          <div>
+            <label for="nitrogen">Nitrogen (N) ppm</label>
+            <input id="nitrogen" class="field" type="number" step="1" min="0" placeholder="e.g., 180" required />
+          </div>
+          <div>
+            <label for="phosphorus">Phosphorus (P) ppm</label>
+            <input id="phosphorus" class="field" type="number" step="1" min="0" placeholder="e.g., 45" required />
+          </div>
+          <div>
+            <label for="potassium">Potassium (K) ppm</label>
+            <input id="potassium" class="field" type="number" step="1" min="0" placeholder="e.g., 210" required />
+          </div>
+          <div>
+            <label for="cropType">Desired crop</label>
+            <select id="cropType" class="field" required>
+              <option value="">Select crop</option>
+              <option value="wheat">Wheat</option>
+              <option value="rice">Rice</option>
+              <option value="maize">Maize</option>
+              <option value="cotton">Cotton</option>
+              <option value="sugarcane">Sugarcane</option>
+              <option value="vegetables">Vegetables</option>
+              <option value="barley">Barley</option>
+              <option value="oats">Oats</option>
+              <option value="soybean">Soybean</option>
+              <option value="potato">Potato</option>
+              <option value="tomato">Tomato</option>
+              <option value="onion">Onion</option>
+              <option value="pulses">Pulses</option>
+              <option value="fruits">Fruits</option>
+              <option value="millet">Millet</option>
+              <option value="sorghum">Sorghum</option>
+              <option value="groundnut">Groundnut</option>
+              <option value="sesame">Sesame</option>
+              <option value="mustard">Mustard</option>
+              <option value="sunflower">Sunflower</option>
+              <option value="chickpea">Chickpea</option>
+              <option value="pigeonpea">Pigeonpea</option>
+              <option value="lentil">Lentil</option>
+              <option value="peas">Peas</option>
+              <option value="beans">Beans</option>
+              <option value="cabbage">Cabbage</option>
+              <option value="cauliflower">Cauliflower</option>
+              <option value="spinach">Spinach</option>
+              <option value="carrot">Carrot</option>
+              <option value="beetroot">Beetroot</option>
+              <option value="garlic">Garlic</option>
+              <option value="ginger">Ginger</option>
+              <option value="turmeric">Turmeric</option>
+              <option value="pepper">Pepper</option>
+              <option value="other">Other (specify below)</option>
+            </select>
+          </div>
+          <div id="customCropDiv" class="full-width" style="display: none;">
+            <label for="customCrop">Specify crop name</label>
+            <input id="customCrop" class="field" type="text" placeholder="Enter crop name" />
+          </div>
+          <div class="full-width">
+            <label for="notes">Additional notes</label>
+            <textarea id="notes" class="field" rows="3" placeholder="Optional: add field conditions, crop stage, or local weather observations."></textarea>
+          </div>
+        </div>
+
+        <button class="btn" type="submit">Analyze Soil</button>
+      </form>
+
+      <div id="result" class="result" style="display:none;"></div>
+      <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:16px;">
+        <button class="btn" id="speakBtn" type="button" style="display:none;">🔊 Speak Result</button>
+        <button class="btn" id="stopBtn" type="button" style="display:none;">■ Stop Reading</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="./i18n.js"></script>
+  <script>
+    const soilForm = document.getElementById('soilForm');
+    const resultDiv = document.getElementById('result');
+    const speakBtn = document.getElementById('speakBtn');
+    const stopBtn = document.getElementById('stopBtn');
+    let lastSoilText = "";
+
+    const cropPreferences = {
+      wheat: { idealPh: [6.0, 7.5], moisture: [20, 40], n: 150, p: 40, k: 150 },
+      rice: { idealPh: [5.5, 6.5], moisture: [35, 60], n: 180, p: 50, k: 180 },
+      maize: { idealPh: [5.8, 7.0], moisture: [25, 45], n: 160, p: 45, k: 160 },
+      cotton: { idealPh: [6.0, 7.5], moisture: [20, 35], n: 120, p: 30, k: 160 },
+      sugarcane: { idealPh: [6.0, 8.0], moisture: [30, 50], n: 200, p: 60, k: 200 },
+      vegetables: { idealPh: [6.0, 7.0], moisture: [25, 45], n: 140, p: 50, k: 140 },
+      barley: { idealPh: [6.0, 7.5], moisture: [20, 40], n: 140, p: 35, k: 140 },
+      oats: { idealPh: [5.5, 7.0], moisture: [25, 45], n: 130, p: 40, k: 130 },
+      soybean: { idealPh: [6.0, 7.0], moisture: [25, 45], n: 160, p: 45, k: 160 },
+      potato: { idealPh: [5.0, 6.5], moisture: [30, 50], n: 150, p: 50, k: 200 },
+      tomato: { idealPh: [6.0, 6.8], moisture: [25, 45], n: 120, p: 40, k: 180 },
+      onion: { idealPh: [6.0, 7.0], moisture: [20, 40], n: 100, p: 30, k: 120 },
+      pulses: { idealPh: [6.0, 7.5], moisture: [20, 40], n: 20, p: 40, k: 20 },
+      fruits: { idealPh: [6.0, 7.0], moisture: [25, 45], n: 100, p: 30, k: 150 },
+      millet: { idealPh: [5.5, 7.0], moisture: [20, 40], n: 80, p: 30, k: 40 },
+      sorghum: { idealPh: [5.5, 7.5], moisture: [20, 40], n: 100, p: 40, k: 50 },
+      groundnut: { idealPh: [6.0, 7.0], moisture: [25, 45], n: 20, p: 40, k: 80 },
+      sesame: { idealPh: [6.0, 7.5], moisture: [20, 40], n: 60, p: 30, k: 40 },
+      mustard: { idealPh: [6.0, 7.5], moisture: [20, 40], n: 120, p: 40, k: 50 },
+      sunflower: { idealPh: [6.0, 7.5], moisture: [25, 45], n: 100, p: 40, k: 150 },
+      chickpea: { idealPh: [6.0, 7.5], moisture: [20, 40], n: 20, p: 40, k: 20 },
+      pigeonpea: { idealPh: [6.0, 7.5], moisture: [20, 40], n: 20, p: 40, k: 20 },
+      lentil: { idealPh: [6.0, 7.5], moisture: [20, 40], n: 20, p: 40, k: 20 },
+      peas: { idealPh: [6.0, 7.0], moisture: [25, 45], n: 20, p: 40, k: 20 },
+      beans: { idealPh: [6.0, 7.0], moisture: [25, 45], n: 20, p: 40, k: 20 },
+      cabbage: { idealPh: [6.0, 7.0], moisture: [30, 50], n: 150, p: 50, k: 200 },
+      cauliflower: { idealPh: [6.0, 7.0], moisture: [30, 50], n: 150, p: 50, k: 200 },
+      spinach: { idealPh: [6.0, 7.5], moisture: [25, 45], n: 120, p: 40, k: 150 },
+      carrot: { idealPh: [6.0, 7.0], moisture: [25, 45], n: 100, p: 40, k: 150 },
+      beetroot: { idealPh: [6.0, 7.0], moisture: [25, 45], n: 100, p: 40, k: 150 },
+      garlic: { idealPh: [6.0, 7.0], moisture: [20, 40], n: 100, p: 40, k: 120 },
+      ginger: { idealPh: [5.5, 6.5], moisture: [30, 50], n: 100, p: 40, k: 150 },
+      turmeric: { idealPh: [5.5, 7.0], moisture: [30, 50], n: 120, p: 40, k: 150 },
+      pepper: { idealPh: [5.5, 6.5], moisture: [25, 45], n: 100, p: 40, k: 150 },
+      other: { idealPh: [6.0, 7.0], moisture: [25, 45], n: 120, p: 40, k: 120 }
+    };
+
+    function evaluateLevel(value, ideal) {
+      if (value < ideal[0]) return 'low';
+      if (value > ideal[1]) return 'high';
+      return 'optimal';
+    }
+
+    function recommendationText(level, nutrient) {
+      if (level === 'low') return `Low ${nutrient}. Apply recommended fertilizer or organic manure.`;
+      if (level === 'high') return `High ${nutrient}. Avoid over-application and monitor plant uptake.`;
+      return `${nutrient} is within the good range.`;
+    }
+
+    const customCropDiv = document.getElementById('customCropDiv');
+    const customCropInput = document.getElementById('customCrop');
+    const cropTypeSelect = document.getElementById('cropType');
+
+    cropTypeSelect.addEventListener('change', function() {
+      if (this.value === 'other') {
+        customCropDiv.style.display = 'block';
+        customCropInput.required = true;
+      } else {
+        customCropDiv.style.display = 'none';
+        customCropInput.required = false;
+      }
+    });
+
+    soilForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      const ph = parseFloat(document.getElementById('ph').value);
+      const moisture = parseInt(document.getElementById('moisture').value, 10);
+      const nitrogen = parseInt(document.getElementById('nitrogen').value, 10);
+      const phosphorus = parseInt(document.getElementById('phosphorus').value, 10);
+      const potassium = parseInt(document.getElementById('potassium').value, 10);
+      let cropType = document.getElementById('cropType').value;
+      const notes = document.getElementById('notes').value.trim();
+
+      if (cropType === 'other') {
+        const customCrop = customCropInput.value.trim();
+        if (!customCrop) {
+          alert('Please specify the crop name.');
+          return;
+        }
+        cropType = customCrop.toLowerCase();
+      }
+
+      if (Number.isNaN(ph) || Number.isNaN(moisture) || Number.isNaN(nitrogen) || Number.isNaN(phosphorus) || Number.isNaN(potassium) || !cropType) {
+        alert('Please enter all required values correctly.');
+        return;
+      }
+
+      try {
+        const response = await fetch('/api/soil', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ph, moisture, nitrogen, phosphorus, potassium, cropType })
+        });
+
+        let data;
+        const contentType = response.headers.get('content-type') || '';
+        if (contentType.includes('application/json')) {
+          data = await response.json();
+        } else {
+          const text = await response.text();
+          throw new Error(text || response.statusText || 'Server returned invalid JSON.');
+        }
+
+        if (!response.ok) throw new Error(data.message || 'Unable to analyze soil.');
+
+        const reportText = `Soil analysis for ${data.cropType.charAt(0).toUpperCase() + data.cropType.slice(1)}: pH ${data.ph.toFixed(1)} (${data.phLevel}), moisture ${data.moisture}% (${data.moistureLevel}), nitrogen ${data.nLevel}, phosphorus ${data.pLevel}, potassium ${data.kLevel}. ${data.recommendation}`;
+        resultDiv.innerHTML = `
+          <h2>Soil Health Report</h2>
+          <p><span class="badge">${data.cropType.charAt(0).toUpperCase() + data.cropType.slice(1)}</span> <span class="badge">pH ${data.ph.toFixed(1)}</span> <span class="badge">Moisture ${data.moisture}%</span></p>
+          <p><strong>pH status:</strong> ${data.phLevel}</p>
+          <p><strong>Moisture status:</strong> ${data.moistureLevel}</p>
+          <p><strong>Nitrogen level:</strong> ${data.nLevel}</p>
+          <p><strong>Phosphorus level:</strong> ${data.pLevel}</p>
+          <p><strong>Potassium level:</strong> ${data.kLevel}</p>
+          <p><strong>Recommendation:</strong> ${data.recommendation}</p>
+          ${notes ? `<p><strong>Farmer notes:</strong> ${notes}</p>` : ''}
+          <p><small>Based on standard crop recommendations and your reported soil values.</small></p>
+        `;
+        lastSoilText = reportText;
+        resultDiv.style.display = 'block';
+        speakBtn.style.display = 'inline-flex';
+        stopBtn.style.display = 'none';
+      } catch (error) {
+        resultDiv.innerHTML = `<h2>Error</h2><p>${error.message}</p>`;
+        resultDiv.style.display = 'block';
+        speakBtn.style.display = 'none';
+        stopBtn.style.display = 'none';
+      }
+    });
+
+    speakBtn.addEventListener('click', () => {
+      if (window.speechSynthesis && window.speechSynthesis.speaking) {
+        stopSpeech();
+      }
+      speakText(lastSoilText);
+    });
+
+    stopBtn.addEventListener('click', stopSpeech);
+
+    function speakText(text) {
+      if (!text) return;
+      if (!window.speechSynthesis) {
+        alert('Speech synthesis is not supported in this browser.');
+        return;
+      }
+      stopSpeech();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-US';
+      utterance.onstart = () => {
+        stopBtn.style.display = 'inline-flex';
+      };
+      utterance.onend = utterance.onerror = () => {
+        stopBtn.style.display = 'none';
+      };
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function stopSpeech() {
+      if (window.speechSynthesis && window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+      }
+      stopBtn.style.display = 'none';
+    }
+  </script>
+</body>
+</html>

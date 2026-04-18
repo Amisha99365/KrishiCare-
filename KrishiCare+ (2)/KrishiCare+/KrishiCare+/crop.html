@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n-title="title_crop">KrishiCare+ | Crop Advisory</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #00d4ff, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.8;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        @media (min-width: 768px) {
+            .main-content {
+                grid-template-columns: 300px 1fr;
+            }
+        }
+
+        .sidebar {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+            height: fit-content;
+        }
+
+        .sidebar h3 {
+            margin-bottom: 15px;
+            color: #00d4ff;
+            font-size: 1.2rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .form-group select,
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #e0e0e0;
+            font-size: 14px;
+        }
+
+        .form-group select:focus,
+        .form-group input:focus {
+            outline: none;
+            border-color: #00d4ff;
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(45deg, #00d4ff, #00ff88);
+            border: none;
+            border-radius: 8px;
+            color: #1a1a2e;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 16px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 212, 255, 0.4);
+        }
+
+        .content-area {
+            display: grid;
+            gap: 20px;
+        }
+
+        .info-panel {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .info-panel h3 {
+            color: #00d4ff;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 15px;
+            border-left: 4px solid #00d4ff;
+        }
+
+        .info-card h4 {
+            color: #00ff88;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .info-card p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .pest-alert {
+            background: linear-gradient(45deg, #ff6b6b, #ffa500);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .pest-alert h4 {
+            margin-bottom: 5px;
+        }
+
+        .seasonal-tips {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .seasonal-tips h4 {
+            color: #00ff88;
+            margin-bottom: 10px;
+        }
+
+        .tips-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .tips-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+        }
+
+        .tips-list li:last-child {
+            border-bottom: none;
+        }
+
+        .tips-list li i {
+            color: #00d4ff;
+            margin-right: 10px;
+            width: 16px;
+        }
+
+        .back-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(45deg, #00d4ff, #51f24e);
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .back-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(0, 212, 255, 0.5);
+        }
+
+        .back-btn i {
+            color: #1a1a2e;
+            font-size: 20px;
+        }
+
+        .language-selector {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .language-selector select {
+            padding: 8px 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #e0e0e0;
+            font-size: 14px;
+            backdrop-filter: blur(10px);
+        }
+
+        .language-selector select:focus {
+            outline: none;
+            border-color: #00d4ff;
+        }
+
+        select option {
+            background: #1a1a2e;
+            color: #e0e0e0;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: sticky;
+                top: 20px;
+            }
+
+            .language-selector {
+                position: relative;
+                top: auto;
+                right: auto;
+                margin-bottom: 20px;
+                text-align: center;
+            }
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            color: #00d4ff;
+        }
+
+        .loading i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="language-selector">
+        <select id="langSelect">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी (Hindi)</option>
+            <option value="or">ଓଡ଼ିଆ (Odia)</option>
+            <option value="te">తెలుగు (Telugu)</option>
+            <option value="ta">தமிழ் (Tamil)</option>
+            <option value="kn">ಕನ್ನಡ (Kannada)</option>
+            <option value="ml">മലയാളം (Malayalam)</option>
+            <option value="mr">मराठी (Marathi)</option>
+            <option value="gu">ગુજરાતી (Gujarati)</option>
+            <option value="bn">বাংলা (Bengali)</option>
+            <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+            <option value="ur">اردو (Urdu)</option>
+        </select>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <img src="bg3.jpg" alt="Crop Advisory Logo" class="logo" style="width: 60px; height: 60px; border-radius: 15px; margin-bottom: 15px; display: block; margin-left: auto; margin-right: auto;">
+            <h1 data-i18n="crop_heading">Crop Advisory</h1>
+            <p data-i18n="crop_sub">Get personalized guidance for crop selection, pest management, and best farming practices</p>
+        </div>
+
+        <div class="main-content">
+            <div class="sidebar">
+                <h3 data-i18n="crop_select_title">Select Your Crop</h3>
+
+                <div class="form-group">
+                    <label for="cropType" data-i18n="crop_type_label">Crop Type</label>
+                    <select id="cropType">
+                        <option value="" data-i18n="crop_select_crop">Select crop</option>
+                        <option value="rice" data-i18n="crop_rice">Rice</option>
+                        <option value="wheat" data-i18n="crop_wheat">Wheat</option>
+                        <option value="maize" data-i18n="crop_maize">Maize</option>
+                        <option value="cotton" data-i18n="crop_cotton">Cotton</option>
+                        <option value="sugarcane" data-i18n="crop_sugarcane">Sugarcane</option>
+                        <option value="potato" data-i18n="crop_potato">Potato</option>
+                        <option value="tomato" data-i18n="crop_tomato">Tomato</option>
+                        <option value="vegetables" data-i18n="crop_vegetables">Vegetables</option>
+                        <option value="fruits" data-i18n="crop_fruits">Fruits</option>
+                        <option value="barley" data-i18n="crop_barley">Barley</option>
+                        <option value="pulses" data-i18n="crop_pulses">Pulses</option>
+                        <option value="onion" data-i18n="crop_onion">Onion</option>
+                        <option value="mango" data-i18n="crop_mango">Mango</option>
+                        <option value="banana" data-i18n="crop_banana">Banana</option>
+                        <option value="groundnut" data-i18n="crop_groundnut">Groundnut</option>
+                        <option value="chilli" data-i18n="crop_chilli">Chilli</option>
+                        <option value="sorghum" data-i18n="crop_sorghum">Sorghum</option>
+                        <option value="soybean" data-i18n="crop_soybean">Soybean</option>
+                        <option value="mustard" data-i18n="crop_mustard">Mustard</option>
+                        <option value="chickpea" data-i18n="crop_chickpea">Chickpea</option>
+                        <option value="lentil" data-i18n="crop_lentil">Lentil</option>
+                        <option value="sesame" data-i18n="crop_sesame">Sesame</option>
+                        <option value="sunflower" data-i18n="crop_sunflower">Sunflower</option>
+                        <option value="coconut" data-i18n="crop_coconut">Coconut</option>
+                        <option value="coffee" data-i18n="crop_coffee">Coffee</option>
+                        <option value="tea" data-i18n="crop_tea">Tea</option>
+                        <option value="papaya" data-i18n="crop_papaya">Papaya</option>
+                        <option value="cabbage" data-i18n="crop_cabbage">Cabbage</option>
+                        <option value="garlic" data-i18n="crop_garlic">Garlic</option>
+                        <option value="ginger" data-i18n="crop_ginger">Ginger</option>
+                        <option value="okra" data-i18n="crop_okra">Okra</option>
+                        <option value="brinjal" data-i18n="crop_brinjal">Brinjal</option>
+                        <option value="cauliflower" data-i18n="crop_cauliflower">Cauliflower</option>
+                        <option value="pepper" data-i18n="crop_pepper">Pepper</option>
+                        <option value="coriander" data-i18n="crop_coriander">Coriander</option>
+                        <option value="millet" data-i18n="crop_millet">Millet</option>
+                        <option value="ragi" data-i18n="crop_ragi">Ragi</option>
+                        <option value="other">Other (specify below)</option>
+                    </select>
+                </div>
+                <div id="customCropDiv" class="form-group" style="display: none;">
+                    <label for="customCrop">Specify crop name</label>
+                    <input type="text" id="customCrop" placeholder="Enter crop name" />
+                </div>
+
+                <div class="form-group">
+                    <label for="season" data-i18n="crop_season_label">Growing Season</label>
+                    <select id="season">
+                        <option value="" data-i18n="crop_season_select">Select season</option>
+                        <option value="kharif" data-i18n="season_kharif">Kharif (Monsoon)</option>
+                        <option value="rabi" data-i18n="season_rabi">Rabi (Winter)</option>
+                        <option value="zaid" data-i18n="season_zaid">Zaid (Summer)</option>
+                        <option value="other">Other (specify below)</option>
+                    </select>
+                </div>
+                <div id="customSeasonDiv" class="form-group" style="display: none;">
+                    <label for="customSeason">Specify season</label>
+                    <input type="text" id="customSeason" placeholder="Enter season name" />
+                </div>
+
+                <div class="form-group">
+                    <label for="region" data-i18n="crop_region_label">Region</label>
+                    <select id="region">
+                        <option value="" data-i18n="crop_region_select">Select region</option>
+                        <option value="north" data-i18n="region_north">North India</option>
+                        <option value="south" data-i18n="region_south">South India</option>
+                        <option value="east" data-i18n="region_east">East India</option>
+                        <option value="west" data-i18n="region_west">West India</option>
+                        <option value="central" data-i18n="region_central">Central India</option>
+                        <option value="other">Other (specify below)</option>
+                    </select>
+                </div>
+                <div id="customRegionDiv" class="form-group" style="display: none;">
+                    <label for="customRegion">Specify region</label>
+                    <input type="text" id="customRegion" placeholder="Enter region name" />
+                </div>
+
+                <button class="btn" id="getAdviceBtn" data-i18n="crop_get_advice">Get Crop Advice</button>
+                <button type="button" class="btn hidden" id="speakBtn" data-i18n="crop_speak_advice">Speak Advice</button>
+                <button type="button" class="btn hidden" id="stopBtn" data-i18n="crop_stop_speech">Stop Reading</button>
+                <p class="hint" id="speechStatus" style="display:none;color:#b9d7ff;font-size:0.95rem;"></p>
+
+                <div class="loading" id="loading">
+                    <i class="fas fa-seedling fa-spin"></i>
+                    <p data-i18n="crop_loading">Analyzing your crop requirements...</p>
+                </div>
+            </div>
+
+            <div class="content-area">
+                <div class="info-panel" id="cropOverview" style="display: none;">
+                    <h3 data-i18n="crop_overview_title">Crop Overview</h3>
+                    <div id="overviewContent"></div>
+                </div>
+
+                <div class="info-panel" id="bestPractices" style="display: none;">
+                    <h3 data-i18n="crop_practices_title">Best Practices</h3>
+                    <div class="info-grid" id="practicesContent"></div>
+                </div>
+
+                <div class="info-panel" id="pestManagement" style="display: none;">
+                    <h3 data-i18n="crop_pest_title">Pest Management</h3>
+                    <div id="pestContent"></div>
+                </div>
+
+                <div class="info-panel" id="seasonalGuide" style="display: none;">
+                    <h3 data-i18n="crop_seasonal_title">Seasonal Guide</h3>
+                    <div id="seasonalContent"></div>
+                </div>
+
+                <div class="info-panel" id="yieldTips" style="display: none;">
+                    <h3 data-i18n="crop_yield_title">Yield Optimization Tips</h3>
+                    <div class="info-grid" id="yieldContent"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button class="back-btn" onclick="window.location.href='dashboard.html'" title="Back to Dashboard">
+        <i class="fas fa-arrow-left"></i>
+    </button>
+
+    <script src="i18n.js"></script>
+    <script>
+        // Crop advisory data
+        const cropData = {
+            rice: {
+                overview: {
+                    en: "Rice is a staple food crop grown in flooded fields. It requires abundant water and thrives in warm, humid conditions.",
+                    hi: "चावल एक मुख्य भोजन फसल है जो बाढ़ वाले खेतों में उगाई जाती है। इसे भरपूर पानी की आवश्यकता होती है और यह गर्म, नम स्थितियों में पनपती है।",
+                    or: "ଧାନ ଏକ ମୁଖ୍ୟ ଖାଦ୍ୟ ଫସଲ ଯାହା ବନ୍ୟା ହୋଇଥିବା କ୍ଷେତ୍ରରେ ଉଗାଯାଇଥାଏ। ଏହାକୁ ପ୍ରଚୁର ଜଳର ଆବଶ୍ୟକତା ଏବଂ ଗରମ, ଆର୍ଦ୍ର ଅବସ୍ଥାରେ ବୃଦ୍ଧି ପାଇଥାଏ।"
+                },
+                practices: [
+                    {
+                        title: { en: "Land Preparation", hi: "जमीन की तैयारी", or: "ଜମି ପ୍ରସ୍ତୁତି" },
+                        desc: { en: "Plow field 3-4 times and level properly", hi: "खेत को 3-4 बार जोतें और समतल करें", or: "କ୍ଷେତ୍ରକୁ 3-4 ଥର ଚାଷ କରନ୍ତୁ ଏବଂ ସମତଳ କରନ୍ତୁ" }
+                    },
+                    {
+                        title: { en: "Seed Selection", hi: "बीज चयन", or: "ବୀଜ ଚୟନ" },
+                        desc: { en: "Use certified seeds with 80% germination rate", hi: "80% अंकुरण दर वाले प्रमाणित बीज का उपयोग करें", or: "80% ଅଙ୍କୁରଣ ଦର ସହିତ ପ୍ରମାଣିତ ବୀଜ ବ୍ୟବହାର କରନ୍ତୁ" }
+                    },
+                    {
+                        title: { en: "Water Management", hi: "जल प्रबंधन", or: "ଜଳ ପରିଚାଳନା" },
+                        desc: { en: "Maintain 5-7 cm water level throughout growth", hi: "वृद्धि के दौरान 5-7 सेमी पानी का स्तर बनाए रखें", or: "ବୃଦ୍ଧି ସମୟରେ 5-7 ସେମି ଜଳ ସ୍ତର ବଜାୟ ରଖନ୍ତୁ" }
+                    }
+                ],
+                pests: [
+                    {
+                        name: { en: "Stem Borer", hi: "तना छेदक", or: "କାଣ୍ଡ ଛେଦକ" },
+                        symptoms: { en: "Whiteheads, deadhearts", hi: "सफेद सिर, मृत हृदय", or: "ଶ୍ୱେତ ଶିର, ମୃତ ହୃଦୟ" },
+                        control: { en: "Use resistant varieties, apply neem oil", hi: "प्रतिरोधी किस्मों का उपयोग करें, नीम का तेल लगाएं", or: "ପ୍ରତିରୋଧକ ଜାତି ବ୍ୟବହାର କରନ୍ତୁ, ନୀମ ତେଲ ଲଗାନ୍ତୁ" }
+                    },
+                    {
+                        name: { en: "Brown Plant Hopper", hi: "भूरा पौध छेदक", or: "ବ୍ରାଉନ୍ ପ୍ଲାଣ୍ଟ୍ ହପର୍" },
+                        symptoms: { en: "Yellowing leaves, hopper burn", hi: "पीली पत्तियां, हॉपर जलन", or: "ହଳଦିଆ ପତ୍ର, ହପର୍ ଜଳନ" },
+                        control: { en: "Avoid excessive nitrogen, use buprofezin", hi: "अत्यधिक नाइट्रोजन से बचें, बुप्रोफेजिन का उपयोग करें", or: "ଅତ୍ୟଧିକ ନାଇଟ୍ରୋଜେନରୁ ଦୂରେଇ ରହନ୍ତୁ, ବୁପ୍ରୋଫେଜିନ୍ ବ୍ୟବହାର କରନ୍ତୁ" }
+                    }
+                ],
+                seasonal: {
+                    kharif: {
+                        en: "Plant in June-July, harvest in October-November. Ensure proper drainage during heavy rains.",
+                        hi: "जून-जुलाई में बोएं, अक्टूबर-नवंबर में काटें। भारी बारिश के दौरान उचित जल निकासी सुनिश्चित करें।",
+                        or: "ଜୁନ୍-ଜୁଲାଇରେ ବୁଣନ୍ତୁ, ଅକ୍ଟୋବର-ନଭେମ୍ବରରେ କାଟନ୍ତୁ। ଭାରୀ ବର୍ଷା ସମୟରେ ଉଚିତ ଜଳ ନିଷ୍କାସନ ନିଶ୍ଚିତ କରନ୍ତୁ।"
+                    },
+                    rabi: {
+                        en: "Not typically grown in rabi season in most regions.",
+                        hi: "अधिकांश क्षेत्रों में रबी मौसम में आमतौर पर नहीं उगाया जाता।",
+                        or: "ଅଧିକାଂଶ ଅଞ୍ଚଳରେ ରବି ଋତୁରେ ସାଧାରଣତଃ ଉଗାଯାଇନଥାଏ।"
+                    }
+                },
+                yieldTips: [
+                    {
+                        title: { en: "Optimal Spacing", hi: "इष्टतम अंतर", or: "ଇଷ୍ଟତମ ଅନ୍ତର" },
+                        desc: { en: "Maintain 20x10 cm spacing for better yield", hi: "बेहतर उपज के लिए 20x10 सेमी का अंतर बनाए रखें", or: "ଉତ୍ତମ ଉତ୍ପାଦନ ପାଇଁ 20x10 ସେମି ଅନ୍ତର ବଜାୟ ରଖନ୍ତୁ" }
+                    },
+                    {
+                        title: { en: "Nutrient Management", hi: "पोषक प्रबंधन", or: "ପୋଷକ ପରିଚାଳନା" },
+                        desc: { en: "Apply balanced NPK at 120:60:40 kg/ha", hi: "120:60:40 किग्रा/हेक्टेयर में संतुलित NPK लागू करें", or: "120:60:40 କିଗ୍ରା/ହେକ୍ଟେୟାରରେ ସନ୍ତୁଳିତ NPK ଲାଗୁ କରନ୍ତୁ" }
+                    }
+                ]
+            },
+            wheat: {
+                overview: {
+                    en: "Wheat is a major cereal crop requiring cool weather and well-drained soil.",
+                    hi: "गेहूं एक प्रमुख अनाज फसल है जिसे ठंडा मौसम और अच्छी जल निकासी वाली मिट्टी की आवश्यकता होती है।",
+                    or: "ଗହମ ଏକ ମୁଖ୍ୟ ଧାନ୍ୟ ଫସଲ ଯାହାକୁ ଶୀତଳ ପାଗ ଏବଂ ଭଲ ଜଳ ନିଷ୍କାସନ ଯୋଗ୍ୟ ମାଟିର ଆବଶ୍ୟକତା।"
+                },
+                practices: [
+                    {
+                        title: { en: "Seed Rate", hi: "बीज दर", or: "ବୀଜ ଦର" },
+                        desc: { en: "Use 100-125 kg seeds per hectare", hi: "प्रति हेक्टेयर 100-125 किग्रा बीज का उपयोग करें", or: "ପ୍ରତି ହେକ୍ଟେୟାର 100-125 କିଗ୍ରା ବୀଜ ବ୍ୟବହାର କରନ୍ତୁ" }
+                    },
+                    {
+                        title: { en: "Irrigation", hi: "सिंचाई", or: "ସିଞ୍ଚାଇ" },
+                        desc: { en: "Critical irrigation at crown root initiation, flowering, and grain filling", hi: "मुकुट जड़ आरंभ, फूल आने और दाना भरने में महत्वपूर्ण सिंचाई", or: "ମୁକୁଟ ମୂଳ ଆରମ୍ଭ, ଫୁଲ ଆସିବା ଏବଂ ଧାନ୍ୟ ଭରିବାରେ ଗୁରୁତ୍ୱପୂର୍ଣ୍ଣ ସିଞ୍ଚାଇ" }
+                    }
+                ],
+                pests: [
+                    {
+                        name: { en: "Aphids", hi: "एफिड्स", or: "ଏଫିଡ୍ସ" },
+                        symptoms: { en: "Curled leaves, honeydew secretion", hi: "मुड़े हुए पत्ते, शहद जैसा स्राव", or: "ମୁଡ଼ିଥିବା ପତ୍ର, ମଧୁ ପରି ସ୍ରାବ" },
+                        control: { en: "Spray imidacloprid or neem oil", hi: "इमिडाक्लोप्रिड या नीम का तेल छिड़कें", or: "ଇମିଡାକ୍ଲୋପ୍ରିଡ୍ କିମ୍ବା ନୀମ ତେଲ ସ୍ପ୍ରେ କରନ୍ତୁ" }
+                    }
+                ],
+                seasonal: {
+                    rabi: {
+                        en: "Plant in November-December, harvest in March-April. Requires 4-6 irrigations.",
+                        hi: "नवंबर-दिसंबर में बोएं, मार्च-अप्रैल में काटें। 4-6 सिंचाई की आवश्यकता।",
+                        or: "ନଭେମ୍ବର-ଡିସେମ୍ବରରେ ବୁଣନ୍ତୁ, ମାର୍ଚ-ଏପ୍ରିଲରେ କାଟନ୍ତୁ। 4-6 ସିଞ୍ଚାଇର ଆବଶ୍ୟକତା।"
+                    }
+                },
+                yieldTips: [
+                    {
+                        title: { en: "Variety Selection", hi: "किस्म चयन", or: "ଜାତି ଚୟନ" },
+                        desc: { en: "Choose high-yielding varieties like HD-2967", hi: "HD-2967 जैसे उच्च उपज वाली किस्में चुनें", or: "HD-2967 ପରି ଉଚ୍ଚ ଉତ୍ପାଦନ ଯୋଗ୍ୟ ଜାତି ବାଛନ୍ତୁ" }
+                    }
+                ]
+            },
+            maize: {
+                overview: {
+                    en: "Maize is a versatile crop that grows well in warm climates with adequate moisture.",
+                    hi: "मक्का एक बहुमुखी फसल है जो गर्म जलवायु में पर्याप्त नमी के साथ अच्छी तरह उगती है।",
+                    or: "ମକା ଏକ ବହୁମୁଖୀ ଫସଲ ଯାହା ଗରମ ଜଳବାୟୁରେ ପର୍ୟ୍ୟାପ୍ତ ଆର୍ଦ୍ରତା ସହିତ ଭଲ ବୃଦ୍ଧି ପାଇଥାଏ।"
+                },
+                practices: [
+                    {
+                        title: { en: "Planting Depth", hi: "बुआई गहराई", or: "ବୁଣିବା ଗଭୀରତା" },
+                        desc: { en: "Plant seeds 4-5 cm deep in rows 60 cm apart", hi: "बीजों को 60 सेमी की दूरी पर पंक्तियों में 4-5 सेमी गहराई में लगाएं", or: "ବୀଜଗୁଡ଼ିକୁ 60 ସେମି ଦୂରତାରେ ଧାଡ଼ିରେ 4-5 ସେମି ଗଭୀରତାରେ ଲଗାନ୍ତୁ" }
+                    }
+                ],
+                pests: [
+                    {
+                        name: { en: "Fall Armyworm", hi: "फॉल आर्मीवर्म", or: "ଫଲ୍ ଆର୍ମୀୱର୍ମ" },
+                        symptoms: { en: "Irregular holes in leaves, defoliation", hi: "पत्तियों में अनियमित छेद, पत्ती झड़ना", or: "ପତ୍ରରେ ଅନିୟମିତ ଗତ୍ର, ପତ୍ର ଝରିବା" },
+                        control: { en: "Apply chlorantraniliprole or emamectin benzoate", hi: "क्लोरांट्रानिलिप्रोल या इमामेक्टिन बेंजोएट लगाएं", or: "କ୍ଲୋରାନ୍ଟ୍ରାନିଲିପ୍ରୋଲ୍ କିମ୍ବା ଇମାମେକ୍ଟିନ୍ ବେଞ୍ଜୋଏଟ୍ ଲଗାନ୍ତୁ" }
+                    }
+                ],
+                seasonal: {
+                    kharif: {
+                        en: "Plant in June-July, harvest in September-October. Requires well-drained soil.",
+                        hi: "जून-जुलाई में बोएं, सितंबर-अक्टूबर में काटें। अच्छी जल निकासी वाली मिट्टी की आवश्यकता।",
+                        or: "ଜୁନ୍-ଜୁଲାଇରେ ବୁଣନ୍ତୁ, ସେପ୍ଟେମ୍ବର-ଅକ୍ଟୋବରରେ କାଟନ୍ତୁ। ଭଲ ଜଳ ନିଷ୍କାସନ ଯୋଗ୍ୟ ମାଟିର ଆବଶ୍ୟକତା।"
+                    }
+                },
+                yieldTips: [
+                    {
+                        title: { en: "Hybrid Seeds", hi: "हाइब्रिड बीज", or: "ହାଇବ୍ରିଡ୍ ବୀଜ" },
+                        desc: { en: "Use hybrid varieties for higher yields up to 8-10 tons/ha", hi: "8-10 टन/हेक्टेयर तक उच्च उपज के लिए हाइब्रिड किस्मों का उपयोग करें", or: "8-10 ଟନ୍/ହେକ୍ଟେୟାର ପର୍ୟ୍ୟନ୍ତ ଉଚ୍ଚ ଉତ୍ପାଦନ ପାଇଁ ହାଇବ୍ରିଡ୍ ଜାତି ବ୍ୟବହାର କରନ୍ତୁ" }
+                    }
+                ]
+            },
+            cotton: {
+                overview: {
+                    en: "Cotton is a fibre crop grown in warm climates and requires good soil fertility and pest control.",
+                    hi: "कपास एक रेशमी फसल है जो गर्म जलवायु में उगती है और अच्छी मिट्टी की उर्वरता तथा कीट नियंत्रण की आवश्यकता होती है।",
+                    or: "କପାସ ଗରମ ଜଳବାୟୁରେ ଉଗୁଥିବା ଏକ ତୁଳା ଫସଲ ଯାହାକୁ ଭଲ ମାଟି ଉର୍ବରତା ଏବଂ କୀଟ ନିୟନ୍ତ୍ରଣ ଆବଶ୍ୟକ।"
+                },
+                practices: [
+                    {
+                        title: { en: "Soil Preparation", hi: "मिट्टी की तैयारी", or: "ମାଟି ପ୍ରସ୍ତୁତି" },
+                        desc: { en: "Prepare soil well and maintain good drainage.", hi: "मिट्टी को अच्छी तरह तैयार करें और अच्छी जल निकासी बनाए रखें।", or: "ମାଟିକୁ ଭଲଭାବେ ପ୍ରସ୍ତୁତ କରନ୍ତୁ ଏବଂ ଭଲ ଜଳ ନିଷ୍କାସନ ରଖନ୍ତୁ।" }
+                    }
+                ],
+                pests: [
+                    {
+                        name: { en: "Bollworms", hi: "बोलवर्म", or: "ବଲ୍ୱର୍ମ" },
+                        symptoms: { en: "Holes in bolls and damaged fibres.", hi: "बॉल्स में छेद और क्षतिग्रस्त रेशे।", or: "ବଲ୍‌ରେ ଛିଦ୍ର ଏବଂ କ୍ଷତିଗ୍ରସ୍ତ ତାନ୍ତୁ।" },
+                        control: { en: "Use pheromone traps and safe insecticides.", hi: "पेरोमोन ट्रैप और सुरक्षित कीटनाशकों का उपयोग करें।", or: "ପେରୋମୋନ ଟ୍ରାପ ଏବଂ ସୁରକ୍ଷିତ କୀଟନାଶକ ବ୍ୟବହାର କରନ୍ତୁ।" }
+                    }
+                ],
+                seasonal: {
+                    kharif: {
+                        en: "Sow in June-July and harvest in October-November.",
+                        hi: "जून-जुलाई में बोएं और अक्टूबर-नवंबर में काटें।",
+                        or: "ଜୁନ୍-ଜୁଲାଇରେ ବୁଣନ୍ତୁ ଏବଂ ଅକ୍ଟୋବର-ନଭେମ୍ବରରେ କାଟନ୍ତୁ।"
+                    }
+                },
+                yieldTips: [
+                    {
+                        title: { en: "Pest Monitoring", hi: "कीट निगरानी", or: "କୀଟ ନିରୀକ୍ଷଣ" },
+                        desc: { en: "Inspect fields regularly and apply treatment early.", hi: "खेतों की नियमित जांच करें और जल्दी उपचार करें।", or: "କ୍ଷେତ୍ରଗୁଡ଼ିକୁ ନିୟମିତ ଭାବେ ପରୀକ୍ଷା କରନ୍ତୁ ଏବଂ ଆଗରୁ ଚିକିତ୍ସା କରନ୍ତୁ।" }
+                    }
+                ]
+            },
+            sugarcane: {
+                overview: {
+                    en: "Sugarcane is a tropical grass crop that needs high water and nutrient supply.",
+                    hi: "गन्ना एक उष्णकटिबंधीय घास की फसल है जिसे उच्च मात्रा में पानी और पोषक तत्वों की आवश्यकता होती है।",
+                    or: "ଚିନିକାଉ ଏକ ଉଷ୍ଣାଂଶୀୟ ଘାସ ଫସଲ ଯାହାକୁ ଉଚ୍ଚ ପରିମାଣରେ ଜଳ ଏବଂ ପୋଷକ ଦରକାର।"
+                },
+                practices: [
+                    {
+                        title: { en: "Nutrient Management", hi: "पोषक प्रबंधन", or: "ପୋଷକ ପରିଚାଳନା" },
+                        desc: { en: "Apply balanced fertilizers and manage irrigation.", hi: "संतुलित उर्वरक लगाएं और सिंचाई प्रबंधित करें।", or: "ସନ୍ତୁଳିତ ବିଜୁରକ ଲଗାନ୍ତୁ ଏବଂ ସିଞ୍ଚାଇ ପରିଚାଳନା କରନ୍ତୁ।" }
+                    }
+                ],
+                pests: [
+                    {
+                        name: { en: "Shoot Borer", hi: "शूट बोअर", or: "ଶୁଟ୍ ବୋର୍" },
+                        symptoms: { en: "Dead hearts and wilted shoots.", hi: "मृत हृदय और मुरझाए हुए शूट।", or: "ମୃତ ହୃଦୟ ଏବଂ ମୁରିଶିଲା ଶୁଟ୍।" },
+                        control: { en: "Use resistant varieties and biopesticides.", hi: "प्रतिरोधी किस्में और जैव कीटनाशक उपयोग करें।", or: "ପ୍ରତିରୋଧକ ଜାତି ଏବଂ ବାୟୋପେଷ୍ଟିଡ୍ ବ୍ୟବହାର କରନ୍ତୁ।" }
+                    }
+                ],
+                seasonal: {
+                    kharif: {
+                        en: "Plant during the monsoon and keep fields moist.",
+                        hi: "मानसून के दौरान लगाएं और खेत नम रखें।",
+                        or: "ବର୍ଷାକାଳରେ ପୋଲଟର କରନ୍ତୁ ଏବଂ କ୍ଷେତ୍ରକୁ ଆରଦ୍ର ରଖନ୍ତୁ।"
+                    }
+                },
+                yieldTips: [
+                    {
+                        title: { en: "Field Sanitation", hi: "क्षेत्र स्वच्छता", or: "କ୍ଷେତ୍ର ସଫାଇ" },
+                        desc: { en: "Remove weeds and manage trash to reduce pests.", hi: "कीट कम करने के लिए खरपतवार हटाएं और कचरा प्रबंधित करें।", or: "କୀଟ ହ୍ରାସ ପାଇଁ ଘାସ ଏବଂ ଟ୍ରାସ୍ ହଟାନ୍ତୁ।" }
+                    }
+                ]
+            },
+            potato: {
+                overview: {
+                    en: "Potato is a cool-season tuber crop requiring good soil structure and moisture.",
+                    hi: "आलू एक ठंडी अवधि की कंद फसल है जिसे अच्छी मिट्टी की बनावट और नमी की आवश्यकता होती है।",
+                    or: "ଆଳୁ ଏକ ଠଣ୍ଡା ଋତୁର କନ୍ଦ ଫସଲ ଯାହାକୁ ଭଲ ମାଟି ଗଠନ ଏବଂ ଆରଦ୍ରତା ଆବଶ୍ୟକ।"
+                },
+                practices: [
+                    {
+                        title: { en: "Seed Tubers", hi: "बीज आलू", or: "ବୀଜ ଆଳୁ" },
+                        desc: { en: "Use disease-free seed tubers of good size.", hi: "अच्छे आकार के रोग मुक्त बीज आलू का उपयोग करें।", or: "ଭଲ ଆକାରର ରୋଗମୁକ୍ତ ବିଜ ଆଳୁ ବ୍ୟବହାର କରନ୍ତୁ।" }
+                    }
+                ],
+                pests: [
+                    {
+                        name: { en: "Late Blight", hi: "लेट ब्लाइट", or: "ଲେଟ୍ ବ୍ଲାଇଟ୍" },
+                        symptoms: { en: "Dark spots on leaves and rotten tubers.", hi: "पत्तियों पर काले दाग और सड़े हुए आलू।", or: "ପତ୍ରରେ କଳା ଦାଗ ଏବଂ ଗଲି ଯାଇଥିବା ଆଳୁ।" },
+                        control: { en: "Use fungicides and avoid wet foliage.", hi: "फफ़ूंदनाशक का उपयोग करें और भीगे foliage से बचें।", or: "ଛାତରୁ ବର୍ଷା ମୁକ୍ତ ରଖିବାକୁ ଫଂଗିସାଇଡ୍ ବ୍ୟବହାର କରନ୍ତୁ।" }
+                    }
+                ],
+                seasonal: {
+                    rabi: {
+                        en: "Plant in winter and harvest before summer heat.",
+                        hi: "सर्दियों में बोएं और गर्मी से पहले काटें।",
+                        or: "ଶୀତକାଳରେ ବୁଣନ୍ତୁ ଏବଂ ଗରମି ପୂର୍ବରୁ କାଟନ୍ତୁ।"
+                    }
+                },
+                yieldTips: [
+                    {
+                        title: { en: "Water Management", hi: "जल प्रबंधन", or: "ଜଳ ପରିଚାଳନା" },
+                        desc: { en: "Keep soil moist but not waterlogged.", hi: "मिट्टी को नम रखें लेकिन जलभराव नहीं होने दें।", or: "ମାଟିକୁ ଆରଦ୍ର ରଖନ୍ତୁ କିନ୍ତୁ ଜଳ ଭର୍ତି ନକରନ୍ତୁ।" }
+                    }
+                ]
+            },
+            tomato: {
+                overview: {
+                    en: "Tomato is a popular horticultural crop needing regular irrigation and good disease management.",
+                    hi: "टमाटर एक लोकप्रिय बागवानी फसल है जिसे नियमित सिंचाई और अच्छी रोग प्रबंधन की आवश्यकता होती है।",
+                    or: "ଟମାଟର ଏକ ପ୍ରଚଳିତ ବାଗାନ ଫସଲ ଯାହାକୁ ନିୟମିତ ସିଞ୍ଚାଇ ଏବଂ ଭଲ ରୋଗ ପରିଚାଳନା ଆବଶ୍ୟକ।"
+                },
+                practices: [
+                    {
+                        title: { en: "Support Plants", hi: "पौधों को सहारा दें", or: "ଗଛକୁ ସହାରା ଦିଅନ୍ତୁ" },
+                        desc: { en: "Use stakes or cages to support vines.", hi: "झाड़ू के माध्यम से बेलों का समर्थन करें।", or: "ବେଲକୁ ସମର୍ଥନ ଦେବା ପାଇଁ ଷ୍ଟେକ୍ ବା କେଜ ବ୍ୟବହାର କରନ୍ତୁ।" }
+                    }
+                ],
+                pests: [
+                    {
+                        name: { en: "Fruit Borer", hi: "फल बोअर", or: "ଫଳ ବୋର୍" },
+                        symptoms: { en: "Holes in fruits and wilting foliage.", hi: "फलों में छेद और मुरझाती पत्तियाँ।", or: "ଫଳରେ ଛିଦ୍ର ଏବଂ ଝରିଯାଇଥିବା ପତ୍ର।" },
+                        control: { en: "Use pheromone traps and remove infected fruits.", hi: "पेरोमोन ट्रैप का उपयोग करें और संक्रमित फल हटा दें।", or: "ପେରୋମୋନ ଟ୍ରାପ ବ୍ୟବହାର କରନ୍ତୁ ଏବଂ ସଂକ୍ରମିତ ଫଳ ହଟାନ୍ତୁ।" }
+                    }
+                ],
+                seasonal: {
+                    zaid: {
+                        en: "Plant in late winter or early summer for best yields.",
+                        hi: "सर्वश्रेष्ठ उपज के लिए देर सर्दी या प्रारंभिक गर्मी में बोएं।",
+                        or: "ଶ୍ରେଷ୍ଠ ଉତ୍ପାଦନ ପାଇଁ ଶୀତ ଶେଷରେ କିମ୍ବା ଆରମ୍ଭ ଗରମିରେ ବୁଣନ୍ତୁ।"
+                    }
+                },
+                yieldTips: [
+                    {
+                        title: { en: "Regular Harvest", hi: "नियमित कटाई", or: "ନିୟମିତ କାଟନ୍" },
+                        desc: { en: "Harvest ripe tomatoes frequently to encourage new fruit set.", hi: "नए फलों के लिए पके टमाटर को बार-बार काटें।", or: "ନୂତନ ଫଳ ଗଠନ ପାଇଁ ପକା ଟମାଟୋକୁ ବାରମ୍ବାର କାଟନ୍ତୁ।" }
+                    }
+                ]
+            },
+            vegetables: {
+                overview: {
+                    en: "Vegetables include a range of crops and benefit from proper spacing and nutrient supply.",
+                    hi: "सब्जियों में कई प्रकार की फसलें शामिल हैं और इन्हें उचित अंतर और पोषक तत्व आपूर्ति से लाभ होता है।",
+                    or: "ସବୁଜ ସବୁଜୀରେ ବିଭିନ୍ନ ଫସଲ ଥାଏ ଏବଂ ଠିକ ଅନ୍ତର ଏବଂ ପୋଷକ ଯୋଗାଣରୁ ଲାଭ ମିଳେ।"
+                },
+                practices: [
+                    {
+                        title: { en: "Crop Rotation", hi: "फसल चक्र", or: "ଫସଲ ଚକ୍ର" },
+                        desc: { en: "Rotate vegetables with legumes to maintain soil health.", hi: "मिट्टी की सेहत बनाए रखने के लिए सब्जियों को दलहन के साथ घुमाएं।", or: "ମାଟିର ସ୍ୱାସ୍ଥ୍ୟ ରଖିବା ପାଇଁ ସବୁଜୀକୁ ଡାଲେହନ ସହିତ ପରିବର୍ତ୍ତନ କରନ୍ତୁ।" }
+                    }
+                ],
+                pests: [
+                    {
+                        name: { en: "Aphids", hi: "एफिड्स", or: "ଏଫିଡ୍ସ" },
+                        symptoms: { en: "Sticky leaves and curled growth.", hi: "चिपचिपे पत्ते और मुड़ी हुई वृद्धि।", or: "ଚିପ୍ଚିପା ପତ୍ର ଏବଂ ମୁଡ଼ିଥିବା ବୃଦ୍ଧି।" },
+                        control: { en: "Spray neem solution and use insecticidal soap.", hi: "नीम का घोल छिड़कें और कीटनाशक साबुन का उपयोग करें।", or: "ନୀମ ମି ମାଛ ଭାଟ ଝରଣ୍ଡି ଛିଡ଼ନ୍ତୁ ଏବଂ କୀଟନାଶକ ସାବୁଣ ବ୍ୟବହାର କରନ୍ତୁ।" }
+                    }
+                ],
+                seasonal: {
+                    kharif: {
+                        en: "Choose vegetable varieties suited to the monsoon and water regularly.",
+                        hi: "मानसून के अनुरूप सब्जी किस्में चुनें और नियमित रूप से पानी दें।",
+                        or: "ବର୍ଷାକାଳ ପାଇଁ ଉପଯୁକ୍ତ ସବୁଜୀ ଜାତି ବାଛନ୍ତୁ ଏବଂ ନିୟମିତ ଜଳ ଦିଅନ୍ତୁ।"
+                    }
+                },
+                yieldTips: [
+                    {
+                        title: { en: "Balanced Nutrition", hi: "संतुलित पोषण", or: "ସନ୍ତୁଳିତ ପୋଷଣ" },
+                        desc: { en: "Apply fertilizer based on soil test recommendations.", hi: "मिट्टी परीक्षण अनुशंसाओं के अनुसार उर्वरक लगाएं।", or: "ମାଟି ପରୀକ୍ଷା ସୁপারିଶ ଅନୁସାରେ ଉର୍ବରକ ଲଗାନ୍ତୁ।" }
+                    }
+                ]
+            },
+            fruits: {
+                overview: {
+                    en: "Fruit crops need good plant nutrition and protection from pests for better quality yield.",
+                    hi: "फलदार फसलों को बेहतर गुणवत्ता वाली उपज के लिए अच्छी पौधा पोषण और कीटों से सुरक्षा की आवश्यकता होती है।",
+                    or: "ଫଳ ଫସଲକୁ ଭଲ ଗୁଣମତା ଉତ୍ପାଦନ ପାଇଁ ଭଲ ଉଦ୍ଭିଦ ପୋଷଣ ଏବଂ କୀଟଖଣ୍ଡରୁ ସୁରକ୍ଷା ଆବଶ୍ୟକ।"
+                },
+                practices: [
+                    {
+                        title: { en: "Mulching", hi: "मल्चिंग", or: "ମଲ୍ଚିଂ" },
+                        desc: { en: "Mulch around trees to conserve moisture.", hi: "नमी बनाए रखने के लिए पेड़ों के आसपास मल्च करें।", or: "ରୁକ୍କମାନଙ୍କ ଚାରିପାଶୁ ମଲ୍ଚ କରନ୍ତୁ ଯାହା ଆରଦ୍ରତା ରକ୍ଷା କରେ।" }
+                    }
+                ],
+                pests: [
+                    {
+                        name: { en: "Fruit Flies", hi: "फल मक्खियाँ", or: "ଫଳ ପୋକା" },
+                        symptoms: { en: "Small punctures in fruit and premature rotting.", hi: "फल में छोटे छेद और समयपूर्व सड़न।", or: "ଫଳରେ ଛୋଟ ଛିଦ୍ର ଏବଂ ଅଗରୁ ସଡି ଯିବା।" },
+                        control: { en: "Use traps and remove infested fruits.", hi: "जाल का उपयोग करें और संक्रमित फलों को हटा दें।", or: "ଟ୍ରାପ ବ୍ୟବହାର କରନ୍ତୁ ଏବଂ ସଂକ୍ରମିତ ଫଳ ହଟାନ୍ତୁ।" }
+                    }
+                ],
+                seasonal: {
+                    kharif: {
+                        en: "Manage watering during fruit set and avoid water stress.",
+                        hi: "फल सेट के दौरान पानी प्रबंधित करें और पानी के तनाव से बचें।",
+                        or: "ଫଳ ଗଠନ ସମୟରେ ସିଞ୍ଚାଇ ପରିଚାଳନା କରନ୍ତୁ ଏବଂ ପାଣି ଚାପରୁ ବଚନ୍ତୁ।"
+                    }
+                },
+                yieldTips: [
+                    {
+                        title: { en: "Pruning", hi: "छंटाई", or: "ଛାଣ" },
+                        desc: { en: "Prune regularly to promote healthy growth.", hi: "स्वस्थ विकास को बढ़ावा देने के लिए नियमित रूप से छंटाई करें।", or: "ସ୍ୱାସ୍ଥ୍ୟକର ବୃଦ୍ଧି ପାଇଁ ନିୟମିତ ଛାଣ କରନ୍ତୁ।" }
+                    }
+                ]
+            },
+            barley: {
+                overview: {
+                    en: "Barley is a rabi cereal crop that grows well in cool climates and requires moderate irrigation.",
+                    hi: "जौ एक रबी अनाज फसल है जो ठंडे मौसम में अच्छी तरह उगती है और मध्यम सिंचाई की आवश्यकता होती है।",
+                    or: "ଝାଡ଼ ଏକ ରବି ଧାନ୍ୟ ଫସଲ ଯାହା ଠଣ୍ଡା ଜଳବାୟୁରେ ଭଲ ଉଗେ ଏବଂ ମଧ୍ୟମ ସିଞ୍ଚାଇ ଆବଶ୍ୟକ।"
+                },
+                practices: [
+                    {
+                        title: { en: "Seed Quality", hi: "बीज गुणवत्ता", or: "ବୀଜ ଗୁଣ" },
+                        desc: { en: "Use quality seeds and ensure even sowing.", hi: "गुणवत्ता वाले बीज का उपयोग करें और समान बुवाई सुनिश्चित करें।", or: "ଗୁଣବତ୍ତାପୂର୍ଣ୍ଣ ବୀଜ ବ୍ୟବହାର କରନ୍ତୁ ଏବଂ ସମ ଚାଷ ନିଶ୍ଚିତ କରନ୍ତୁ।" }
+                    }
+                ],
+                pests: [
+                    {
+                        name: { en: "Aphids", hi: "एफिड्स", or: "ଏଫିଡ୍ସ" },
+                        symptoms: { en: "Stunted growth and sticky leaves.", hi: "रुकी हुई वृद्धि और चिपचिपे पत्ते।", or: "ସ୍ଥଗିତ ବୃଦ୍ଧି ଏବଂ ଚିପ୍ଚିପା ପତ୍ର।" },
+                        control: { en: "Monitor regularly and use safe insecticides.", hi: "नियमित रूप से निगरानी करें और सुरक्षित कीटनाशकों का उपयोग करें।", or: "ନିୟମିତ ନିରୀକ୍ଷଣ କରନ୍ତୁ ଏବଂ ସୁରକ୍ଷିତ କୀଟନାଶକ ବ୍ୟବହାର କରନ୍ତୁ।" }
+                    }
+                ],
+                seasonal: {
+                    rabi: {
+                        en: "Plant in November-December and harvest in April.",
+                        hi: "नवंबर-दिसंबर में बोएं और अप्रैल में काटें।",
+                        or: "ନଭେମ୍ବର-ଡିସେମ୍ବରରେ ବୁଣନ୍ତୁ ଏବଂ ଏପ୍ରିଲ୍ରେ କାଟନ୍ତୁ।"
+                    }
+                },
+                yieldTips: [
+                    {
+                        title: { en: "Soil Nutrition", hi: "मिट्टी पोषण", or: "ମାଟି ପୋଷଣ" },
+                        desc: { en: "Keep soil nutrient-rich for better grain fill.", hi: "बेहतर दाना भराव के लिए मिट्टी को पोषक तत्वों से भरपूर रखें।", or: "ଭଲ ଦାନା ପୂରଣ ପାଇଁ ମାଟିକୁ ପୋଷକ ଦ୍ରବ୍ୟରେ ଧନାତ୍ମକ ରଖନ୍ତୁ।" }
+                    }
+                ]
+            },
+            pulses: {
+                overview: {
+                    en: "Pulses are protein-rich legumes that improve soil fertility through nitrogen fixation.",
+                    hi: "पल्स प्रोटीन से भरपूर फलियाँ हैं जो नाइट्रोजन फिक्सेशन के माध्यम से मिट्टी की उर्वरता बढ़ाती हैं।",
+                    or: "ଡାଳ ହେଉଛି ପ୍ରୋଟିନ୍-ସମୃଦ୍ଧ ଡାଲିଆ ଯାହା ନାଇଟ୍ରୋଜେନ୍ ଫିକ୍ସେସନ୍ ମାଧ୍ୟମରେ ମାଟିର ଉର୍ବରତା ବୃଦ୍ଧି କରେ।"
+                },
+                practices: [
+                    {
+                        title: { en: "Intercropping", hi: "इंटरक्रॉपिंग", or: "ଇଣ୍ଟରକ୍ରପିଂ" },
+                        desc: { en: "Grow pulses with cereals to improve land use and soil health.", hi: "जमीन के उपयोग और मिट्टी के स्वास्थ्य के लिए धान्य के साथ दालें उगाएं।", or: "ଜମିନ ଉପଯୋଗ ଏବଂ ମାଟିର ସ୍ୱାସ୍ଥ୍ୟ ଉନ୍ନତି ପାଇଁ ଧାନ୍ୟ ସହିତ ଡାଳ ଉଗାନ୍ତୁ।" }
+                    }
+                ],
+                pests: [
+                    {
+                        name: { en: "Pod Borers", hi: "पॉड बोअर", or: "ପଡ଼ ବୋର୍" },
+                        symptoms: { en: "Damaged pods and reduced yield.", hi: "पॉड्स को नुकसान और उत्पादन में कमी।", or: "କ୍ଷତିଗ୍ରସ୍ତ ପଡ଼ ଏବଂ ଉତ୍ପାଦନ କମ୍ ।" },
+                        control: { en: "Use neem-based sprays and timely monitoring.", hi: "नीम आधारित स्प्रे और समय पर निगरानी उपयोग करें।", or: "ନୀମ ଆଧାରିତ ସ୍ପ୍ରେ ଏବଂ ସମୟୋପଯୁକ୍ତ ନିରୀକ୍ଷଣ ବ୍ୟବହାର କରନ୍ତୁ।" }
+                    }
+                ],
+                seasonal: {
+                    rabi: {
+                        en: "Plant in winter and harvest before summer begins.",
+                        hi: "सर्दियों में बोएं और गर्मी शुरू होने से पहले काट लें।",
+                        or: "ଶୀତକାଳରେ ବୁଣନ୍ତୁ ଏବଂ ଗରମୀ ଆରମ୍ଭ ହେବା ପୂର୍ବରୁ କାଟନ୍ତୁ।"
+                    }
+                },
+                yieldTips: [
+                    {
+                        title: { en: "Soil Moisture", hi: "मिट्टी की नमी", or: "ମାଟି ଆରଦ୍ରତା" },
+                        desc: { en: "Maintain even moisture for healthy pulse development.", hi: "स्वस्थ दाल विकास के लिए समान नमी बनाए रखें।", or: "ସ୍ୱାସ୍ଥ୍ୟକର ଡାଳ ବିକାଶ ପାଇଁ ସମାନ ଆରଦ୍ରତା ରଖନ୍ତୁ।" }
+                    }
+                ]
+            },
+            onion: {
+                overview: {
+                    en: "Onion needs well-drained soil, regular weeding and balanced nutrition.",
+                    hi: "प्याज को अच्छी जल निकासी वाली मिट्टी, नियमित घास निकाय और संतुलित पोषण की आवश्यकता होती है।",
+                    or: "ପିଆଜକୁ ଭଲ ଜଳ ନିଷ୍କାସନ ମାଟି, ନିୟମିତ ଘାସ ହଟାକୁ ଏବଂ ସନ୍ତୁଳିତ ପୋଷଣ ଆବଶ୍ୟକ।"
+                },
+                practices: [
+                    {
+                        title: { en: "Bulb Management", hi: "बल्ब प्रबंधन", or: "ବଲ୍ବ ପରିଚାଳନା" },
+                        desc: { en: "Harvest bulbs at the right maturity and cure them properly.", hi: "उचित परिपक्वता पर लहसुन की फसल काटें और अच्छे से सुखाएं।", or: "ଠିକ୍ ପକ୍ୱତାରେ ବଲ୍ବ ଫସଲ ଚାଟନ୍ତୁ ଏବଂ ଭଲଭାବେ ସୁକାନ୍ତୁ।" }
+                    }
+                ],
+                pests: [
+                    {
+                        name: { en: "Thrips", hi: "थ्रिप्स", or: "ଥ୍ରିପସ୍" },
+                        symptoms: { en: "Silvery streaks on leaves and distorted growth.", hi: "पत्तों पर रेशमी धब्बे और विकृत वृद्धि।", or: "ପତ୍ରରେ ରେସ୍ଲି ଧବ୍ବା ଏବଂ ବିକୃତ ବୃଦ୍ଧି।" },
+                        control: { en: "Use insecticidal sprays and maintain field hygiene.", hi: "कीटनाशक स्प्रे का उपयोग करें और खेत की स्वच्छता बनाए रखें।", or: "କୀଟନାଶକ ସ୍ପ୍ରେ ବ୍ୟବହାର କରନ୍ତୁ ଏବଂ କ୍ଷେତ୍ର ସ୍ୱଚ୍ଛତା ବଜାୟ ରଖନ୍ତୁ।" }
+                    }
+                ],
+                seasonal: {
+                    kharif: {
+                        en: "Plant in summer and avoid standing water.",
+                        hi: "ग्रीष्म में बोएं और पानी खड़ा न होने दें।",
+                        or: "ଗରମୀରେ ବୁଣନ୍ତୁ ଏବଂ ଜଳ ଅବଗାହନ ହେବାକୁ ଦିଅନ୍ତୁ ନାହିଁ।"
+                    }
+                },
+                yieldTips: [
+                    {
+                        title: { en: "Spacing", hi: "अंतर", or: "ଅନ୍ତର" },
+                        desc: { en: "Maintain uniform spacing for better bulb development.", hi: "बेहतर बल्ब विकास के लिए समान अंतर बनाए रखें।", or: "ଭଲ ବଲ୍ବ ବିକାଶ ପାଇଁ ସମାନ ଅନ୍ତର ରଖନ୍ତୁ।" }
+                    }
+                ]
+            },
+            mango: {
+                overview: {
+                    en: "Mango is a tropical fruit tree that needs proper care during flowering and fruiting.",
+                    hi: "आम एक उष्णकटिबंधीय फल वृक्ष है जिसे फूलने और फलने के दौरान उचित देखभाल की आवश्यकता होती है।",
+                    or: "ଆମ ଏକ ଉଷ୍ଣାଂଶୀୟ ଫଳ ଗଛ ଯାହାକୁ ଫୁଲ ଏବଂ ଫଳ ହେବା ସମୟରେ ଠିକ୍ ଯତ୍ନ ଆବଶ୍ୟକ।"
+                },
+                practices: [
+                    {
+                        title: { en: "Flower Management", hi: "फूल प्रबंधन", or: "ଫୁଲ ପରିଚାଳନା" },
+                        desc: { en: "Protect blossoms from pests and ensure good nutrition.", hi: "कीटों से फूलों की रक्षा करें और अच्छी पोषण सुनिश्चित करें।", or: "କୀଟଖଣ୍ଡରୁ ଫୁଲକୁ ସୁରକ୍ଷିତ କରନ୍ତୁ ଏବଂ ଭଲ ପୋଷଣ ନିଶ୍ଚିତ କରନ୍ତୁ।" }
+                    }
+                ],
+                pests: [
+                    {
+                        name: { en: "Fruit Fly", hi: "फल मक्खी", or: "ଫଳ ପୋକା" },
+                        symptoms: { en: "Small spots on fruit and premature fruit drop.", hi: "फल पर छोटे धब्बे और समय से पहले फल गिरना।", or: "ଫଳରେ ଛୋଟ ଦାଗ ଏବଂ ଅଗରୁ ଫଳ ଝଡ଼ିବା।" },
+                        control: { en: "Use traps and maintain orchard hygiene.", hi: "जाल का उपयोग करें और बगीचे की सफाई बनाए रखें।", or: "ଟ୍ରାପ ବ୍ୟବହାର କରନ୍ତୁ ଏବଂ ବଗିଚା ସ୍ୱଚ୍ଛ ରଖନ୍ତୁ।" }
+                    }
+                ],
+                seasonal: {
+                    kharif: {
+                        en: "Manage irrigation carefully during flowering and fruit set.",
+                        hi: "फूल आने और फल सेट के दौरान सिंचाई सावधानी से प्रबंधित करें।",
+                        or: "ଫୁଲ ଏବଂ ଫଳ ଗଠନ ସମୟରେ ସିଞ୍ଚାଇ ସାବଧାନରେ ପରିଚାଳନା କରନ୍ତୁ।"
+                    }
+                },
+                yieldTips: [
+                    {
+                        title: { en: "Thinning", hi: "पातल करना", or: "ପାତଳ କରିବା" },
+                        desc: { en: "Thin excess fruit to improve size and quality.", hi: "आकार और गुणवत्ता सुधारने के लिए अतिरिक्त फलों को पतला करें।", or: "ଆକାର ଏବଂ ଗୁଣବତ୍ତା ସुधାରିବା ପାଇଁ ଅତିରିକ୍ତ ଫଳ ହଟାନ୍ତୁ।" }
+                    }
+                ]
+            },
+            banana: {
+                overview: {
+                    en: "Banana is a fast-growing fruit crop that needs rich soil and frequent watering.",
+                    hi: "केला एक तेजी से बढ़ने वाला फलों की फसल है जिसे उर्वर मिट्टी और बार-बार पानी की आवश्यकता होती है।",
+                    or: "କଳା ଏକ ଦ୍ରୁତ ବୃଦ୍ଧିଶୀଳ ଫଳ ଫସଲ ଯାହାକୁ ଧନାତ୍ମକ ମାଟି ଏବଂ ପ୍ରାୟ ଜଳୀୟକରଣ ଆବଶ୍ୟକ।"
+                },
+                practices: [
+                    {
+                        title: { en: "Mulching", hi: "मल्चिंग", or: "ମଲ୍ଚିଂ" },
+                        desc: { en: "Keep the base moist with organic mulch.", hi: "जैविक मल्च से बेस को नम रखें।", or: "ଜୈବିକ ମଲ୍ଚ ସହିତ ଆଧାରକୁ ଆରଦ୍ର ରଖନ୍ତୁ।" }
+                    }
+                ],
+                pests: [
+                    {
+                        name: { en: "Panama disease", hi: "पनामा रोग", or: "ପାନାମା ରୋଗ" },
+                        symptoms: { en: "Yellowing leaves and wilting.", hi: "पत्ते पीले हो रहे हैं और मुरझा रहे हैं।", or: "ପତ୍ର ପିତଳା ହେବା ଏବଂ ଝଡ଼ିବା।" },
+                        control: { en: "Use resistant varieties and avoid waterlogging.", hi: "प्रतिरोधी किस्में उपयोग करें और जलभराव से बचें।", or: "ପ୍ରତିରୋଧୀ ଜାତି ବ୍ୟବହାର କରନ୍ତୁ ଏବଂ ଜଳଭର୍ତ୍ତି ଠାରୁ ଦୂରେ ରହନ୍ତୁ।" }
+                    }
+                ],
+                seasonal: {
+                    kharif: {
+                        en: "Ensure regular watering and remove old leaves.",
+                        hi: "नियमित पानी दें और पुरानी पत्तियाँ हटा दें।",
+                        or: "ନିୟମିତ ଜଳ ଦିଅନ୍ତୁ ଏବଂ ପୁରୁଣା ପତ୍ର ହଟାନ୍ତୁ।"
+                    }
+                },
+                yieldTips: [
+                    {
+                        title: { en: "Stabilization", hi: "स्थिरीकरण", or: "ସ୍ଥିରତା" },
+                        desc: { en: "Support banana plants to prevent lodging.", hi: "केला के पौधों को गिरने से बचाने के लिए सहारा दें।", or: "କଳା ଗଛକୁ ଝରିବାରୁ ବଚାଇବାକୁ ସହାରା ଦିଅନ୍ତୁ।" }
+                    }
+                ]
+            },
+            groundnut: {
+                overview: {
+                    en: "Groundnut is a legume crop that prefers sandy loam soil and moderate rainfall.",
+                    hi: "मूंगफली एक दलहनी फसल है जिसे रेतीली दोमट मिट्टी और मध्यम बारिश पसंद है।",
+                    or: "ମଟର ଏକ ଡାଳ ଫସଲ ଯାହାକୁ ବାଳୁଆ ଲୋମ୍ ମାଟି ଏବଂ ମଧ୍ୟମ ବର୍ଷା ପସନ୍ଦ।"
+                },
+                practices: [
+                    {
+                        title: { en: "Weed Control", hi: "घास नियंत्रण", or: "ଘାସ ନିୟନ୍ତ୍ରଣ" },
+                        desc: { en: "Control weeds early and keep soil loose.", hi: "जल्द ही खरपतवार नियंत्रित करें और मिट्टी ढीली रखें।", or: "ଆରମ୍ଭରୁ ଘାସ ନିୟନ୍ତ୍ରଣ କରନ୍ତୁ ଏବଂ ମାଟିକୁ ଢିଳା ରଖନ୍ତୁ।" }
+                    }
+                ],
+                pests: [
+                    {
+                        name: { en: "Aphids", hi: "एफिड्स", or: "ଏଫିଡ୍ସ" },
+                        symptoms: { en: "Sticky leaves and reduced pod set.", hi: "चिपचिपे पत्ते और कम पॉड सेट।", or: "ଚିପ୍ଚିପା ପତ୍ର ଏବଂ କମ୍ ପଡ଼ ସେଟ୍।" },
+                        control: { en: "Use neem spray and practice crop rotation.", hi: "नीम का स्प्रे करें और फसल चक्र प्रथाओं का पालन करें।", or: "ନୀମ ସ୍ପ୍ରେ ବ୍ୟବହାର କରନ୍ତୁ ଏବଂ ଫସଲ ଚକ୍ର ଅନୁସରଣ କରନ୍ତୁ।" }
+                    }
+                ],
+                seasonal: {
+                    kharif: {
+                        en: "Plant at the start of monsoon and harvest after 120 days.",
+                        hi: "मानसून की शुरुआत में लगाएं और 120 दिनों के बाद काटें।",
+                        or: "ବର୍ଷା ଆରମ୍ଭରେ ବୁଣନ୍ତୁ ଏବଂ 120 ଦିନ ପରେ କାଟନ୍ତୁ।" }
+                },
+                yieldTips: [
+                    {
+                        title: { en: "Harvest Timing", hi: "कटाई का समय", or: "କାଟନି ସମୟ" },
+                        desc: { en: "Harvest when pods mature to avoid losses.", hi: "नुकसान से बचने के लिए पॉड पकने पर काटें।", or: "କ୍ଷତି ରୋକିବା ପାଇଁ ପଡ଼ ପକିଲାବେଳେ କାଟନ୍ତୁ।" }
+                    }
+                ]
+            },
+            chilli: {
+                overview: {
+                    en: "Chilli is a spice crop that needs warm weather and regular pest scouting.",
+                    hi: "मिर्च एक मसाला फसल है जिसे गर्म मौसम और नियमित कीट निरीक्षण की आवश्यकता होती है।",
+                    or: "ମରିଚ୍ଛ ଏକ ମସଲା ଫସଲ ଯାହାକୁ ଗରମ ହବାମାନ ଏବଂ ନିୟମିତ କୀଟ ନିରୀକ୍ଷଣ ଆବଶ୍ୟକ।"
+                },
+                practices: [
+                    {
+                        title: { en: "Mulching", hi: "मल्चिंग", or: "ମଲ୍ଚିଂ" },
+                        desc: { en: "Mulch to retain moisture and suppress weeds.", hi: "नमी बनाए रखने और खरपतवार दबाने के लिए मल्च करें।", or: "ଆରଦ୍ରତା ରଖିବା ଏବଂ ଘାସ ଦମାଇବା ପାଇଁ ମଲ୍ଚ କରନ୍ତୁ।" }
+                    }
+                ],
+                pests: [
+                    {
+                        name: { en: "Thrips", hi: "थ्रिप्स", or: "ଥ୍ରିପସ୍" },
+                        symptoms: { en: "Silvery leaves and distorted pods.", hi: "चमकदार पत्ते और विकृत फलियाँ।", or: "ଚମକଦାର ପତ୍ର ଏବଂ ବିକୃତ ପରିକାର।" },
+                        control: { en: "Spray recommended insecticides and remove affected plants.", hi: "अनुशंसित कीटनाशक छिड़कें और प्रभावित पौध 제거 करें।", or: "ସୁପାରିଶ୍ତ କୀଟନାଶକ ସ୍ପ୍ରେ କରନ୍ତୁ ଏବଂ ପ୍ରଭାବିତ ଉଦଭିଦ ହଟାନ୍ତୁ।" }
+                    }
+                ],
+                seasonal: {
+                    kharif: {
+                        en: "Plant after the first rains and protect plants from heavy wind.",
+                        hi: "पहली बारिश के बाद लगाएं और पौधों को तेज हवा से बचाएं।",
+                        or: "ପ୍ରଥମ ବର୍ଷା ପରେ ବୁଣନ୍ତୁ ଏବଂ ଗଛକୁ ତୀବ୍ର ପବନରୁ ସୁରକ୍ଷିତ ରଖନ୍ତୁ।"
+                    }
+                },
+                yieldTips: [
+                    {
+                        title: { en: "Fertilizer", hi: "उर्वरक", or: "ଉର୍ବରକ" },
+                        desc: { en: "Use balanced nutrients to support flowering and fruit set.", hi: "फूल आने और फल बनने के लिए संतुलित पोषक तत्वों का उपयोग करें।", or: "ଫୁଳ ଏବଂ ଫଳ ଗଠନକୁ ସମର୍ଥନ କରିବାକୁ ସନ୍ତୁଳିତ ପୋଷକ ଉପଯୋଗ କରନ୍ତୁ।" }
+                    }
+                ]
+            },
+            sorghum: {
+                overview: {
+                    en: "Sorghum is a drought-tolerant cereal crop suited to dry regions.",
+                    hi: "ज्वार एक सूखा सहनशील अनाज फसल है जो शुष्क क्षेत्रों के लिए उपयुक्त है।",
+                    or: "ଜ୍ୱାର ଏକ ଶୂଷ୍କ ସହିଷ୍ଣୁ ଧାନ୍ୟ ଫସଲ ଯାହା ଶୁଷ୍କ ଅଞ୍ଚଳରେ ଉପଯୁକ୍ତ।"
+                },
+                practices: [
+                    {
+                        title: { en: "Low Water Use", hi: "कम पानी उपयोग", or: "କମ୍ ଜଳ ବ୍ୟବହାର" },
+                        desc: { en: "Use drought-tolerant varieties and conserve moisture.", hi: "सूखा सहनशील किस्में और नमी बनाए रखें।", or: "ଶୂଷ୍କ ସହିଷ୍ଣୁ ଜାତି ବ୍ୟବହାର କରନ୍ତୁ ଏବଂ ଆରଦ୍ରତା ରଖନ୍ତୁ।" }
+                    }
+                ],
+                pests: [
+                    {
+                        name: { en: "Stem Borer", hi: "तना छेदक", or: "କାଣ୍ଡ ଛେଦକ" },
+                        symptoms: { en: "Dead hearts and whiteheads.", hi: "मृत हृदय और सफेद सिर।", or: "ମୃତ ହୃଦୟ ଏବଂ ଧଳା ମୁଣ୍ଡ।" },
+                        control: { en: "Monitor fields and use resistant hybrids.", hi: "क्षेत्र की निगरानी करें और प्रतिरोधी हाइब्रिड का उपयोग करें।", or: "କ୍ଷେତ୍ର ନିରୀକ୍ଷଣ କରନ୍ତୁ ଏବଂ ପ୍ରତିରୋଧୀ ହାଇବ୍ରିଡ୍ ବ୍ୟବହାର କରନ୍ତୁ।" }
+                    }
+                ],
+                seasonal: {
+                    kharif: {
+                        en: "Sow at the start of monsoon and harvest in the fall.",
+                        hi: "मानसून की शुरुआत में बोएं और पतझड़ में काटें।",
+                        or: "ବର୍ଷା ଆରମ୍ଭରେ ବୁଣନ୍ତୁ ଏବଂ ଶରତ୍ରୁ କାଟନ୍ତୁ।"
+                    }
+                },
+                yieldTips: [
+                    {
+                        title: { en: "Weed Control", hi: "घास नियंत्रण", or: "ଘାସ ନିୟନ୍ତ୍ରଣ" },
+                        desc: { en: "Keep the field clean to maximize yields.", hi: "उत्पादकता बढ़ाने के लिए खेत को साफ रखें।", or: "ଉତ୍ପାଦନ ଅଧିକ କରିବାକୁ କ୍ଷେତ୍ରକୁ ସୁଚ୍ଛ ରଖନ୍ତୁ।" }
+                    }
+                ]
+            }
+        };
+
+        // Default crop data for other crops
+        const defaultCropData = {
+            overview: {
+                en: "Comprehensive guidance available for this crop. Select specific parameters for detailed advice.",
+                hi: "इस फसल के लिए व्यापक मार्गदर्शन उपलब्ध है। विस्तृत सलाह के लिए विशिष्ट पैरामीटर चुनें।",
+                or: "ଏହି ଫସଲ ପାଇଁ ବ୍ୟାପକ ମାର୍ଗଦର୍ଶନ ଉପଲବ୍ଧ। ବିସ୍ତୃତ ପରାମର୍ଶ ପାଇଁ ନିର୍ଦ୍ଦିଷ୍ଟ ପାରାମିଟର ବାଛନ୍ତୁ।"
+            },
+            practices: [
+                {
+                    title: { en: "General Best Practices", hi: "सामान्य सर्वोत्तम अभ्यास", or: "ସାଧାରଣ ସର୍ବୋତ୍ତମ ଅଭ୍ୟାସ" },
+                    desc: { en: "Follow integrated crop management practices", hi: "एकीकृत फसल प्रबंधन अभ्यास का पालन करें", or: "ଏକୀକୃତ ଫସଲ ପରିଚାଳନା ଅଭ୍ୟାସର ଅନୁସରଣ କରନ୍ତୁ" }
+                }
+            ],
+            pests: [
+                {
+                    name: { en: "Common Pests", hi: "सामान्य कीट", or: "ସାଧାରଣ କୀଟ" },
+                    symptoms: { en: "Monitor regularly for pest damage", hi: "कीट क्षति के लिए नियमित रूप से निगरानी करें", or: "କୀଟ କ୍ଷତି ପାଇଁ ନିୟମିତ ଭାବେ ନିରୀକ୍ଷଣ କରନ୍ତୁ" },
+                    control: { en: "Use integrated pest management", hi: "एकीकृत कीट प्रबंधन का उपयोग करें", or: "ଏକୀକୃତ କୀଟ ପରିଚାଳନା ବ୍ୟବହାର କରନ୍ତୁ" }
+                }
+            ],
+            seasonal: {
+                kharif: {
+                    en: "Suitable for monsoon season with proper drainage",
+                    hi: "उचित जल निकासी के साथ मानसून मौसम के लिए उपयुक्त",
+                    or: "ଉଚିତ ଜଳ ନିଷ୍କାସନ ସହିତ ବର୍ଷା ଋତୁ ପାଇଁ ଉପଯୁକ୍ତ"
+                },
+                rabi: {
+                    en: "Winter season crop requiring irrigation",
+                    hi: "सिंचाई की आवश्यकता वाली शीतकालीन फसल",
+                    or: "ସିଞ୍ଚାଇର ଆବଶ୍ୟକତା ଯୋଗ୍ୟ ଶୀତକାଳୀନ ଫସଲ"
+                }
+            },
+            yieldTips: [
+                {
+                    title: { en: "Regular Monitoring", hi: "नियमित निगरानी", or: "ନିୟମିତ ନିରୀକ୍ଷଣ" },
+                    desc: { en: "Monitor crop health and apply nutrients timely", hi: "फसल स्वास्थ्य की निगरानी करें और समय पर पोषक तत्व लागू करें", or: "ଫସଲ ସ୍ଵାସ୍ଥ୍ୟର ନିରୀକ୍ଷଣ କରନ୍ତୁ ଏବଂ ସମୟରେ ପୋଷକ ପ୍ରୟୋଗ କରନ୍ତୁ" }
+                }
+            ]
+        };
+
+        function getDefaultCropData(cropLabel) {
+            return {
+                overview: {
+                    en: `General advisory for ${cropLabel}: maintain soil health, choose quality seeds, and manage irrigation and nutrients as per your local climate.`,
+                    hi: `${cropLabel} के लिए सामान्य सलाह: मिट्टी की सेहत बनाए रखें, गुणवत्ता वाले बीज चुनें, और अपने स्थानीय जलवायु के अनुसार सिंचाई और पोषक तत्व प्रबंधित करें।`,
+                    or: `${cropLabel} ପାଇଁ ସାଧାରଣ ପରାମର୍ଶ: ମାଟିର ସ୍ୱାସ୍ଥ୍ୟ ବଜାୟ ରଖନ୍ତୁ, ଗୁଣମତାପୂର୍ଣ୍ଣ ବୀଜ ଚୟନ କରନ୍ତୁ, ଏବଂ ଆପଣଙ୍କର ସ୍ଥାନୀୟ ଜଳବାୟୁ ଅନୁଯାୟୀ ସିଞ୍ଚାଇ ଓ ପୋଷକ ପ୍ରବନ୍ଧନ କରନ୍ତୁ।`
+                },
+                practices: [
+                    {
+                        title: { en: "Seed Selection", hi: "बीज चयन", or: "ବୀଜ ଚୟନ" },
+                        desc: { en: "Pick certified seeds suited for your soil and region.", hi: "अपने मिट्टी और क्षेत्र के अनुसार प्रमाणित बीज चुनें।", or: "ଆପଣଙ୍କର ମାଟି ଏବଂ ଅଞ୍ଚଳ ପାଇଁ ଉପଯୁକ୍ତ ପ୍ରମାଣିତ ବୀଜ ଚୟନ କରନ୍ତୁ।" }
+                    },
+                    {
+                        title: { en: "Water Management", hi: "जल प्रबंधन", or: "ଜଳ ପରିଚାଳନା" },
+                        desc: { en: "Apply irrigation based on growth stage and weather conditions.", hi: "विकास चरण और मौसम की स्थिति के अनुसार सिंचाई करें।", or: "ବୃଦ୍ଧି ପର୍ଯ୍ୟାୟ ଏବଂ ହବାମାନ ଅବସ୍ଥା ଅନୁସାରେ ସିଞ୍ଚାଇ କରନ୍ତୁ।" }
+                    }
+                ],
+                pests: [
+                    {
+                        name: { en: "Pest Monitoring", hi: "कीट निगरानी", or: "କୀଟ ନିରୀକ୍ଷଣ" },
+                        symptoms: { en: "Check plants regularly for signs of pests or disease.", hi: "कीट या रोग के लक्षणों के लिए नियमित रूप से पौधों की जांच करें।", or: "କୀଟ କିମ୍ବା ରୋଗ ଲକ୍ଷଣ ପାଇଁ ନିୟମିତ ଭାବେ ଗଛ ପରୀକ୍ଷା କରନ୍ତୁ।" },
+                        control: { en: "Use integrated pest management and local control methods.", hi: "एकीकृत कीट प्रबंधन और स्थानीय नियंत्रण विधियों का उपयोग करें।", or: "ଏକୀକୃତ କୀଟ ପରିଚାଳନା ଏବଂ ସ୍ଥାନୀୟ ନିୟନ୍ତ୍ରଣ ପ୍ରଣାଳୀଗୁଡ଼ିକୁ ବ୍ୟବହାର କରନ୍ତୁ।" }
+                    }
+                ],
+                seasonal: {
+                    kharif: {
+                        en: "For monsoon planting, sow with the first rains and ensure proper drainage.",
+                        hi: "मानसून में बुआई के लिए पहली बारिश के साथ बोएं और उचित जल निकासी सुनिश्चित करें।",
+                        or: "ବର୍ଷା ଋତୁରେ ବୁଣିବା ପାଇଁ ପ୍ରଥମ ବର୍ଷା ସହିତ ବୁଣନ୍ତୁ ଏବଂ ଉଚିତ ଜଳ ନିଷ୍କାସନ ନିଶ୍ଚିତ କରନ୍ତୁ।"
+                    },
+                    rabi: {
+                        en: "For winter crops, maintain moisture and protect from cold stress.",
+                        hi: "ठंड के फसलों के लिए नमी बनाए रखें और ठंड से सुरक्षा करें।",
+                        or: "ଶୀତ ଫସଲ ପାଇଁ ଆରଦ୍ରତା ରଖନ୍ତୁ ଏବଂ ଥଣ୍ଡରୁ ସୁରକ୍ଷା କରନ୍ତୁ।"
+                    },
+                    zaid: {
+                        en: "For summer crops, water early and avoid heat stress in the field.",
+                        hi: "गर्मी की फसलों के लिए सुबह जल्दी पानी दें और खेत में गर्मी के तनाव से बचें।",
+                        or: "ଗର୍ମ ଫସଲ ପାଇଁ ସକାଳେ ପାଣି ଦିଅନ୍ତୁ ଏବଂ କ୍ଷେତ୍ରରେ ତାପତା ଚାପରୁ ବଚନ୍ତୁ।"
+                    }
+                },
+                yieldTips: [
+                    {
+                        title: { en: "Timely Care", hi: "समय पर देखभाल", or: "ସମୟମୂଳ୍ୟ ଯତ୍ନ" },
+                        desc: { en: "Monitor growth, weeds, and nutrient needs regularly.", hi: "विकास, खरपतवार और पोषक तत्वों की आवश्यकता की नियमित निगरानी करें।", or: "ବୃଦ୍ଧି, ଘାସ ଏବଂ ପୋଷକ ଆବଶ୍ୟକତାକୁ ନିୟମିତ ଭାବେ ଟ୍ର୍ୟାକ୍ କରନ୍ତୁ।" }
+                    }
+                ]
+            };
+        }
+
+        // DOM elements
+        const cropTypeSelect = document.getElementById('cropType');
+        const seasonSelect = document.getElementById('season');
+        const regionSelect = document.getElementById('region');
+        const getAdviceBtn = document.getElementById('getAdviceBtn');
+        const speakBtn = document.getElementById('speakBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        const speechStatus = document.getElementById('speechStatus');
+        const loading = document.getElementById('loading');
+        const customCropDiv = document.getElementById('customCropDiv');
+        const customSeasonDiv = document.getElementById('customSeasonDiv');
+        const customRegionDiv = document.getElementById('customRegionDiv');
+        const customCropInput = document.getElementById('customCrop');
+        const customSeasonInput = document.getElementById('customSeason');
+        const customRegionInput = document.getElementById('customRegion');
+
+        // Handle custom crop input
+        cropTypeSelect.addEventListener('change', function() {
+            if (this.value === 'other') {
+                customCropDiv.style.display = 'block';
+                customCropInput.required = true;
+            } else {
+                customCropDiv.style.display = 'none';
+                customCropInput.required = false;
+            }
+        });
+
+        // Handle custom season input
+        seasonSelect.addEventListener('change', function() {
+            if (this.value === 'other') {
+                customSeasonDiv.style.display = 'block';
+                customSeasonInput.required = true;
+            } else {
+                customSeasonDiv.style.display = 'none';
+                customSeasonInput.required = false;
+            }
+        });
+
+        // Handle custom region input
+        regionSelect.addEventListener('change', function() {
+            if (this.value === 'other') {
+                customRegionDiv.style.display = 'block';
+                customRegionInput.required = true;
+            } else {
+                customRegionDiv.style.display = 'none';
+                customRegionInput.required = false;
+            }
+        });
+
+        const overviewPanel = document.getElementById('cropOverview');
+        const practicesPanel = document.getElementById('bestPractices');
+        const pestPanel = document.getElementById('pestManagement');
+        const seasonalPanel = document.getElementById('seasonalGuide');
+        const yieldPanel = document.getElementById('yieldTips');
+
+        const overviewContent = document.getElementById('overviewContent');
+        const practicesContent = document.getElementById('practicesContent');
+        const pestContent = document.getElementById('pestContent');
+        const seasonalContent = document.getElementById('seasonalContent');
+        const yieldContent = document.getElementById('yieldContent');
+
+        let lastAdviceText = '';
+        const availableVoices = [];
+
+        function getCurrentLang() {
+            return localStorage.getItem('kc_lang') || 'en';
+        }
+
+        function getSpeechLanguage(lang) {
+            switch (lang) {
+                case 'hi': return 'hi-IN';
+                case 'or': return 'or-IN';
+                case 'te': return 'te-IN';
+                case 'ta': return 'ta-IN';
+                case 'kn': return 'kn-IN';
+                case 'ml': return 'ml-IN';
+                case 'mr': return 'mr-IN';
+                case 'gu': return 'gu-IN';
+                case 'bn': return 'bn-IN';
+                case 'pa': return 'pa-IN';
+                case 'ur': return 'ur-IN';
+                default: return 'en-US';
+            }
+        }
+
+        function refreshSpeechVoices() {
+            if (!window.speechSynthesis) return;
+            const voices = window.speechSynthesis.getVoices();
+            availableVoices.length = 0;
+            availableVoices.push(...voices);
+        }
+
+        function findSpeechVoice(lang) {
+            const locale = getSpeechLanguage(lang).toLowerCase();
+            const shortCode = locale.split('-')[0];
+            if (!availableVoices.length) refreshSpeechVoices();
+            let voice = availableVoices.find(v => v.lang.toLowerCase() === locale);
+            if (voice) return voice;
+            voice = availableVoices.find(v => v.lang.toLowerCase().startsWith(shortCode));
+            if (voice) return voice;
+            voice = availableVoices.find(v => v.name.toLowerCase().includes(shortCode));
+            return voice || null;
+        }
+
+        function updateSpeechStatus(message) {
+            if (!speechStatus) return;
+            speechStatus.textContent = message;
+            speechStatus.style.display = message ? 'block' : 'none';
+        }
+
+        function speakText(text, lang) {
+            if (!window.speechSynthesis) {
+                alert(window.__kcTranslate ? window.__kcTranslate('crop_speech_unsupported') : 'Speech synthesis is not supported in this browser.');
+                return;
+            }
+            refreshSpeechVoices();
+            const utterance = new SpeechSynthesisUtterance(text);
+            const locale = getSpeechLanguage(lang);
+            utterance.lang = locale;
+            const voice = findSpeechVoice(lang);
+            if (voice) {
+                utterance.voice = voice;
+            } else {
+                updateSpeechStatus(window.__kcTranslate ? window.__kcTranslate('crop_speech_voice_missing') : 'No voice found for selected language; using default voice.');
+            }
+            utterance.onstart = () => {
+                updateSpeechStatus(window.__kcTranslate ? window.__kcTranslate('crop_speech_playing') : 'Reading advice aloud...');
+                stopBtn.classList.remove('hidden');
+            };
+            utterance.onend = () => {
+                updateSpeechStatus('');
+                stopBtn.classList.add('hidden');
+            };
+            utterance.onerror = () => {
+                updateSpeechStatus('');
+                stopBtn.classList.add('hidden');
+            };
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // Display crop advice
+        function displayCropAdvice(crop, season, region) {
+            const lang = getCurrentLang();
+            const normalizedCrop = crop.trim();
+            const cropLabel = normalizedCrop || (window.__kcTranslate ? window.__kcTranslate('crop_select_option') : 'Selected Crop');
+            const data = cropData[normalizedCrop.toLowerCase()] || getDefaultCropData(cropLabel);
+
+            // Show overview
+            overviewContent.innerHTML = `
+                <p><strong>${window.__kcTranslate ? window.__kcTranslate('crop_selected_label') : 'Selected Crop'}:</strong> ${cropLabel}</p>
+                <p>${data.overview[lang] || data.overview.en}</p>
+            `;
+            overviewPanel.style.display = 'block';
+
+            // Show best practices
+            practicesContent.innerHTML = data.practices.map(practice => `
+                <div class="info-card">
+                    <h4>${practice.title[lang] || practice.title.en}</h4>
+                    <p>${practice.desc[lang] || practice.desc.en}</p>
+                </div>
+            `).join('');
+            practicesPanel.style.display = 'block';
+
+            // Show pest management
+            pestContent.innerHTML = data.pests.map(pest => `
+                <div class="pest-alert">
+                    <h4>${pest.name[lang] || pest.name.en}</h4>
+                    <p><strong>${window.__kcTranslate ? window.__kcTranslate('crop_symptoms_label') : 'Symptoms'}:</strong> ${pest.symptoms[lang] || pest.symptoms.en}</p>
+                    <p><strong>${window.__kcTranslate ? window.__kcTranslate('crop_control_label') : 'Control'}:</strong> ${pest.control[lang] || pest.control.en}</p>
+                </div>
+            `).join('');
+            pestPanel.style.display = 'block';
+
+            // Show seasonal guide
+            const seasonalData = (season && data.seasonal[season]) ? data.seasonal[season] : data.seasonal.kharif;
+            seasonalContent.innerHTML = `<p>${seasonalData[lang] || seasonalData.en}</p>`;
+            seasonalPanel.style.display = 'block';
+
+            // Show yield tips
+            yieldContent.innerHTML = data.yieldTips.map(tip => `
+                <div class="info-card">
+                    <h4>${tip.title[lang] || tip.title.en}</h4>
+                    <p>${tip.desc[lang] || tip.desc.en}</p>
+                </div>
+            `).join('');
+            yieldPanel.style.display = 'block';
+
+            const summaryParts = [
+                `${cropLabel}. ${data.overview[lang] || data.overview.en}`,
+                ...data.practices.slice(0, 2).map(practice => `${practice.title[lang] || practice.title.en}: ${practice.desc[lang] || practice.desc.en}`),
+                `${window.__kcTranslate ? window.__kcTranslate('crop_pest_title') : 'Pest Management'}: ${data.pests[0].name[lang] || data.pests[0].name.en}, ${data.pests[0].control[lang] || data.pests[0].control.en}`,
+                `${window.__kcTranslate ? window.__kcTranslate('crop_seasonal_title') : 'Seasonal Guide'}: ${seasonalData[lang] || seasonalData.en}`,
+                `${window.__kcTranslate ? window.__kcTranslate('crop_yield_title') : 'Yield Optimization Tips'}: ${data.yieldTips[0].title[lang] || data.yieldTips[0].title.en} - ${data.yieldTips[0].desc[lang] || data.yieldTips[0].desc.en}`
+            ];
+            lastAdviceText = summaryParts.join(' ');
+            speakBtn.classList.remove('hidden');
+            stopBtn.classList.add('hidden');
+            updateSpeechStatus('');
+        }
+
+        // Event listeners
+        getAdviceBtn.addEventListener('click', function() {
+            let crop = cropTypeSelect.value;
+            let season = seasonSelect.value;
+            let region = regionSelect.value;
+
+            if (crop === 'other') {
+                const customCrop = customCropInput.value.trim();
+                if (!customCrop) {
+                    alert('Please specify the crop name.');
+                    return;
+                }
+                crop = customCrop.toLowerCase();
+            }
+
+            if (season === 'other') {
+                const customSeason = customSeasonInput.value.trim();
+                if (!customSeason) {
+                    alert('Please specify the season.');
+                    return;
+                }
+                season = customSeason.toLowerCase();
+            }
+
+            if (region === 'other') {
+                const customRegion = customRegionInput.value.trim();
+                if (!customRegion) {
+                    alert('Please specify the region.');
+                    return;
+                }
+                region = customRegion.toLowerCase();
+            }
+
+            if (!crop || !crop.trim()) {
+                alert(window.__kcTranslate ? window.__kcTranslate('crop_select_required') : 'Please enter or select a crop type.');
+                return;
+            }
+
+            // Show loading
+            loading.style.display = 'block';
+            getAdviceBtn.disabled = true;
+            speakBtn.classList.add('hidden');
+            updateSpeechStatus('');
+
+            // Simulate processing time
+            setTimeout(() => {
+                loading.style.display = 'none';
+                getAdviceBtn.disabled = false;
+                displayCropAdvice(crop, season, region);
+            }, 1500);
+        });
+
+        function stopSpeech() {
+            if (window.speechSynthesis && window.speechSynthesis.speaking) {
+                window.speechSynthesis.cancel();
+                updateSpeechStatus(window.__kcTranslate ? window.__kcTranslate('crop_speech_stopped') : 'Speech stopped.');
+            }
+        }
+
+        speakBtn.addEventListener('click', function() {
+            const lang = getCurrentLang();
+            if (!lastAdviceText) return;
+            if (window.speechSynthesis && window.speechSynthesis.speaking) {
+                window.speechSynthesis.cancel();
+            }
+            speakText(lastAdviceText, lang);
+            stopBtn.classList.remove('hidden');
+        });
+
+        stopBtn.addEventListener('click', function() {
+            stopSpeech();
+            stopBtn.classList.add('hidden');
+        });
+
+        // Language selector
+        const langSelect = document.getElementById('langSelect');
+        langSelect.value = getCurrentLang();
+
+        langSelect.addEventListener('change', function() {
+            const newLang = this.value;
+            localStorage.setItem('kc_lang', newLang);
+            location.reload(); // Reload to apply new language
+        });
+
+        if (window.speechSynthesis) {
+            window.speechSynthesis.onvoiceschanged = refreshSpeechVoices;
+        }
+        refreshSpeechVoices();
+
+        // Initialize language on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Language is handled by i18n.js
+        });
+    </script>
+</body>
+</html>

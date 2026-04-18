@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title data-i18n-title="title_login">KrishiCare+ | Login</title>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#0f1b2e;
+      --text:#e8eefc;
+      --muted:#a9b5d1;
+      --border:rgba(255,255,255,.10);
+      --primary:#22c55e;
+      --primary2:#16a34a;
+      --danger:#ef4444;
+      --shadow: 0 20px 60px rgba(0,0,0,.45);
+      --radius: 18px;
+      --focus: 0 0 0 4px rgba(34,197,94,.18);
+
+      /* Change these paths to your image locations */
+      --bg-image: url("bg1.jpg");
+      --logo-image: url("logo.png");
+    }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+      color:var(--text);
+      display:grid;
+      place-items:center;
+      padding:24px;
+      position:relative;
+      overflow-x:hidden;
+      background: linear-gradient(180deg, #020613, #081325);
+    }
+
+    /* Background picture */
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      /* Fallback gradient always shows; photo overlays when available */
+      background-image:
+        radial-gradient(1200px 700px at 20% 10%, rgba(34,197,94,.16), transparent 60%),
+        radial-gradient(1000px 600px at 85% 30%, rgba(59,130,246,.15), transparent 55%),
+        linear-gradient(180deg, rgba(1,5,12,.94), rgba(7,13,24,.97)),
+        var(--bg-image);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      filter: saturate(1.05) contrast(1.05);
+      transform: scale(1.02);
+      z-index:-2;
+    }
+    /* Dark overlay for readability */
+    body::after{
+      content:"";
+      position:fixed;
+      inset:0;
+      background:
+        radial-gradient(1000px 600px at 20% 10%, rgba(34,197,94,.18), transparent 60%),
+        radial-gradient(900px 500px at 85% 30%, rgba(59,130,246,.16), transparent 55%),
+        linear-gradient(180deg, rgba(4,8,15,.92), rgba(8,14,26,.96));
+      z-index:-1;
+    }
+
+    .wrap{
+      width:min(520px, 100%);
+      display:block;
+    }
+    .card{
+      border:1px solid var(--border);
+      background: rgba(15,27,46,.75);
+      backdrop-filter: blur(10px);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      font-weight:800;
+      letter-spacing:.2px;
+      font-size:18px;
+      margin-bottom:16px;
+    }
+
+    /* Startup logo */
+    .brand-logo{
+      width:44px;
+      height:44px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background-color: rgba(255,255,255,.04);
+      box-shadow: 0 12px 30px rgba(0,0,0,.25);
+      object-fit: cover;
+    }
+    /* If the image fails to load, show a nice fallback block */
+    .brand-logo-fallback{
+      width:44px;
+      height:44px;
+      border-radius:14px;
+      background: linear-gradient(135deg, rgba(34,197,94,1), rgba(59,130,246,1));
+      display:grid;
+      place-items:center;
+      font-weight:900;
+      color:#051014;
+      border:1px solid rgba(255,255,255,.12);
+    }
+
+    .card{
+      padding:24px;
+    }
+    .card h2{
+      margin:0 0 6px;
+      font-size:22px;
+    }
+    .card .sub{
+      margin:0 0 18px;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    .alert{
+      border:1px solid rgba(239,68,68,.35);
+      background: rgba(239,68,68,.10);
+      color:#fecaca;
+      padding:10px 12px;
+      border-radius: 14px;
+      font-size:14px;
+      margin-bottom:14px;
+    }
+
+    form{ display:grid; gap:12px; }
+    label{
+      display:block;
+      font-size:13px;
+      color:var(--muted);
+      margin:0 0 6px;
+    }
+    .field{
+      width:100%;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      color:var(--text);
+      padding:12px 12px;
+      border-radius:14px;
+      outline:none;
+      transition: box-shadow .15s ease, border-color .15s ease;
+    }
+    .field:focus{
+      border-color: rgba(34,197,94,.45);
+      box-shadow: var(--focus);
+    }
+    .row{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      margin-top:2px;
+      flex-wrap:wrap;
+    }
+    .remember{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      color:var(--muted);
+      font-size:13px;
+      user-select:none;
+    }
+    .remember input{ accent-color: var(--primary); }
+    .link{
+      color:#b9d7ff;
+      text-decoration:none;
+      font-size:13px;
+    }
+    .link:hover{ text-decoration:underline; }
+
+    .btn{
+      width:100%;
+      border:none;
+      cursor:pointer;
+      background: linear-gradient(135deg, var(--primary), var(--primary2));
+      color:#05210f;
+      font-weight:800;
+      padding:12px 14px;
+      border-radius:14px;
+      transition: transform .08s ease, filter .15s ease;
+      margin-top:4px;
+    }
+    .btn:active{ transform: translateY(1px); }
+    .btn:hover{ filter: brightness(1.03); }
+
+    .footer{
+      margin-top:14px;
+      color:var(--muted);
+      font-size:13px;
+      text-align:center;
+    }
+
+    @media (max-width: 420px){
+      .card{ padding:18px; }
+    }
+
+    .top-actions{
+      display:flex;
+      justify-content:flex-end;
+      margin-bottom:10px;
+    }
+    .lang{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 10px;
+      border:1px solid var(--border);
+      background: rgba(15,27,46,.55);
+      border-radius: 14px;
+      backdrop-filter: blur(10px);
+    }
+    .lang label{
+      margin:0;
+      font-size:12px;
+      color: var(--muted);
+    }
+    .lang select{
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.92);
+      color: #0b1220;
+      border-radius: 10px;
+      padding:6px 8px;
+      outline:none;
+    }
+    .lang select option{
+      background: #ffffff;
+      color: #0b1220;
+    }
+
+    /* Splash screen */
+    .splash{
+      position:fixed;
+      inset:0;
+      display:grid;
+      place-items:center;
+      z-index:9999;
+      /* Keep bg.jpg visible; use a darker overlay for better contrast */
+      background-image:
+        radial-gradient(900px 520px at 20% 15%, rgba(34,197,94,.14), transparent 60%),
+        radial-gradient(820px 480px at 85% 35%, rgba(59,130,246,.12), transparent 55%),
+        linear-gradient(180deg, rgba(3,8,18,.92), rgba(8,14,28,.94)),
+        var(--bg-image);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      transition: opacity .35s ease, visibility .35s ease;
+    }
+    .splash.hide{
+      opacity:0;
+      visibility:hidden;
+      pointer-events:none;
+    }
+    .splash-inner{
+      display:grid;
+      place-items:center;
+      gap:12px;
+      padding:20px;
+      text-align:center;
+    }
+    .splash-logo{
+      /* ~1/6th of screen height, with sensible limits */
+      width: min(18vh, 240px);
+      height: min(18vh, 240px);
+      min-width: 120px;
+      min-height: 120px;
+      border-radius: 30px;
+      border:1px solid rgba(11,18,32,.10);
+      background: #ffffff;
+      object-fit: cover;
+      box-shadow:
+        0 18px 50px rgba(0,0,0,.16),
+        0 2px 10px rgba(0,0,0,.08);
+      animation: kc-bounce 2.5s cubic-bezier(.22,.61,.36,1) infinite;
+    }
+    .splash-text{
+      font-weight:900;
+      letter-spacing:.2px;
+      color:#0b1220;
+    }
+    .splash-sub{
+      color: rgba(11,18,32,.62);
+      font-size:13px;
+      margin-top:-6px;
+    }
+    @keyframes kc-bounce{
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-18px) scale(1.03); }
+    }
+    @media (prefers-reduced-motion: reduce){
+      .splash-logo{ animation: none; }
+      .splash{ transition: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="splash" class="splash" aria-label="Loading">
+    <div class="splash-inner">
+      <img id="splashLogo" class="splash-logo" src="logo.png" alt="KrishiCare+ logo" />
+      <div class="splash-text">KrishiCare+</div>
+      <div class="splash-sub">Loading…</div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <div class="top-actions" aria-label="Language selector">
+      <div class="lang">
+        <label for="langSelect" data-i18n="common_language">Language</label>
+        <select id="langSelect" aria-label="Select language"></select>
+      </div>
+    </div>
+    <section class="card">
+      <div class="brand">
+        <img class="brand-logo" src="pic1.jpg" alt="KrishiCare++ logo"
+             onerror="this.remove(); this.parentElement.insertAdjacentHTML('afterbegin','<div class=&quot;brand-logo-fallback&quot; aria-hidden=&quot;true&quot;>K+</div>');" />
+        <div>KrishiCare+</div>
+      </div>
+
+      <h2 data-i18n="login_heading">Login</h2>
+      <p class="sub" data-i18n="login_sub">Enter your details to continue.</p>
+
+      <!--
+      <div class="alert">Invalid email or password.</div>
+      -->
+
+      <form action="/login" method="post" autocomplete="on">
+        <div>
+          <label for="mobile" data-i18n="login_mobile">Mobile number</label>
+          <input class="field"
+                 id="mobile"
+                 name="mobile"
+                 type="tel"
+                 inputmode="numeric"
+                 placeholder="10-digit mobile number"
+                 data-i18n-placeholder="login_mobile_ph"
+                 required
+                 pattern="[0-9]{10}" />
+        </div>
+
+        <div>
+          <label for="password" data-i18n="login_password">Password</label>
+          <input class="field" id="password" name="password" type="password" placeholder="Enter your password" data-i18n-placeholder="login_password_ph" required />
+        </div>
+
+        <div class="row">
+          <label class="remember">
+            <input type="checkbox" name="remember" value="1" />
+            <span data-i18n="login_remember">Remember me</span>
+          </label>
+          <a class="link" href="./forgot-password.html" data-i18n="login_forgot">Forgot password?</a>
+        </div>
+
+        <button class="btn" type="submit" data-i18n="login_signin">Sign in</button>
+
+        <div class="footer">
+          <span data-i18n="login_no_account">Don’t have an account?</span>
+          <a class="link" href="./register.html" data-i18n="login_create_one">Create one</a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="./i18n.js"></script>
+  <script>
+    (function () {
+      const splash = document.getElementById("splash");
+      const splashLogo = document.getElementById("splashLogo");
+      const brandLogo = document.querySelector(".brand-logo");
+
+      // Use the same logo as the login card if it exists
+      if (brandLogo && brandLogo.getAttribute("src")) {
+        splashLogo.setAttribute("src", brandLogo.getAttribute("src"));
+      }
+
+      const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const delayMs = reduceMotion ? 250 : 1500;
+
+      window.addEventListener("load", () => {
+        window.setTimeout(() => {
+          splash?.classList.add("hide");
+        }, delayMs);
+      });
+    })();
+
+    // Handle login form submission
+    (function () {
+      const form = document.querySelector("form");
+      if (!form) return;
+
+      // Check for error in URL
+      const urlParams = new URLSearchParams(window.location.search);
+      const error = urlParams.get('error');
+      if (error) {
+        alert(error);
+      }
+
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+
+        if (!form.checkValidity()) {
+          alert("Please fill in all required fields correctly.");
+          return;
+        }
+
+        const phone = document.getElementById('mobile').value.trim();
+        const password = document.getElementById('password').value;
+
+        try {
+          const response = await fetch('/api/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ phone, password })
+          });
+
+          let result;
+          try {
+            result = await response.json();
+          } catch {
+            result = { message: response.statusText || 'Server returned an invalid response.' };
+          }
+
+          if (!response.ok) throw new Error(result.message || 'Login failed.');
+          window.location.href = './dashboard.html';
+        } catch (error) {
+          alert(error.message || 'Unable to complete login.');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

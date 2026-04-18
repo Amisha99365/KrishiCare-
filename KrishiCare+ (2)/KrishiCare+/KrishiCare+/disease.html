@@ -1,0 +1,1030 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title data-i18n-title="title_disease">KrishiCare+ | Disease Detection</title>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#0f1b2e;
+      --text:#e8eefc;
+      --muted:#a9b5d1;
+      --border:rgba(255,255,255,.10);
+      --primary:#22c55e;
+      --primary2:#16a34a;
+      --danger:#ef4444;
+      --warning:#f59e0b;
+      --shadow: 0 20px 60px rgba(0,0,0,.45);
+      --radius: 18px;
+      --focus: 0 0 0 4px rgba(34,197,94,.18);
+      --bg-image: url("bg.jpg");
+      --logo-image: url("logo.png");
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+      color:var(--text);
+      display:flex;
+      flex-direction:column;
+      padding:24px;
+      position:relative;
+      overflow-x:hidden;
+      background: linear-gradient(180deg, #070b14, var(--bg));
+    }
+
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      background-image:
+        radial-gradient(1200px 700px at 20% 10%, rgba(34,197,94,.22), transparent 60%),
+        radial-gradient(1000px 600px at 85% 30%, rgba(59,130,246,.20), transparent 55%),
+        linear-gradient(180deg, #070b14, var(--bg)),
+        var(--bg-image);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      filter: saturate(1.05) contrast(1.05);
+      transform: scale(1.02);
+      z-index:-2;
+    }
+
+    body::after{
+      content:"";
+      position:fixed;
+      inset:0;
+      background:
+        radial-gradient(1000px 600px at 20% 10%, rgba(34,197,94,.20), transparent 60%),
+        radial-gradient(900px 500px at 85% 30%, rgba(59,130,246,.18), transparent 55%),
+        linear-gradient(180deg, rgba(7,11,20,.82), rgba(11,18,32,.90));
+      z-index:-1;
+    }
+
+    .container{
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+      position: relative;
+      z-index: 1;
+    }
+
+    .header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:32px;
+      flex-wrap:wrap;
+      gap:16px;
+    }
+
+    .header-title h1{
+      margin: 0;
+      font-size: 28px;
+      letter-spacing: 0.2px;
+    }
+
+    .header-controls{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+
+    .lang{
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      background: rgba(15,27,46,.55);
+      border-radius: 14px;
+      backdrop-filter: blur(10px);
+    }
+
+    .lang label{
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .lang select{
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.92);
+      color: #0b1220;
+      border-radius: 10px;
+      padding: 6px 8px;
+      outline: none;
+    }
+
+    .btn{
+      border: 1px solid var(--border);
+      background: rgba(34,197,94,.1);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover{
+      background: rgba(34,197,94,.2);
+      border-color: var(--primary);
+    }
+
+    .btn-primary{
+      background: var(--primary);
+      color: #0b1220;
+      border-color: var(--primary);
+      font-weight: 700;
+    }
+
+    .btn-primary:hover{
+      background: var(--primary2);
+      border-color: var(--primary2);
+    }
+
+    .panel{
+      border: 1px solid var(--border);
+      background: rgba(15,27,46,.85);
+      backdrop-filter: blur(10px);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .upload-section{
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+    }
+
+    .upload-area{
+      border: 2px dashed rgba(34,197,94,.4);
+      border-radius: 16px;
+      padding: 40px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: rgba(34,197,94,.05);
+    }
+
+    .upload-area:hover{
+      border-color: var(--primary);
+      background: rgba(34,197,94,.1);
+    }
+
+    .upload-area.dragover{
+      border-color: var(--primary);
+      background: rgba(34,197,94,.15);
+    }
+
+    .upload-area input{
+      display: none;
+    }
+
+    .upload-icon{
+      font-size: 48px;
+      margin-bottom: 12px;
+    }
+
+    .upload-text{
+      font-size: 14px;
+      color: var(--muted);
+      margin: 8px 0;
+    }
+
+    .upload-hint{
+      font-size: 12px;
+      color: #7a8399;
+    }
+
+    .preview-area{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .preview-item{
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      background: rgba(255,255,255,.05);
+      border: 1px solid var(--border);
+    }
+
+    .preview-item img{
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .preview-remove{
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      background: rgba(239,68,68,.8);
+      color: white;
+      border: none;
+      border-radius: 4px;
+      width: 24px;
+      height: 24px;
+      cursor: pointer;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .button-group{
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .detection-results{
+      display: none;
+      animation: slideIn 0.3s ease-out;
+    }
+
+    .detection-results.active{
+      display: block;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .disease-card{
+      border: 1px solid var(--border);
+      background: rgba(15,27,46,.95);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .disease-card:hover{
+      border-color: var(--primary);
+      background: rgba(15,27,46,.99);
+    }
+
+    .disease-card.active{
+      border-color: var(--primary);
+      background: rgba(34,197,94,.05);
+    }
+
+    .disease-name{
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0 0 8px 0;
+      color: var(--text);
+    }
+
+    .disease-severity{
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
+    .severity-high{
+      background: rgba(239,68,68,.2);
+      color: #fca5a5;
+    }
+
+    .severity-medium{
+      background: rgba(245,158,11,.2);
+      color: #fcd34d;
+    }
+
+    .severity-low{
+      background: rgba(34,197,94,.2);
+      color: #86efac;
+    }
+
+    .disease-details{
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .info-section{
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .info-section-title{
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    .info-list{
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .info-list li{
+      padding: 6px 0;
+      padding-left: 20px;
+      position: relative;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .info-list li::before{
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .suggest-disease{
+      background: rgba(59,130,246,.05);
+      border: 1px solid rgba(59,130,246,.2);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .suggest-title{
+      font-size: 12px;
+      font-weight: 700;
+      color: #60a5fa;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    .suggest-list{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 8px;
+    }
+
+    .suggest-btn{
+      border: 1px solid rgba(59,130,246,.3);
+      background: rgba(59,130,246,.05);
+      color: #60a5fa;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12px;
+      transition: all 0.15s ease;
+    }
+
+    .suggest-btn:hover{
+      background: rgba(59,130,246,.1);
+      border-color: rgba(59,130,246,.5);
+    }
+
+    .tabs{
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .tab{
+      padding: 12px 16px;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      border-bottom: 2px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    .tab:hover{
+      color: var(--text);
+    }
+
+    .tab.active{
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .tab-content{
+      display: none;
+    }
+
+    .tab-content.active{
+      display: block;
+    }
+
+    @media (max-width: 768px) {
+      .header{
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .upload-area{
+        padding: 30px 20px;
+      }
+
+      .panel{
+        padding: 16px;
+      }
+
+      .disease-card{
+        padding: 16px;
+      }
+
+      .header-title h1{
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="header-title">
+        <h1 data-i18n="disease_heading">Disease Detection</h1>
+      </div>
+      <div class="header-controls">
+        <div class="lang">
+          <label for="langSelect" data-i18n="common_language">Language</label>
+          <select id="langSelect" aria-label="Select language"></select>
+        </div>
+        <a href="./dashboard.html" class="btn">← <span data-i18n="disease_back">Back to Dashboard</span></a>
+      </div>
+    </div>
+
+    <!-- Upload Section -->
+    <div class="panel">
+      <h2 data-i18n="disease_upload_title">Upload Crop Image</h2>
+      <p data-i18n="disease_upload_desc">Upload a clear image of the affected area to help identify the disease</p>
+      
+      <div class="upload-area" id="uploadArea">
+        <div class="upload-icon">📸</div>
+        <p class="upload-text" data-i18n="disease_upload_text">Click to upload or drag and drop</p>
+        <p class="upload-hint" data-i18n="disease_upload_hint">PNG, JPG up to 10MB</p>
+        <input type="file" id="fileInput" accept="image/png,image/jpeg" />
+      </div>
+
+      <div class="preview-area" id="previewArea"></div>
+
+      <div class="button-group">
+        <button class="btn btn-primary" id="detectBtn" data-i18n="disease_detect_btn">🔍 Detect Disease</button>
+        <button class="btn" id="clearBtn" data-i18n="disease_clear_btn">Clear</button>
+      </div>
+    </div>
+
+    <!-- Detection Results -->
+    <div class="detection-results" id="detectionResults">
+      <div class="panel">
+        <h2 data-i18n="disease_results_title">Detection Results</h2>
+        
+        <!-- Suggested Diseases -->
+        <div class="suggest-disease">
+          <div class="suggest-title" data-i18n="disease_possible_diseases">Possible Diseases</div>
+          <div class="suggest-list" id="suggestedDiseases"></div>
+        </div>
+
+        <!-- Disease Details Tabs -->
+        <div class="tabs" id="diseaseTabs"></div>
+        <div class="button-group">
+          <button class="btn hidden" id="speakBtn" data-i18n="disease_speak_btn">🔊 Speak Result</button>
+          <button class="btn hidden" id="stopBtn" data-i18n="disease_stop_btn">■ Stop Reading</button>
+        </div>
+        <p class="hint" id="speechStatus" style="display:none;color:#a9d7ad;font-size:0.95rem;"></p>
+        <div id="diseaseDetailsContainer"></div>
+      </div>
+    </div>
+
+    <!-- Common Diseases Reference -->
+    <div class="panel">
+      <h2 data-i18n="disease_reference_title">Common Crop Diseases Reference</h2>
+      <div id="diseaseReference"></div>
+    </div>
+  </div>
+
+  <script src="./i18n.js"></script>
+  <script>
+    // Disease database
+    const diseaseDatabase = {
+      en: {
+        diseases: [
+          {
+            id: "bacterial-leaf",
+            name: "Bacterial Leaf Blight",
+            severity: "high",
+            symptoms: ["Water-soaked lesions on leaves", "Yellow halo around lesions", "Leaf yellowing and wilting"],
+            treatment: ["Remove infected leaves", "Use copper-based fungicides", "Ensure proper plant spacing"],
+            prevention: ["Avoid overhead watering", "Use disease-free seeds", "Crop rotation"],
+            crops: ["Rice", "Wheat"]
+          },
+          {
+            id: "powdery-mildew",
+            name: "Powdery Mildew",
+            severity: "medium",
+            symptoms: ["White powdery coating on leaves", "Leaf curling", "Stunted growth"],
+            treatment: ["Remove affected leaves", "Apply sulfur sprays", "Improve air circulation"],
+            prevention: ["Avoid overcrowding", "Regular pruning", "Choose resistant varieties"],
+            crops: ["Wheat", "Barley", "Grapes"]
+          },
+          {
+            id: "early-blight",
+            name: "Early Blight",
+            severity: "medium",
+            symptoms: ["Brown spots on lower leaves", "Concentric ring pattern", "Leaf yellowing"],
+            treatment: ["Remove lower leaves", "Apply fungicide sprays", "Manage moisture"],
+            prevention: ["Proper plant spacing", "Mulching", "Fixed nitrogen supply"],
+            crops: ["Potato", "Tomato"]
+          },
+          {
+            id: "rust",
+            name: "Rust",
+            severity: "high",
+            symptoms: ["Orange or brown pustules on leaves", "Yellow areas around pustules", "Leaf premature drop"],
+            treatment: ["Apply sulfur or copper fungicides", "Remove infected leaves", "Improve ventilation"],
+            prevention: ["Use resistant varieties", "Avoid overhead irrigation", "Crop rotation"],
+            crops: ["Wheat", "Barley", "Oats"]
+          },
+          {
+            id: "anthracnose",
+            name: "Anthracnose",
+            severity: "medium",
+            symptoms: ["Dark brown sunken lesions", "Pink spore masses in wet conditions", "Leaf spot formation"],
+            treatment: ["Remove infected tissues", "Apply fungicide", "Reduce humidity"],
+            prevention: ["Use certified seeds", "Field sanitation", "Avoid leaf wetness"],
+            crops: ["Maize", "Sorghum", "Various vegetables"]
+          },
+          {
+            id: "septoria-leaf",
+            name: "Septoria Leaf Blotch",
+            severity: "medium",
+            symptoms: ["Tan-colored spots with dark borders", "Small black dots in center", "Leaf yellowing and death"],
+            treatment: ["Remove affected leaves", "Fungicide application", "Proper spacing"],
+            prevention: ["Sanitation", "Crop rotation", "Resistant varieties"],
+            crops: ["Wheat"]
+          }
+        ]
+      },
+      hi: {
+        diseases: [
+          {
+            id: "bacterial-leaf",
+            name: "जीवाणु पत्ती अंगमारी",
+            severity: "high",
+            symptoms: ["पत्तियों पर जल से भीगे हुए घाव", "घावों के चारों ओर पीली हलो", "पत्ती पीलापन और मुरझाना"],
+            treatment: ["संक्रमित पत्तियों को हटाएं", "तांबे आधारित कवकनाशी का उपयोग करें", "उचित पौधों की दूरी सुनिश्चित करें"],
+            prevention: ["सिर के ऊपर से सिंचाई से बचें", "रोग मुक्त बीज का उपयोग करें", "फसल चक्र"],
+            crops: ["चावल", "गेहूं"]
+          },
+          {
+            id: "powdery-mildew",
+            name: "तना विमारी",
+            severity: "medium",
+            symptoms: ["पत्तियों पर सफेद पाउडर कोटिंग", "पत्तियों की कर्लिंग", "वृद्धि में अवरोध"],
+            treatment: ["प्रभावित पत्तियों को हटाएं", "सल्फर स्प्रे लागू करें", "वायु परिसंचरण में सुधार करें"],
+            prevention: ["भीड़-भाड़ से बचें", "नियमित छंटाई", "प्रतिरोधी किस्मों का चुनाव"],
+            crops: ["गेहूं", "जौ", "अंगूर"]
+          },
+          {
+            id: "early-blight",
+            name: "प्रारंभिक अंगमारी",
+            severity: "medium",
+            symptoms: ["निचली पत्तियों पर भूरे रंग के धब्बे", "सांद्रिक वलय पैटर्न", "पत्ती पीलापन"],
+            treatment: ["निचली पत्तियों को हटाएं", "कवकनाशी स्प्रे लागू करें", "नमी को प्रबंधित करें"],
+            prevention: ["उचित पौधों की दूरी", "मल्चिंग", "निश्चित नाइट्रोजन की आपूर्ति"],
+            crops: ["आलू", "टमाटर"]
+          },
+          {
+            id: "rust",
+            name: "गेरुआ रोग",
+            severity: "high",
+            symptoms: ["पत्तियों पर नारंगी या भूरे रंग के पुस्टुल", "पुस्टुल के चारों ओर पीले क्षेत्र", "पत्ती समय से पहले गिरना"],
+            treatment: ["सल्फर या तांबे कवकनाशी लागू करें", "संक्रमित पत्तियों को हटाएं", "वेंटिलेशन में सुधार करें"],
+            prevention: ["प्रतिरोधी किस्मों का उपयोग करें", "ऊपरी सिंचाई से बचें", "फसल चक्र"],
+            crops: ["गेहूं", "जौ", "जई"]
+          }
+        ]
+      },
+      or: {
+        diseases: [
+          {
+            id: "bacterial-leaf",
+            name: "ଜୀବାଣୁ ପତ୍ର ଅଙ୍ଗମାରୀ",
+            severity: "high",
+            symptoms: ["ପତ୍ରମାନଙ୍କରେ ଜଳରେ ଭିଜା ଦାଗ", "ଘାଆ ଚାରିପାଖରେ ହଳଦୀ ହାଲୋ", "ପତ୍ର ଲାଲିଭାବ ଏବଂ ମୁରଝାଇଯିବା"],
+            treatment: ["ସଂକ୍ରମିତ ପତ୍ର ଅପସାରଣ କରନ୍ତୁ", "ତମ୍ବା ଭିତ୍ତିକ କବକନାଶକ ବ୍ୟବହାର କରନ୍ତୁ", "ଉପଯୁକ୍ତ ଉଦ୍ଭିଦ ବ୍ୟବଧାନ ନିଶ୍ଚିତ କରନ୍ତୁ"],
+            prevention: ["ଉଡ଼ାଜଳ ସିଂଚନରୁ ଦୂରେଇ ରୁହନ୍ତୁ", "ରୋଗମୁକ୍ତ ବୀଜ ବ୍ୟବହାର କରନ୍ତୁ", "ଫସଲ ଚକ୍ର"],
+            crops: ["ଧାନ", "ଗହ"]
+          },
+          {
+            id: "powdery-mildew",
+            name: "ଚୂର୍ଣ୍ଣ ମାଈଳ୍ଡିଉ",
+            severity: "medium",
+            symptoms: ["ପତ୍ରମାନଙ୍କରେ ଧଳା ଚୂର୍ଣ୍ଣ ଆବରଣ", "ପତ୍ର କୁଞ୍ଚିତ ହେବା", "ବୃଦ୍ଧିରେ ଅବରୋଧ"],
+            treatment: ["ପ୍ରଭାବିତ ପତ୍ର ଅପସାରଣ କରନ୍ତୁ", "ଗନ୍ଧକ ସ୍ପ୍ରେ ପ୍ରୟୋଗ କରନ୍ତୁ", "ବାୟୁ ସଂଚାଳନ ଉନ୍ନତ କରନ୍ତୁ"],
+            prevention: ["ଭିଡ଼ ତିଆରିରୁ ଦୂରେଇ ରୁହନ୍ତୁ", "ନିୟମିତ ଛଙ୍ଗାଳନ", "ପ୍ରତିରୋଧୀ କିସ୍ମଗୁଡିକ ବାଛନ୍ତୁ"],
+            crops: ["ଗହ", "ଯବ", "ଦ୍ରାକ୍ଷା"]
+          }
+        ]
+      }
+    };
+
+    let currentLang = "en";
+    let uploadedImages = [];
+    let selectedDisease = null;
+    let lastDiseaseText = '';
+    const availableVoices = [];
+
+    // Initialize
+    document.addEventListener("DOMContentLoaded", () => {
+      renderDiseaseReference();
+      setupEventListeners();
+      if (window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = refreshSpeechVoices;
+        refreshSpeechVoices();
+      }
+    });
+
+    function setupEventListeners() {
+      const uploadArea = document.getElementById("uploadArea");
+      const fileInput = document.getElementById("fileInput");
+      const detectBtn = document.getElementById("detectBtn");
+      const clearBtn = document.getElementById("clearBtn");
+
+      uploadArea.addEventListener("click", () => fileInput.click());
+      uploadArea.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        uploadArea.classList.add("dragover");
+      });
+      uploadArea.addEventListener("dragleave", () => uploadArea.classList.remove("dragover"));
+      uploadArea.addEventListener("drop", (e) => {
+        e.preventDefault();
+        uploadArea.classList.remove("dragover");
+        handleFiles(e.dataTransfer.files);
+      });
+
+      fileInput.addEventListener("change", (e) => handleFiles(e.target.files));
+      detectBtn.addEventListener("click", detectDisease);
+      clearBtn.addEventListener("click", clearFiles);
+      document.getElementById('speakBtn').addEventListener('click', function() {
+        if (!lastDiseaseText) return;
+        if (window.speechSynthesis && window.speechSynthesis.speaking) {
+          window.speechSynthesis.cancel();
+        }
+        speakText(lastDiseaseText, currentLang);
+        document.getElementById('stopBtn').classList.remove('hidden');
+      });
+      document.getElementById('stopBtn').addEventListener('click', function() {
+        stopSpeech();
+        this.classList.add('hidden');
+      });
+    }
+
+    function handleFiles(files) {
+      for (let file of files) {
+        if (file.type.startsWith("image/")) {
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            uploadedImages.push({
+              name: file.name,
+              data: e.target.result
+            });
+            renderPreview();
+          };
+          reader.readAsDataURL(file);
+        }
+      }
+    }
+
+    function renderPreview() {
+      const previewArea = document.getElementById("previewArea");
+      previewArea.innerHTML = uploadedImages.map((img, idx) => `
+        <div class="preview-item">
+          <img src="${img.data}" />
+          <button class="preview-remove" onclick="removeImage(${idx})">×</button>
+        </div>
+      `).join("");
+    }
+
+    function removeImage(idx) {
+      uploadedImages.splice(idx, 1);
+      renderPreview();
+    }
+
+    function clearFiles() {
+      uploadedImages = [];
+      document.getElementById("fileInput").value = "";
+      renderPreview();
+      document.getElementById("detectionResults").classList.remove("active");
+    }
+
+    function detectDisease() {
+      if (uploadedImages.length === 0) {
+        alert("Please upload an image first");
+        return;
+      }
+
+      const diseases = diseaseDatabase[currentLang]?.diseases || diseaseDatabase.en.diseases;
+      showDetectionResults(diseases);
+    }
+
+    function showDetectionResults(diseases) {
+      const resultsDiv = document.getElementById("detectionResults");
+      const suggestedDiv = document.getElementById("suggestedDiseases");
+      const tabsDiv = document.getElementById("diseaseTabs");
+      const detailsDiv = document.getElementById("diseaseDetailsContainer");
+
+      // Show suggested diseases
+      suggestedDiv.innerHTML = diseases.map(d => `
+        <button class="suggest-btn" onclick="selectDisease('${d.id}')">${d.name}</button>
+      `).join("");
+
+      // Create tabs
+      tabsDiv.innerHTML = diseases.map((d, idx) => `
+        <button class="tab ${idx === 0 ? 'active' : ''}" onclick="selectDisease('${d.id}')" data-disease="${d.id}">${d.name}</button>
+      `).join("");
+
+      // Show first disease details
+      if (diseases.length > 0) {
+        displayDiseaseDetails(diseases[0]);
+      }
+
+      resultsDiv.classList.add("active");
+      document.getElementById('stopBtn').classList.add('hidden');
+      updateSpeechStatus('');
+    }
+
+    function selectDisease(diseaseId) {
+      const diseases = diseaseDatabase[currentLang]?.diseases || diseaseDatabase.en.diseases;
+      const disease = diseases.find(d => d.id === diseaseId);
+      
+      if (disease) {
+        displayDiseaseDetails(disease);
+        document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+        document.querySelector(`[data-disease="${diseaseId}"]`)?.classList.add("active");
+      }
+    }
+
+    function displayDiseaseDetails(disease) {
+      const detailsDiv = document.getElementById("diseaseDetailsContainer");
+      const severityClass = `severity-${disease.severity}`;
+      const severityText = getLangText(`severity_${disease.severity}`);
+
+      detailsDiv.innerHTML = `
+        <div class="disease-card active">
+          <h3 class="disease-name">${disease.name}</h3>
+          <span class="disease-severity ${severityClass}">${severityText}</span>
+          
+          <div class="disease-details">
+            <div class="info-section">
+              <div class="info-section-title">${getLangText("disease_symptoms")}</div>
+              <ul class="info-list">
+                ${disease.symptoms.map(s => `<li>${s}</li>`).join("")}
+              </ul>
+            </div>
+
+            <div class="info-section">
+              <div class="info-section-title">${getLangText("disease_treatment")}</div>
+              <ul class="info-list">
+                ${disease.treatment.map(t => `<li>${t}</li>`).join("")}
+              </ul>
+            </div>
+
+            <div class="info-section">
+              <div class="info-section-title">${getLangText("disease_prevention")}</div>
+              <ul class="info-list">
+                ${disease.prevention.map(p => `<li>${p}</li>`).join("")}
+              </ul>
+            </div>
+
+            <div class="info-section">
+              <div class="info-section-title">${getLangText("disease_crops_affected")}</div>
+              <p style="font-size:13px; color: var(--muted); margin:0;">${disease.crops.join(", ")}</p>
+            </div>
+          </div>
+        </div>
+      `;
+      lastDiseaseText = `${disease.name}. ${getLangText("disease_symptoms")}: ${disease.symptoms.join(", ")} . ${getLangText("disease_treatment")}: ${disease.treatment.join(", ")} . ${getLangText("disease_prevention")}: ${disease.prevention.join(", ")} . ${getLangText("disease_crops_affected")}: ${disease.crops.join(", ")}.`;
+      document.getElementById('speakBtn').classList.remove('hidden');
+      document.getElementById('stopBtn').classList.add('hidden');
+      updateSpeechStatus('');
+    }
+
+    function renderDiseaseReference() {
+      const refDiv = document.getElementById("diseaseReference");
+      const diseases = diseaseDatabase[currentLang]?.diseases || diseaseDatabase.en.diseases;
+      
+      refDiv.innerHTML = diseases.map(d => `
+        <div class="disease-card">
+          <h3 class="disease-name">${d.name}</h3>
+          <span class="disease-severity severity-${d.severity}">${getLangText(`severity_${d.severity}`)}</span>
+          <p class="disease-details">${d.symptoms.join(" • ")}</p>
+        </div>
+      `).join("");
+    }
+
+    function getLangText(key) {
+      const texts = {
+        en: {
+          "severity_high": "High Severity",
+          "severity_medium": "Medium Severity",
+          "severity_low": "Low Severity",
+          "disease_symptoms": "Symptoms",
+          "disease_treatment": "Treatment",
+          "disease_prevention": "Prevention",
+          "disease_crops_affected": "Crops Affected"
+        },
+        hi: {
+          "severity_high": "उच्च गंभीरता",
+          "severity_medium": "मध्यम गंभीरता",
+          "severity_low": "कम गंभीरता",
+          "disease_symptoms": "लक्षण",
+          "disease_treatment": "उपचार",
+          "disease_prevention": "रोकथाम",
+          "disease_crops_affected": "प्रभावित फसलें"
+        },
+        or: {
+          "severity_high": "ଉଚ୍ଚ ଗୁରୁତ୍ଵ",
+          "severity_medium": "ମଧ୍ୟମ ଗୁରୁତ୍ଵ",
+          "severity_low": "ନିମ୍ନ ଗୁରୁତ୍ଵ",
+          "disease_symptoms": "ଲକ୍ଷଣ",
+          "disease_treatment": "ଚିକିତ୍ସା",
+          "disease_prevention": "ରୋକଥାମ",
+          "disease_crops_affected": "ପ୍ରଭାବିତ ଫସଲ"
+        }
+      };
+      return texts[currentLang]?.[key] || texts.en[key] || key;
+    }
+
+    function getSpeechLanguage(lang) {
+      switch (lang) {
+        case 'hi': return 'hi-IN';
+        case 'or': return 'or-IN';
+        default: return 'en-US';
+      }
+    }
+
+    function refreshSpeechVoices() {
+      if (!window.speechSynthesis) return;
+      const voices = window.speechSynthesis.getVoices();
+      availableVoices.length = 0;
+      availableVoices.push(...voices);
+    }
+
+    function findSpeechVoice(lang) {
+      const locale = getSpeechLanguage(lang).toLowerCase();
+      const shortCode = locale.split('-')[0];
+      if (!availableVoices.length) refreshSpeechVoices();
+      let voice = availableVoices.find(v => v.lang.toLowerCase() === locale);
+      if (voice) return voice;
+      voice = availableVoices.find(v => v.lang.toLowerCase().startsWith(shortCode));
+      if (voice) return voice;
+      voice = availableVoices.find(v => v.name.toLowerCase().includes(shortCode));
+      return voice || null;
+    }
+
+    function updateSpeechStatus(message) {
+      const status = document.getElementById('speechStatus');
+      if (!status) return;
+      status.textContent = message;
+      status.style.display = message ? 'block' : 'none';
+    }
+
+    function speakText(text, lang) {
+      if (!window.speechSynthesis) {
+        alert('Speech synthesis is not supported in this browser.');
+        return;
+      }
+      refreshSpeechVoices();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = getSpeechLanguage(lang);
+      const voice = findSpeechVoice(lang);
+      if (voice) {
+        utterance.voice = voice;
+      }
+      utterance.onstart = () => {
+        updateSpeechStatus('Reading detection details aloud...');
+      };
+      utterance.onend = () => {
+        updateSpeechStatus('');
+      };
+      utterance.onerror = () => {
+        updateSpeechStatus('');
+      };
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function stopSpeech() {
+      if (window.speechSynthesis && window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+        updateSpeechStatus('Speech stopped.');
+      }
+    }
+
+    // Override i18n language change to update disease data
+    const originalLangSelect = document.getElementById("langSelect");
+    if (originalLangSelect) {
+      originalLangSelect.addEventListener("change", (e) => {
+        currentLang = e.target.value;
+        renderDiseaseReference();
+        const detailsDiv = document.getElementById("diseaseDetailsContainer");
+        if (detailsDiv.innerHTML) {
+          const diseases = diseaseDatabase[currentLang]?.diseases || diseaseDatabase.en.diseases;
+          if (diseases.length > 0) {
+            displayDiseaseDetails(diseases[0]);
+          }
+        }
+      });
+    }
+  </script>
+
+  <!-- Add translation keys to i18n.js -->
+  <script>
+    // This would be added to i18n.js
+    const diseaseTranslations = {
+      en: {
+        disease_heading: "Disease Detection",
+        disease_upload_title: "Upload Crop Image",
+        disease_upload_desc: "Upload a clear image of the affected area to help identify the disease",
+        disease_upload_text: "Click to upload or drag and drop",
+        disease_upload_hint: "PNG, JPG up to 10MB",
+        disease_detect_btn: "Detect Disease",
+        disease_clear_btn: "Clear",
+        disease_speak_btn: "Speak Result",
+        disease_stop_btn: "Stop Reading",
+        disease_results_title: "Detection Results",
+        disease_possible_diseases: "Possible Diseases",
+        disease_reference_title: "Common Crop Diseases Reference",
+        disease_back: "Back to Dashboard",
+        title_disease: "KrishiCare+ | Disease Detection"
+      },
+      hi: {
+        disease_heading: "रोग पहचान",
+        disease_upload_title: "फसल की छवि अपलोड करें",
+        disease_upload_desc: "रोग की पहचान करने में मदद के लिए प्रभावित क्षेत्र की स्पष्ट छवि अपलोड करें",
+        disease_upload_text: "अपलोड करने के लिए क्लिक करें या ड्रैग करें",
+        disease_upload_hint: "PNG, JPG 10MB तक",
+        disease_detect_btn: "रोग पहचानें",
+        disease_clear_btn: "साफ करें",
+        disease_speak_btn: "परिणाम पढ़ें",
+        disease_stop_btn: "पढ़ना बंद करें",
+        disease_results_title: "पहचान परिणाम",
+        disease_possible_diseases: "संभावित रोग",
+        disease_reference_title: "सामान्य फसल रोग संदर्भ",
+        disease_back: "डैशबोर्ड पर वापस",
+        title_disease: "KrishiCare+ | रोग पहचान"
+      },
+      or: {
+        disease_heading: "ରୋଗ ଚିହ୍ନଟ",
+        disease_upload_title: "ଫସଲ ଚିତ୍ର ଅପଲୋଡ୍ କରନ୍ତୁ",
+        disease_upload_desc: "ରୋଗ ଚିହ୍ନଟ କରିବାରେ ସାହାଯ୍ୟ କରିବା ପାଇଁ ପ୍ରଭାବିତ କ୍ଷେତ୍ରର ସ୍ପଷ୍ଟ ଚିତ୍ର ଅପଲୋଡ୍ କରନ୍ତୁ",
+        disease_upload_text: "ଅପଲୋଡ୍ କରିବାକୁ ଅଥବା ଡ୍ରାଗ ଏବଂ ଡ୍ରପ୍ କରିବାକୁ କ୍ଲିକ୍ କରନ୍ତୁ",
+        disease_upload_hint: "PNG, JPG ୧୦MB ପର୍ୟ୍ୟନ୍ତ",
+        disease_detect_btn: "ରୋଗ ଚିହ୍ନଟ କରନ୍ତୁ",
+        disease_clear_btn: "ସଫା କରନ୍ତୁ",
+        disease_speak_btn: "ପରିଣାମ ପଢ଼ନ୍ତୁ",
+        disease_stop_btn: "ପଢ଼ିବା ବନ୍ଦ କରନ୍ତୁ",
+        disease_results_title: "ଚିହ୍ନଟ ଫଳାଫଳ",
+        disease_possible_diseases: "ସମ୍ଭାବ୍ୟ ରୋଗ",
+        disease_reference_title: "ସାଧାରଣ ଫସଲ ରୋଗ ରେଫରେନ୍ସ",
+        disease_back: "ଡ୍ୟାସ୍ବୋର୍ଡକୁ ଫେରନ୍ତୁ",
+        title_disease: "KrishiCare+ | ରୋଗ ଚିହ୍ନଟ"
+      }
+    };
+  </script>
+</body>
+</html>

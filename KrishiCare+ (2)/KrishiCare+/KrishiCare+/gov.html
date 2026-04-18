@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n-title="title_gov">KrishiCare+ | Government Schemes</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #00d4ff, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.8;
+        }
+
+        .search-section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .search-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .search-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .search-group label {
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #00d4ff;
+        }
+
+        .search-group select,
+        .search-group input {
+            padding: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #111;
+            font-size: 14px;
+        }
+
+        .search-group select option {
+            color: #111;
+            background: #fff;
+        }
+
+        .search-group select:focus,
+        .search-group input:focus {
+            outline: none;
+            border-color: #00d4ff;
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+        }
+
+        .search-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(45deg, #00d4ff, #00ff88);
+            border: none;
+            border-radius: 8px;
+            color: #1a1a2e;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 16px;
+        }
+
+        .search-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 212, 255, 0.4);
+        }
+
+        .schemes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+        }
+
+        .scheme-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+            border-left: 4px solid #00d4ff;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .scheme-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 212, 255, 0.2);
+        }
+
+        .scheme-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .scheme-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #00ff88;
+            margin-bottom: 5px;
+        }
+
+        .scheme-category {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            color: #00d4ff;
+        }
+
+        .scheme-description {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .scheme-benefits {
+            margin-bottom: 15px;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+
+        .benefit-item i {
+            color: #00ff88;
+            margin-right: 8px;
+            width: 14px;
+        }
+
+        .scheme-eligibility {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .scheme-eligibility h4 {
+            color: #ffa500;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+
+        .scheme-eligibility p {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        .scheme-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-secondary {
+            flex: 1;
+            padding: 8px 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 6px;
+            color: #e0e0e0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: #00d4ff;
+        }
+
+        .btn-primary {
+            flex: 1;
+            padding: 8px 12px;
+            background: linear-gradient(45deg, #00d4ff, #00ff88);
+            border: none;
+            border-radius: 6px;
+            color: #1a1a2e;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 3px 10px rgba(0, 212, 255, 0.3);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .modal-title {
+            color: #00ff88;
+            font-size: 1.5rem;
+            margin: 0;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: #e0e0e0;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ff6b6b;
+        }
+
+        .modal-body h3 {
+            color: #00d4ff;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .modal-body p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .modal-body ul {
+            margin-bottom: 15px;
+            padding-left: 20px;
+        }
+
+        .modal-body li {
+            margin-bottom: 5px;
+        }
+
+        .back-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(45deg, #00d4ff, #00ff88);
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .back-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(0, 212, 255, 0.5);
+        }
+
+        .back-btn i {
+            color: #1a1a2e;
+            font-size: 20px;
+        }
+
+        .language-selector {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .language-selector select {
+            padding: 8px 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #e0e0e0;
+            font-size: 14px;
+            backdrop-filter: blur(10px);
+        }
+
+        .language-selector select:focus {
+            outline: none;
+            border-color: #00d4ff;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 40px;
+            color: #00d4ff;
+        }
+
+        .loading i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            color: #888;
+        }
+
+        .application-status-section {
+            margin-top: 40px;
+        }
+
+        .application-status-section h2 {
+            color: #00ff88;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .application-status-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+            border-left: 4px solid #ffa500;
+        }
+
+        .application-status-card h3 {
+            color: #00d4ff;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .application-status-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .application-status-card li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .application-status-card li:last-child {
+            border-bottom: none;
+        }
+
+        .application-status-card strong {
+            color: #00ff88;
+        }
+
+        .application-status-card small {
+            color: #888;
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .search-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .schemes-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .scheme-actions {
+                flex-direction: column;
+            }
+
+            .modal-content {
+                width: 95%;
+                padding: 20px;
+            }
+
+            .language-selector {
+                position: relative;
+                top: auto;
+                right: auto;
+                margin-bottom: 20px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="language-selector">
+        <select id="langSelect">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी (Hindi)</option>
+            <option value="or">ଓଡ଼ିଆ (Odia)</option>
+        </select>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <img src="bg7.jpg" alt="Government Schemes Logo" class="logo" style="width: 60px; height: 60px; border-radius: 15px; margin-bottom: 15px; display: block; margin-left: auto; margin-right: auto;">
+            <h1 data-i18n="gov_heading">Government Schemes</h1>
+            <p data-i18n="gov_sub">Access comprehensive information about government schemes, subsidies, and agricultural policies</p>
+        </div>
+
+        <div class="search-section">
+            <div class="search-grid">
+                <div class="search-group">
+                    <label for="schemeCategory" data-i18n="gov_category">Category</label>
+                    <select id="schemeCategory">
+                        <option value="all" data-i18n="gov_all_categories">All Categories</option>
+                        <option value="subsidy" data-i18n="gov_subsidy">Subsidies</option>
+                        <option value="insurance" data-i18n="gov_insurance">Crop Insurance</option>
+                        <option value="credit" data-i18n="gov_credit">Credit Schemes</option>
+                        <option value="equipment" data-i18n="gov_equipment">Equipment Support</option>
+                        <option value="training" data-i18n="gov_training">Training Programs</option>
+                        <option value="other">Other (specify below)</option>
+                    </select>
+                </div>
+                <div id="customCategoryDiv" class="search-group" style="display: none;">
+                    <label for="customCategory">Specify category</label>
+                    <input type="text" id="customCategory" placeholder="Enter category name">
+                </div>
+
+                <div class="search-group">
+                    <label for="state" data-i18n="gov_state">State</label>
+                    <select id="state">
+                        <option value="all" data-i18n="gov_all_states">All States</option>
+                        <option value="andhra_pradesh">Andhra Pradesh</option>
+                        <option value="arunachal_pradesh">Arunachal Pradesh</option>
+                        <option value="assam">Assam</option>
+                        <option value="bihar">Bihar</option>
+                        <option value="chhattisgarh">Chhattisgarh</option>
+                        <option value="goa">Goa</option>
+                        <option value="gujarat" data-i18n="state_gujarat">Gujarat</option>
+                        <option value="haryana" data-i18n="state_haryana">Haryana</option>
+                        <option value="himachal_pradesh">Himachal Pradesh</option>
+                        <option value="jharkhand">Jharkhand</option>
+                        <option value="karnataka" data-i18n="state_karnataka">Karnataka</option>
+                        <option value="kerala">Kerala</option>
+                        <option value="madhya_pradesh">Madhya Pradesh</option>
+                        <option value="maharashtra" data-i18n="state_maharashtra">Maharashtra</option>
+                        <option value="manipur">Manipur</option>
+                        <option value="meghalaya">Meghalaya</option>
+                        <option value="mizoram">Mizoram</option>
+                        <option value="nagaland">Nagaland</option>
+                        <option value="odisha" data-i18n="state_odisha">Odisha</option>
+                        <option value="punjab" data-i18n="state_punjab">Punjab</option>
+                        <option value="rajasthan" data-i18n="state_rajasthan">Rajasthan</option>
+                        <option value="sikkim">Sikkim</option>
+                        <option value="tamilnadu" data-i18n="state_tamilnadu">Tamil Nadu</option>
+                        <option value="telangana">Telangana</option>
+                        <option value="tripura">Tripura</option>
+                        <option value="uttar_pradesh" data-i18n="state_uttarpradesh">Uttar Pradesh</option>
+                        <option value="uttarakhand">Uttarakhand</option>
+                        <option value="west_bengal" data-i18n="state_westbengal">West Bengal</option>
+                        <option value="other">Other (specify below)</option>
+                    </select>
+                </div>
+                <div id="customStateDiv" class="search-group" style="display: none;">
+                    <label for="customState">Specify state</label>
+                    <input type="text" id="customState" placeholder="Enter state name">
+                </div>
+
+                <div class="search-group">
+                    <label for="schemeSearch" data-i18n="gov_search">Search Schemes</label>
+                    <input type="text" id="schemeSearch" placeholder="Enter scheme name or keyword" data-i18n-placeholder="gov_search_placeholder">
+                </div>
+            </div>
+
+            <button class="search-btn" id="searchBtn" data-i18n="gov_search_btn">Search Schemes</button>
+        </div>
+
+        <div class="loading" id="loading">
+            <i class="fas fa-search fa-spin"></i>
+            <p data-i18n="gov_loading">Searching for relevant schemes...</p>
+        </div>
+
+        <div class="schemes-grid" id="schemesContainer">
+            <!-- Schemes will be populated here -->
+        </div>
+
+        <div class="no-results" id="noResults" style="display: none;">
+            <i class="fas fa-search" style="font-size: 3rem; margin-bottom: 15px; opacity: 0.5;"></i>
+            <p data-i18n="gov_no_results">No schemes found matching your criteria. Try adjusting your search filters.</p>
+        </div>
+
+        <!-- Application Status Section -->
+        <div class="application-status-section" style="margin-top: 40px;">
+            <h2 data-i18n="application_status_title">Application Status</h2>
+            <div class="application-status-card" id="application-status">
+                <!-- Application history will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for scheme details -->
+    <div class="modal" id="schemeModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle"></h2>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Modal content will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <button class="back-btn" onclick="window.location.href='dashboard.html'" title="Back to Dashboard">
+        <i class="fas fa-arrow-left"></i>
+    </button>
+
+    <script src="i18n.js"></script>
+    <script>
+        // Government schemes data
+        const schemesData = [
+            {
+                id: 1,
+                title: { en: "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)", hi: "प्रधान मंत्री किसान सम्मान निधि (PM-KISAN)", or: "ପ୍ରଧାନ ମନ୍ତ୍ରୀ କିସାନ ସମ୍ମାନ ନିଧି (PM-KISAN)" },
+                category: "subsidy",
+                description: {
+                    en: "Direct income support of ₹6,000 per year to farmer families",
+                    hi: "किसान परिवारों को सालाना ₹6,000 की प्रत्यक्ष आय सहायता",
+                    or: "କୃଷକ ପରିବାରଗୁଡ଼ିକୁ ବର୍ଷିକ ₹6,000 ର ପ୍ରତ୍ୟକ୍ଷ ଆୟ ସହାୟତା"
+                },
+                benefits: [
+                    { en: "₹2,000 quarterly installments", hi: "₹2,000 त्रैमासिक किस्तें", or: "₹2,000 ତ୍ରୈମାସିକ କିସ୍ତ" },
+                    { en: "No upper income limit", hi: "कोई ऊपरी आय सीमा नहीं", or: "କୌଣସି ଉପରି ଆୟ ସୀମା ନାହିଁ" },
+                    { en: "Direct bank transfer", hi: "प्रत्यक्ष बैंक स्थानांतरण", or: "ପ୍ରତ୍ୟକ୍ଷ ବ୍ୟାଙ୍କ ସ୍ଥାନାନ୍ତରଣ" }
+                ],
+                eligibility: {
+                    en: "Small and marginal farmers with landholding up to 2 hectares",
+                    hi: "2 हेक्टेयर तक भूमि रखने वाले छोटे और सीमांत किसान",
+                    or: "2 ହେକ୍ଟେୟାର ପର୍ୟ୍ୟନ୍ତ ଜମି ରଖିଥିବା ଛୋଟ ଏବଂ ସୀମାନ୍ତ କୃଷକ"
+                },
+                application: {
+                    en: "Apply through CSC centers or online portal",
+                    hi: "CSC केंद्रों या ऑनलाइन पोर्टल के माध्यम से आवेदन करें",
+                    or: "CSC କେନ୍ଦ୍ର କିମ୍ବା ଅନଲାଇନ୍ ପୋର୍ଟାଲ୍ ମାଧ୍ୟମରେ ଆବେଦନ କରନ୍ତୁ"
+                },
+                states: ["all"],
+                details: {
+                    en: "PM-KISAN provides income support to all landholding farmer families with cultivable land. The scheme ensures a steady income flow to farmers and helps them meet their agricultural expenses.",
+                    hi: "PM-KISAN सभी भूमि रखने वाले किसान परिवारों को आय सहायता प्रदान करता है। यह योजना किसानों को स्थिर आय प्रवाह सुनिश्चित करती है और उन्हें अपनी कृषि व्यय पूरा करने में मदद करती है।",
+                    or: "PM-KISAN ସମସ୍ତ ଜମି ରଖିଥିବା କୃଷକ ପରିବାରଗୁଡ଼ିକୁ ଆୟ ସହାୟତା ପ୍ରଦାନ କରେ। ଏହି ଯୋଜନା କୃଷକମାନଙ୍କୁ ସ୍ଥିର ଆୟ ପ୍ରବାହ ନିଶ୍ଚିତ କରେ ଏବଂ ସେମାନଙ୍କୁ ନିଜର କୃଷି ଖର୍ଚ୍ଚ ପୂରଣ କରିବାରେ ସାହାଯ୍ୟ କରେ।"
+                }
+            },
+            {
+                id: 2,
+                title: { en: "Pradhan Mantri Fasal Bima Yojana (PMFBY)", hi: "प्रधान मंत्री फसल बीमा योजना (PMFBY)", or: "ପ୍ରଧାନ ମନ୍ତ୍ରୀ ଫସଲ ବୀମା ଯୋଜନା (PMFBY)" },
+                category: "insurance",
+                description: {
+                    en: "Comprehensive crop insurance scheme for farmers",
+                    hi: "किसानों के लिए व्यापक फसल बीमा योजना",
+                    or: "କୃଷକମାନଙ୍କ ପାଇଁ ବ୍ୟାପକ ଫସଲ ବୀମା ଯୋଜନା"
+                },
+                benefits: [
+                    { en: "Coverage against natural calamities", hi: "प्राकृतिक आपदाओं के खिलाफ कवरेज", or: "ପ୍ରାକୃତିକ ଆପଦାକୁ ବିରୁଦ୍ଧରେ କଭରେଜ୍" },
+                    { en: "Low premium rates (1.5-5%)", hi: "कम प्रीमियम दर (1.5-5%)", or: "କମ୍ ପ୍ରୀମିୟମ୍ ଦର (1.5-5%)" },
+                    { en: "Quick claim settlement", hi: "त्वरित दावा निपटान", or: "ତ୍ୱରିତ ଦାବି ନିପଟାନ" }
+                ],
+                eligibility: {
+                    en: "All farmers growing notified crops in notified areas",
+                    hi: "सूचित क्षेत्रों में सूचित फसलें उगाने वाले सभी किसान",
+                    or: "ସୂଚିତ ଅଞ୍ଚଳରେ ସୂଚିତ ଫସଲ ଉଗାଉଥିବା ସମସ୍ତ କୃଷକ"
+                },
+                application: {
+                    en: "Automatic enrollment with crop loan or through CSC",
+                    hi: "फसल ऋण के साथ स्वतः नामांकन या CSC के माध्यम से",
+                    or: "ଫସଲ ଋଣ ସହିତ ସ୍ୱତଃ ନାମାଙ୍କନ କିମ୍ବା CSC ମାଧ୍ୟମରେ"
+                },
+                states: ["all"],
+                details: {
+                    en: "PMFBY provides financial support to farmers suffering crop loss due to natural calamities, pests, and diseases. The scheme ensures minimum income security to farmers.",
+                    hi: "PMFBY प्राकृतिक आपदाओं, कीटों और रोगों के कारण फसल हानि झेलने वाले किसानों को वित्तीय सहायता प्रदान करता है। यह योजना किसानों को न्यूनतम आय सुरक्षा सुनिश्चित करती है।",
+                    or: "PMFBY ପ୍ରାକୃତିକ ଆପଦା, କୀଟ ଏବଂ ରୋଗ ଯୋଗୁଁ ଫସଲ କ୍ଷତି ଭୋଗୁଥିବା କୃଷକମାନଙ୍କୁ ଆର୍ଥିକ ସହାୟତା ପ୍ରଦାନ କରେ। ଏହି ଯୋଜନା କୃଷକମାନଙ୍କୁ ନ୍ୟୁନତମ ଆୟ ସୁରକ୍ଷା ନିଶ୍ଚିତ କରେ।"
+                }
+            },
+            {
+                id: 3,
+                title: { en: "Soil Health Card Scheme", hi: "मिट्टी स्वास्थ्य कार्ड योजना", or: "ମାଟି ସ୍ୱାସ୍ଥ୍ୟ କାର୍ଡ ଯୋଜନା" },
+                category: "training",
+                description: {
+                    en: "Free soil testing and health card distribution",
+                    hi: "मुफ्त मिट्टी परीक्षण और स्वास्थ्य कार्ड वितरण",
+                    or: "ମୁଫ୍ତ ମାଟି ପରୀକ୍ଷଣ ଏବଂ ସ୍ୱାସ୍ଥ୍ୟ କାର୍ଡ ବଣ୍ଟନ"
+                },
+                benefits: [
+                    { en: "Free soil testing every 3 years", hi: "हर 3 साल में मुफ्त मिट्टी परीक्षण", or: "ପ୍ରତ୍ୟେକ 3 ବର୍ଷରେ ମୁଫ୍ତ ମାଟି ପରୀକ୍ଷଣ" },
+                    { en: "Fertilizer recommendations", hi: "उर्वरक सिफारिशें", or: "ଉର୍ବରକ ସୁପାରିଶ" },
+                    { en: "Crop-specific advice", hi: "फसल-विशिष्ट सलाह", or: "ଫସଲ-ନିର୍ଦ୍ଦିଷ୍ଟ ପରାମର୍ଶ" }
+                ],
+                eligibility: {
+                    en: "All farmers with cultivable land",
+                    hi: "सभी किसान जिनके पास कृषि योग्य भूमि है",
+                    or: "ସମସ୍ତ କୃଷକ ଯାହାଙ୍କ ପାଖରେ କୃଷି ଯୋଗ୍ୟ ଜମି ଅଛି"
+                },
+                application: {
+                    en: "Contact local agriculture department or CSC",
+                    hi: "स्थानीय कृषि विभाग या CSC से संपर्क करें",
+                    or: "ସ୍ଥାନୀୟ କୃଷି ବିଭାଗ କିମ୍ବା CSC ସହିତ ଯୋଗାଯୋଗ କରନ୍ତୁ"
+                },
+                states: ["all"],
+                details: {
+                    en: "The Soil Health Card scheme provides farmers with soil test reports and recommendations for balanced fertilizer use. It helps in maintaining soil fertility and improving crop productivity.",
+                    hi: "मिट्टी स्वास्थ्य कार्ड योजना किसानों को मिट्टी परीक्षण रिपोर्ट और संतुलित उर्वरक उपयोग की सिफारिशें प्रदान करती है। यह मिट्टी की उर्वरता बनाए रखने और फसल उत्पादकता में सुधार करने में मदद करती है।",
+                    or: "ମାଟି ସ୍ୱାସ୍ଥ୍ୟ କାର୍ଡ ଯୋଜନା କୃଷକମାନଙ୍କୁ ମାଟି ପରୀକ୍ଷଣ ରିପୋର୍ଟ ଏବଂ ସନ୍ତୁଳିତ ଉର୍ବରକ ବ୍ୟବହାର ପାଇଁ ସୁପାରିଶ ପ୍ରଦାନ କରେ। ଏହା ମାଟିର ଉର୍ବରତା ବଜାୟ ରଖିବା ଏବଂ ଫସଲ ଉତ୍ପାଦକତାରେ ଉନ୍ନତି କରିବାରେ ସାହାଯ୍ୟ କରେ।"
+                }
+            },
+            {
+                id: 4,
+                title: { en: "Kisan Credit Card (KCC)", hi: "किसान क्रेडिट कार्ड (KCC)", or: "କିସାନ୍ କ୍ରେଡିଟ୍ କାର୍ଡ (KCC)" },
+                category: "credit",
+                description: {
+                    en: "Easy credit facility for farmers at low interest rates",
+                    hi: "कम ब्याज दरों पर किसानों के लिए आसान क्रेडिट सुविधा",
+                    or: "କମ୍ ସୁଧ ଦରରେ କୃଷକମାନଙ୍କ ପାଇଁ ସହଜ କ୍ରେଡିଟ୍ ସୁବିଧା"
+                },
+                benefits: [
+                    { en: "Credit limit up to ₹3 lakh", hi: "₹3 लाख तक क्रेडिट सीमा", or: "₹3 ଲକ୍ଷ ପର୍ୟ୍ୟନ୍ତ କ୍ରେଡିଟ୍ ସୀମା" },
+                    { en: "Low interest rates (4-7%)", hi: "कम ब्याज दर (4-7%)", or: "କମ୍ ସୁଧ ଦର (4-7%)" },
+                    { en: "Flexible repayment", hi: "लचीला पुनर्भुगतान", or: "ଲଚୀଲା ପୁନଃଭୁଗତାନ" }
+                ],
+                eligibility: {
+                    en: "Farmers with good credit history and land documents",
+                    hi: "अच्छा क्रेडिट इतिहास और भूमि दस्तावेज वाले किसान",
+                    or: "ଭଲ କ୍ରେଡିଟ୍ ଇତିହାସ ଏବଂ ଜମି ଦସ୍ତାବେଜ ଥିବା କୃଷକ"
+                },
+                application: {
+                    en: "Apply at nearest bank branch with land documents",
+                    hi: "भूमि दस्तावेज के साथ निकटतम बैंक शाखा में आवेदन करें",
+                    or: "ଜମି ଦସ୍ତାବେଜ ସହିତ ନିକଟତମ ବ୍ୟାଙ୍କ ଶାଖାରେ ଆବେଦନ କରନ୍ତୁ"
+                },
+                states: ["all"],
+                details: {
+                    en: "KCC provides timely credit to farmers for their agricultural needs including crop cultivation, irrigation, and farm equipment. It helps farmers meet their working capital requirements.",
+                    hi: "KCC किसानों को उनकी कृषि आवश्यकताओं के लिए समय पर क्रेडिट प्रदान करता है जिसमें फसल खेती, सिंचाई और कृषि उपकरण शामिल हैं। यह किसानों को उनकी कार्यशील पूंजी आवश्यकताओं को पूरा करने में मदद करता है।",
+                    or: "KCC କୃଷକମାନଙ୍କୁ ସେମାନଙ୍କ କୃଷି ଆବଶ୍ୟକତା ପାଇଁ ସମୟରେ କ୍ରେଡିଟ୍ ପ୍ରଦାନ କରେ ଯାହାରେ ଫସଲ ଚାଷ, ସିଞ୍ଚାଇ ଏବଂ କୃଷି ଉପକରଣ ଅନ୍ତର୍ଭୁକ୍ତ। ଏହା କୃଷକମାନଙ୍କୁ ସେମାନଙ୍କ କାର୍ଯ୍ୟଶୀଳ ପୁଂଜି ଆବଶ୍ୟକତା ପୂରଣ କରିବାରେ ସାହାଯ୍ୟ କରେ।"
+                }
+            },
+            {
+                id: 5,
+                title: { en: "Sub-Mission on Agricultural Mechanization (SMAM)", hi: "कृषि यंत्रीकरण उप-मिशन (SMAM)", or: "କୃଷି ଯନ୍ତ୍ରୀକରଣ ଉପ-ମିଶନ୍ (SMAM)" },
+                category: "equipment",
+                description: {
+                    en: "Subsidies for agricultural machinery and equipment",
+                    hi: "कृषि मशीनरी और उपकरणों पर सब्सिडी",
+                    or: "କୃଷି ଯନ୍ତ୍ରପାତି ଏବଂ ଉପକରଣରେ ସବସିଡି"
+                },
+                benefits: [
+                    { en: "25-50% subsidy on equipment", hi: "उपकरणों पर 25-50% सब्सिडी", or: "ଉପକରଣରେ 25-50% ସବସିଡି" },
+                    { en: "Custom hiring centers support", hi: "कस्टम हायरिंग सेंटर सहायता", or: "କଷ୍ଟମ୍ ହାଏରିଂ ସେଣ୍ଟର୍ ସହାୟତା" },
+                    { en: "Training and demonstration", hi: "प्रशिक्षण और प्रदर्शन", or: "ପ୍ରଶିକ୍ଷଣ ଏବଂ ପ୍ରଦର୍ଶନ" }
+                ],
+                eligibility: {
+                    en: "Individual farmers, groups, and cooperatives",
+                    hi: "व्यक्तिगत किसान, समूह और सहकारी समितियां",
+                    or: "ବ୍ୟକ୍ତିଗତ କୃଷକ, ସମୂହ ଏବଂ ସହକାରୀ ସମିତି"
+                },
+                application: {
+                    en: "Apply through state agriculture department",
+                    hi: "राज्य कृषि विभाग के माध्यम से आवेदन करें",
+                    or: "ରାଜ୍ୟ କୃଷି ବିଭାଗ ମାଧ୍ୟମରେ ଆବେଦନ କରନ୍ତୁ"
+                },
+                states: ["all"],
+                details: {
+                    en: "SMAM promotes farm mechanization by providing subsidies on various agricultural equipment. It helps in reducing drudgery, increasing productivity, and improving timeliness of farm operations.",
+                    hi: "SMAM विभिन्न कृषि उपकरणों पर सब्सिडी प्रदान करके कृषि यंत्रीकरण को बढ़ावा देता है। यह परिश्रम को कम करने, उत्पादकता बढ़ाने और कृषि संचालन की समयबद्धता में सुधार करने में मदद करता है।",
+                    or: "SMAM ବିଭିନ୍ନ କୃଷି ଉପକରଣରେ ସବସିଡି ପ୍ରଦାନ କରି କୃଷି ଯନ୍ତ୍ରୀକରଣକୁ ପ୍ରଚଳନ କରେ। ଏହା ପରିଶ୍ରମ କମ୍ କରିବା, ଉତ୍ପାଦକତା ବୃଦ୍ଧି କରିବା ଏବଂ କୃଷି କାର୍ଯ୍ୟର ସମୟବଦ୍ଧତାରେ ଉନ୍ନତି କରିବାରେ ସାହାୟ୍ୟ କରେ।"
+                }
+            },
+            {
+                id: 6,
+                title: { en: "National Agriculture Market (e-NAM)", hi: "राष्ट्रीय कृषि बाजार (e-NAM)", or: "ରାଷ୍ଟ୍ରୀୟ କୃଷି ବଜାର (e-NAM)" },
+                category: "training",
+                description: {
+                    en: "Online trading platform for agricultural commodities",
+                    hi: "कृषि वस्तुओं के लिए ऑनलाइन व्यापार मंच",
+                    or: "କୃଷି ବସ୍ତୁଗୁଡ଼ିକ ପାଇଁ ଅନଲାଇନ୍ ବ୍ୟାପାର ପ୍ଲାଟଫର୍ମ"
+                },
+                benefits: [
+                    { en: "Better price discovery", hi: "बेहतर मूल्य खोज", or: "ଉତ୍ତମ ମୂଲ୍ୟ ଆବିଷ୍କାର" },
+                    { en: "Reduced transaction costs", hi: "कम लेनदेन लागत", or: "କମ୍ କାରବାର ଖର୍ଚ୍ଚ" },
+                    { en: "Transparent trading", hi: "पारदर्शी व्यापार", or: "ପାରଦର୍ଶୀ ବ୍ୟାପାର" }
+                ],
+                eligibility: {
+                    en: "All farmers and traders registered with APMC",
+                    hi: "APMC के साथ पंजीकृत सभी किसान और व्यापारी",
+                    or: "APMC ସହିତ ପଞ୍ଜୀକୃତ ସମସ୍ତ କୃଷକ ଏବଂ ବ୍ୟାପାରୀ"
+                },
+                application: {
+                    en: "Register at nearest APMC or online portal",
+                    hi: "निकटतम APMC या ऑनलाइन पोर्टल पर पंजीकरण करें",
+                    or: "ନିକଟତମ APMC କିମ୍ବା ଅନଲାଇନ୍ ପୋର୍ଟାଲରେ ପଞ୍ଜୀକରଣ କରନ୍ତୁ"
+                },
+                states: ["andhra", "bihar", "gujarat", "haryana", "karnataka", "maharashtra", "odisha", "punjab", "rajasthan", "tamilnadu", "uttarpradesh", "westbengal"],
+                details: {
+                    en: "e-NAM provides a unified national market for agricultural commodities. It connects farmers directly with buyers across the country, ensuring better prices and reduced intermediaries.",
+                    hi: "e-NAM कृषि वस्तुओं के लिए एकीकृत राष्ट्रीय बाजार प्रदान करता है। यह किसानों को देश भर के खरीदारों से सीधे जोड़ता है, बेहतर कीमतें और कम मध्यस्थ सुनिश्चित करता है।",
+                    or: "e-NAM କୃଷି ବସ୍ତୁଗୁଡ଼ିକ ପାଇଁ ଏକୀକୃତ ରାଷ୍ଟ୍ରୀୟ ବଜାର ପ୍ରଦାନ କରେ। ଏହା କୃଷକମାନଙ୍କୁ ଦେଶଭର ଖରିଦ୍ଦାରଙ୍କ ସହିତ ସିଧାସଳଖ ଯୋଡ଼ିଥାଏ, ଉତ୍ତମ ମୂଲ୍ୟ ଏବଂ କମ୍ ମଧ୍ୟସ୍ଥ ନିଶ୍ଚିତ କରେ।"
+                }
+            }
+        ];
+
+        const portalUrls = {
+            1: 'https://pmkisan.gov.in/',
+            2: 'https://pmfby.gov.in/',
+            3: 'https://soilhealth.dac.gov.in/',
+            4: 'https://www.pnbindia.in/Kisan-Credit-Card.html',
+            5: 'https://agrimachinery.nic.in/',
+            6: 'https://www.enam.gov.in/'
+        };
+
+        // DOM elements
+        const searchBtn = document.getElementById('searchBtn');
+        const schemeCategory = document.getElementById('schemeCategory');
+        const stateSelect = document.getElementById('state');
+        const schemeSearch = document.getElementById('schemeSearch');
+        const schemesContainer = document.getElementById('schemesContainer');
+        const loading = document.getElementById('loading');
+        const noResults = document.getElementById('noResults');
+        const customCategoryDiv = document.getElementById('customCategoryDiv');
+        const customStateDiv = document.getElementById('customStateDiv');
+        const customCategoryInput = document.getElementById('customCategory');
+        const customStateInput = document.getElementById('customState');
+
+        // Handle custom category input
+        schemeCategory.addEventListener('change', function() {
+            if (this.value === 'other') {
+                customCategoryDiv.style.display = 'block';
+                customCategoryInput.required = true;
+            } else {
+                customCategoryDiv.style.display = 'none';
+                customCategoryInput.required = false;
+            }
+        });
+
+        // Handle custom state input
+        stateSelect.addEventListener('change', function() {
+            if (this.value === 'other') {
+                customStateDiv.style.display = 'block';
+                customStateInput.required = true;
+            } else {
+                customStateDiv.style.display = 'none';
+                customStateInput.required = false;
+            }
+        });
+
+        const modal = document.getElementById('schemeModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalBody = document.getElementById('modalBody');
+        const modalClose = document.getElementById('modalClose');
+
+        // Get current language
+        function getCurrentLang() {
+            return localStorage.getItem('kc_lang') || 'en';
+        }
+
+        // Filter schemes based on criteria
+        function filterSchemes(category, state, searchTerm) {
+            return schemesData.filter(scheme => {
+                const categoryMatch = category === 'all' || scheme.category === category;
+                const stateMatch = state === 'all' || scheme.states.includes(state) || scheme.states.includes('all');
+                const searchMatch = !searchTerm ||
+                    scheme.title.en.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                    scheme.title.hi.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                    scheme.title.or.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                    scheme.description.en.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                    scheme.description.hi.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                    scheme.description.or.toLowerCase().includes(searchTerm.toLowerCase());
+
+                return categoryMatch && stateMatch && searchMatch;
+            });
+        }
+
+        // Display schemes
+        function displaySchemes(schemes) {
+            const lang = getCurrentLang();
+
+            if (schemes.length === 0) {
+                schemesContainer.innerHTML = '';
+                noResults.style.display = 'block';
+                return;
+            }
+
+            noResults.style.display = 'none';
+
+            schemesContainer.innerHTML = schemes.map(scheme => `
+                <div class="scheme-card" data-id="${scheme.id}">
+                    <div class="scheme-header">
+                        <div>
+                            <div class="scheme-title">${scheme.title[lang] || scheme.title.en}</div>
+                            <div class="scheme-category">${scheme.category}</div>
+                        </div>
+                    </div>
+                    <div class="scheme-description">${scheme.description[lang] || scheme.description.en}</div>
+                    <div class="scheme-benefits">
+                        ${scheme.benefits.slice(0, 2).map(benefit => `
+                            <div class="benefit-item">
+                                <i class="fas fa-check-circle"></i>
+                                ${benefit[lang] || benefit.en}
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="scheme-eligibility">
+                        <h4>Eligibility</h4>
+                        <p>${scheme.eligibility[lang] || scheme.eligibility.en}</p>
+                    </div>
+                    <div class="scheme-actions">
+                        <button class="btn-secondary" onclick="showSchemeDetails(${scheme.id})">View Details</button>
+                        <a class="btn-primary" href="${portalUrls[scheme.id] || '#'}" target="_blank" rel="noopener noreferrer">
+                            Apply Now
+                        </a>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Show scheme details in modal
+        function showSchemeDetails(schemeId) {
+            const scheme = schemesData.find(s => s.id === schemeId);
+            if (!scheme) return;
+
+            const lang = getCurrentLang();
+
+            modalTitle.textContent = scheme.title[lang] || scheme.title.en;
+
+            modalBody.innerHTML = `
+                <h3>Description</h3>
+                <p>${scheme.description[lang] || scheme.description.en}</p>
+
+                <h3>Benefits</h3>
+                <ul>
+                    ${scheme.benefits.map(benefit => `<li>${benefit[lang] || benefit.en}</li>`).join('')}
+                </ul>
+
+                <h3>Eligibility Criteria</h3>
+                <p>${scheme.eligibility[lang] || scheme.eligibility.en}</p>
+
+                <h3>How to Apply</h3>
+                <p>${scheme.application[lang] || scheme.application.en}</p>
+
+                <h3>Detailed Information</h3>
+                <p>${scheme.details[lang] || scheme.details.en}</p>
+            `;
+
+            modal.style.display = 'block';
+        }
+
+        // Application tracking system
+        let applicationHistory = JSON.parse(localStorage.getItem('krishi_applications') || '[]');
+
+        // Save application attempt
+        function saveApplicationAttempt(schemeId, status, portalUrl) {
+            const application = {
+                id: Date.now(),
+                schemeId: schemeId,
+                timestamp: new Date().toISOString(),
+                status: status, // 'attempted', 'connected', 'failed'
+                portalUrl: portalUrl,
+                userId: localStorage.getItem('krishi_user_id')
+            };
+
+            applicationHistory.push(application);
+            localStorage.setItem('krishi_applications', JSON.stringify(applicationHistory));
+
+            // Update application status display
+            updateApplicationStatus();
+        }
+
+        // Update application status display
+        function updateApplicationStatus() {
+            const statusContainer = document.getElementById('application-status');
+            if (!statusContainer) return;
+
+            const lang = getCurrentLang();
+            let statusHtml = '';
+
+            if (applicationHistory.length === 0) {
+                if (lang === 'hi') {
+                    statusHtml = '<p>कोई आवेदन इतिहास नहीं मिला। ऊपर दिए गए योजनाओं में से किसी के लिए आवेदन करें।</p>';
+                } else if (lang === 'or') {
+                    statusHtml = '<p>କୌଣସି ଆବେଦନ ଇତିହାସ ମିଳିଲା ନାହିଁ। ଉପରେ ଦିଆଯାଇଥିବା ଯୋଜନାଗୁଡ଼ିକ ମଧ୍ୟରୁ କୌଣସି ଏକ ପାଇଁ ଆବେଦନ କରନ୍ତୁ।</p>';
+                } else {
+                    statusHtml = '<p>No application history found. Apply for any scheme above to get started.</p>';
+                }
+            } else {
+                // Show recent applications
+                const recentApps = applicationHistory.slice(-5).reverse(); // Last 5 applications
+
+                if (lang === 'hi') {
+                    statusHtml = '<h3>हाल के आवेदन</h3><ul>';
+                } else if (lang === 'or') {
+                    statusHtml = '<h3>ସାମ୍ପ୍ରତିକ ଆବେଦନ</h3><ul>';
+                } else {
+                    statusHtml = '<h3>Recent Applications</h3><ul>';
+                }
+
+                recentApps.forEach(app => {
+                    const scheme = schemesData.find(s => s.id === app.schemeId);
+                    if (scheme) {
+                        const date = new Date(app.timestamp).toLocaleDateString();
+                        const statusText = getStatusText(app.status, lang);
+
+                        statusHtml += `<li>
+                            <strong>${scheme.title[lang] || scheme.title.en}</strong><br>
+                            <small>${date} - ${statusText}</small>
+                        </li>`;
+                    }
+                });
+                statusHtml += '</ul>';
+            }
+
+            statusContainer.innerHTML = statusHtml;
+        }
+
+        // Get status text in current language
+        function getStatusText(status, lang) {
+            const statusTexts = {
+                'attempted': {
+                    en: 'Application Started',
+                    hi: 'आवेदन शुरू किया',
+                    or: 'ଆବେଦନ ଆରମ୍ଭ ହେଲା'
+                },
+                'connected': {
+                    en: 'Connected to Portal',
+                    hi: 'पोर्टल से कनेक्ट हुआ',
+                    or: 'ପୋର୍ଟାଲ୍ ସହିତ କନେକ୍ଟ ହେଲା'
+                },
+                'failed': {
+                    en: 'Connection Failed',
+                    hi: 'कनेक्शन विफल',
+                    or: 'କନେକ୍ସନ୍ ବିଫଳ'
+                }
+            };
+
+            return statusTexts[status]?.[lang] || statusTexts[status]?.en || status;
+        }
+
+        // Enhanced apply function with direct official portal linking
+        function applyForScheme(schemeId) {
+            const scheme = schemesData.find(s => s.id === schemeId);
+            const lang = getCurrentLang();
+
+            // Directly open the official government portal for the scheme
+            const portalUrls = {
+                1: 'https://pmkisan.gov.in/',
+                2: 'https://pmfby.gov.in/',
+                3: 'https://soilhealth.dac.gov.in/',
+                4: 'https://www.pnbindia.in/Kisan-Credit-Card.html',
+                5: 'https://agrimachinery.nic.in/',
+                6: 'https://www.enam.gov.in/'
+            };
+
+            const portalUrl = portalUrls[schemeId] || '';
+            saveApplicationAttempt(schemeId, portalUrl ? 'attempted' : 'failed', portalUrl);
+            showConnectionStatus(scheme, lang, portalUrl ? 'connecting' : 'failed');
+
+            if (portalUrl) {
+                redirectToPortal(portalUrl, scheme, lang);
+            } else {
+                showFallbackMessage(scheme, lang, '');
+            }
+        }
+
+        // Check if user is logged in
+        function checkUserLoginStatus() {
+            // Check for stored user session (this would be more sophisticated in real implementation)
+            const userSession = localStorage.getItem('krishi_user_session');
+            const userData = localStorage.getItem('krishi_user_data');
+            return userSession && userData;
+        }
+
+        // Show login prompt for unauthenticated users
+        function showLoginPrompt(scheme, lang) {
+            let message = '';
+            if (lang === 'hi') {
+                message = `${scheme.title.hi} के लिए आवेदन करने के लिए कृपया पहले लॉगिन करें। लॉगिन पेज पर जाने के लिए ठीक दबाएं।`;
+            } else if (lang === 'or') {
+                message = `${scheme.title.or} ପାଇଁ ଆବେଦନ କରିବା ପାଇଁ ଦୟାକରି ପ୍ରଥମେ ଲଗଇନ୍ କରନ୍ତୁ। ଲଗଇନ୍ ପେଜ୍ ଯିବା ପାଇଁ ଠିକ୍ ଦବାନ୍ତୁ।`;
+            } else {
+                message = `Please login first to apply for ${scheme.title.en}. Click OK to go to login page.`;
+            }
+
+            if (confirm(message)) {
+                window.location.href = 'login.html';
+            }
+        }
+
+        // Show connection status
+        function showConnectionStatus(scheme, lang, status) {
+            let message = '';
+            if (status === 'connecting') {
+                if (lang === 'hi') {
+                    message = `${scheme.title.hi} के लिए सरकारी सर्वर से कनेक्ट हो रहा है...`;
+                } else if (lang === 'or') {
+                    message = `${scheme.title.or} ପାଇଁ ସରକାରୀ ସର୍ଭର୍ ସହିତ କନେକ୍ଟ ହେଉଛି...`;
+                } else {
+                    message = `Connecting to government server for ${scheme.title.en}...`;
+                }
+            }
+
+            // You could show a toast notification here instead of alert
+            console.log('Connection Status:', message);
+        }
+
+        // Enhanced connect function with tracking
+        function connectToGovernmentAPI(schemeId, scheme, lang) {
+            const portalUrls = {
+                1: 'https://pmkisan.gov.in/',
+                2: 'https://pmfby.gov.in/',
+                3: 'https://soilhealth.dac.gov.in/',
+                4: 'https://www.pnbindia.in/Kisan-Credit-Card.html',
+                5: 'https://agrimachinery.nic.in/',
+                6: 'https://www.enam.gov.in/'
+            };
+
+            const url = portalUrls[schemeId];
+            if (url) {
+                saveApplicationAttempt(schemeId, 'connected', url);
+                redirectToPortal(url, scheme, lang);
+            } else {
+                saveApplicationAttempt(schemeId, 'failed', '');
+                showFallbackMessage(scheme, lang, '');
+            }
+        }
+
+        // Redirect to official government portal
+        function redirectToPortal(url, scheme, lang) {
+            try {
+                // Open in new tab/window
+                const newWindow = window.open(url, '_blank');
+
+                if (!newWindow) {
+                    // Fallback if popup blocked
+                    if (lang === 'hi') {
+                        alert(`${scheme.title.hi} के लिए आधिकारिक पोर्टल खोलने में समस्या हुई। कृपया पॉपअप ब्लॉकर चेक करें या मैन्युअल रूप से विजिट करें: ${url}`);
+                    } else if (lang === 'or') {
+                        alert(`${scheme.title.or} ପାଇଁ ଆଧିକାରିକ ପୋର୍ଟାଲ୍ ଖୋଲିବାରେ ସମସ୍ୟା ହେଲା। ଦୟାକରି ପପ୍ଅପ୍ ବ୍ଲକର୍ ଚେକ୍ କରନ୍ତୁ କିମ୍ବା ମ୍ୟାନୁଆଲ୍ ଭାବେ ଭିଜିଟ୍ କରନ୍ତୁ: ${url}`);
+                    } else {
+                        alert(`Problem opening official portal for ${scheme.title.en}. Please check popup blocker or manually visit: ${url}`);
+                    }
+                } else {
+                    // Success message
+                    if (lang === 'hi') {
+                        alert(`${scheme.title.hi} के लिए आधिकारिक पोर्टल नए टैब में खुल गया है। कृपया आवेदन प्रक्रिया जारी रखें।`);
+                    } else if (lang === 'or') {
+                        alert(`${scheme.title.or} ପାଇଁ ଆଧିକାରିକ ପୋର୍ଟାଲ୍ ନୂଆ ଟ୍ୟାବରେ ଖୋଲିଗଲା। ଦୟାକରି ଆବେଦନ ପ୍ରକ୍ରିୟା ଜାରି ରଖନ୍ତୁ।`);
+                    } else {
+                        alert(`Official portal for ${scheme.title.en} opened in new tab. Please continue with the application process.`);
+                    }
+                }
+            } catch (error) {
+                // Error handling
+                console.error('Error opening portal:', error);
+                showFallbackMessage(scheme, lang, url);
+            }
+        }
+
+        // Fallback message for schemes without direct portals
+        function showFallbackMessage(scheme, lang, url) {
+            if (lang === 'hi') {
+                alert(`${scheme.title.hi} के लिए कृपया अपने निकटतम कृषि विभाग कार्यालय या CSC केंद्र से संपर्क करें। आवश्यक दस्तावेज: आधार कार्ड, भूमि रिकॉर्ड, बैंक पासबुक।\n\nवैकल्पिक लिंक: ${url}`);
+            } else if (lang === 'or') {
+                alert(`${scheme.title.or} ପାଇଁ ଦୟାକରି ଆପଣଙ୍କ ନିକଟତମ କୃଷି ବିଭାଗ କାର୍ଯ୍ୟାଳୟ କିମ୍ବା CSC କେନ୍ଦ୍ର ସହିତ ଯୋଗାଯୋଗ କରନ୍ତୁ। ଆବଶ୍ୟକ ଦସ୍ତାବେଜ୍: ଆଧାର କାର୍ଡ, ଜମି ରେକର୍ଡ, ବ୍ୟାଙ୍କ ପାସବୁକ୍।\n\nବିକଳ୍ପ ଲିଙ୍କ୍: ${url}`);
+            } else {
+                alert(`For ${scheme.title.en}, please contact your nearest agriculture department office or CSC center. Required documents: Aadhar card, land records, bank passbook.\n\nAlternative link: ${url}`);
+            }
+        }
+
+        // Close modal
+        modalClose.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+
+        // Search functionality
+        searchBtn.addEventListener('click', function() {
+            let category = schemeCategory.value;
+            let state = stateSelect.value;
+            const searchTerm = schemeSearch.value.trim();
+
+            if (category === 'other') {
+                const customCategory = customCategoryInput.value.trim();
+                if (!customCategory) {
+                    alert('Please specify the category.');
+                    return;
+                }
+                category = customCategory.toLowerCase();
+            }
+
+            if (state === 'other') {
+                const customState = customStateInput.value.trim();
+                if (!customState) {
+                    alert('Please specify the state.');
+                    return;
+                }
+                state = customState.toLowerCase();
+            }
+
+            loading.style.display = 'block';
+            schemesContainer.innerHTML = '';
+
+            setTimeout(() => {
+                loading.style.display = 'none';
+                const filteredSchemes = filterSchemes(category, state, searchTerm);
+                displaySchemes(filteredSchemes);
+            }, 1000);
+        });
+
+        // Language selector
+        const langSelect = document.getElementById('langSelect');
+        langSelect.value = getCurrentLang();
+
+        langSelect.addEventListener('change', function() {
+            const newLang = this.value;
+            localStorage.setItem('kc_lang', newLang);
+            location.reload();
+        });
+
+        // Initialize with all schemes
+        displaySchemes(schemesData);
+
+        // Initialize application status
+        updateApplicationStatus();
+
+        // Initialize language on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Language is handled by i18n.js
+        });
+    </script>
+</body>
+</html>

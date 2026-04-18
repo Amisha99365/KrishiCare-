@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title data-i18n-title="title_register">KrishiCare+ | Register</title>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#0f1b2e;
+      --text:#e8eefc;
+      --muted:#a9b5d1;
+      --border:rgba(255,255,255,.10);
+      --primary:#22c55e;
+      --primary2:#16a34a;
+      --danger:#ef4444;
+      --shadow: 0 20px 60px rgba(0,0,0,.45);
+      --radius: 18px;
+      --focus: 0 0 0 4px rgba(34,197,94,.18);
+
+      /* Change these paths to your image locations */
+      --bg-image: url("bg.jpg");
+      --logo-image: url("logo.png");
+    }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+      color:var(--text);
+      display:grid;
+      place-items:center;
+      padding:24px;
+      position:relative;
+      overflow-x:hidden;
+      background: linear-gradient(180deg, #070b14, var(--bg));
+    }
+
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      background-image:
+        radial-gradient(1200px 700px at 20% 10%, rgba(34,197,94,.22), transparent 60%),
+        radial-gradient(1000px 600px at 85% 30%, rgba(59,130,246,.20), transparent 55%),
+        linear-gradient(180deg, #070b14, var(--bg)),
+        var(--bg-image);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      filter: saturate(1.05) contrast(1.05);
+      transform: scale(1.02);
+      z-index:-2;
+    }
+    body::after{
+      content:"";
+      position:fixed;
+      inset:0;
+      background:
+        radial-gradient(1000px 600px at 20% 10%, rgba(34,197,94,.20), transparent 60%),
+        radial-gradient(900px 500px at 85% 30%, rgba(59,130,246,.18), transparent 55%),
+        linear-gradient(180deg, rgba(7,11,20,.82), rgba(11,18,32,.90));
+      z-index:-1;
+    }
+
+    .wrap{
+      width:min(560px, 100%);
+      display:block;
+    }
+    .card{
+      border:1px solid var(--border);
+      background: rgba(15,27,46,.75);
+      backdrop-filter: blur(10px);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:24px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      font-weight:800;
+      letter-spacing:.2px;
+      font-size:18px;
+      margin-bottom:16px;
+    }
+    .brand-logo{
+      width:44px;
+      height:44px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background-color: rgba(255,255,255,.04);
+      box-shadow: 0 12px 30px rgba(0,0,0,.25);
+      object-fit: cover;
+    }
+    .brand-logo-fallback{
+      width:44px;
+      height:44px;
+      border-radius:14px;
+      background: linear-gradient(135deg, rgba(34,197,94,1), rgba(59,130,246,1));
+      display:grid;
+      place-items:center;
+      font-weight:900;
+      color:#051014;
+      border:1px solid rgba(255,255,255,.12);
+    }
+    .card h2{
+      margin:0 0 6px;
+      font-size:22px;
+    }
+    .card .sub{
+      margin:0 0 18px;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    form{ display:grid; gap:12px; }
+    label{
+      display:block;
+      font-size:13px;
+      color:var(--muted);
+      margin:0 0 6px;
+    }
+    .field{
+      width:100%;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      color:var(--text);
+      padding:12px 12px;
+      border-radius:14px;
+      outline:none;
+      transition: box-shadow .15s ease, border-color .15s ease;
+    }
+    .field:focus{
+      border-color: rgba(34,197,94,.45);
+      box-shadow: var(--focus);
+    }
+    .grid2{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+    }
+    .hint{
+      margin-top:6px;
+      font-size:12px;
+      color: rgba(169,181,209,.92);
+      line-height:1.35;
+    }
+    .row{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-top:2px;
+    }
+    .terms{
+      display:flex;
+      align-items:flex-start;
+      gap:10px;
+      color:var(--muted);
+      font-size:13px;
+      user-select:none;
+      line-height:1.35;
+    }
+    .terms input{ accent-color: var(--primary); margin-top:3px; }
+    .link{
+      color:#b9d7ff;
+      text-decoration:none;
+      font-size:13px;
+    }
+    .link:hover{ text-decoration:underline; }
+
+    .btn{
+      width:100%;
+      border:none;
+      cursor:pointer;
+      background: linear-gradient(135deg, var(--primary), var(--primary2));
+      color:#05210f;
+      font-weight:800;
+      padding:12px 14px;
+      border-radius:14px;
+      transition: transform .08s ease, filter .15s ease;
+      margin-top:4px;
+    }
+    .btn:active{ transform: translateY(1px); }
+    .btn:hover{ filter: brightness(1.03); }
+
+    .footer{
+      margin-top:14px;
+      color:var(--muted);
+      font-size:13px;
+      text-align:center;
+    }
+
+    @media (max-width: 520px){
+      .grid2{ grid-template-columns: 1fr; }
+      .card{ padding:18px; }
+    }
+
+    .top-actions{
+      display:flex;
+      justify-content:flex-end;
+      margin-bottom:10px;
+    }
+    .lang{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 10px;
+      border:1px solid var(--border);
+      background: rgba(15,27,46,.55);
+      border-radius: 14px;
+      backdrop-filter: blur(10px);
+    }
+    .lang label{
+      margin:0;
+      font-size:12px;
+      color: var(--muted);
+    }
+    .lang select{
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.92);
+      color: #0b1220;
+      border-radius: 10px;
+      padding:6px 8px;
+      outline:none;
+    }
+    .lang select option{
+      background: #ffffff;
+      color: #0b1220;
+    }
+
+    .page-brand{
+      display:flex;
+      justify-content:center;
+      margin-bottom:10px;
+    }
+    .page-logo{
+      width:72px;
+      height:72px;
+      border-radius: 22px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.04);
+      object-fit: cover;
+      box-shadow: 0 18px 45px rgba(0,0,0,.28);
+    }
+  </style>
+</head>
+
+<body>
+  <main class="wrap">
+    <div class="page-brand" aria-label="KrishiCare+ logo">
+      <img class="page-logo" src="pic1.jpg" alt="KrishiCare+ logo" />
+    </div>
+    <div class="top-actions" aria-label="Language selector">
+      <div class="lang">
+        <label for="langSelect" data-i18n="common_language">Language</label>
+        <select id="langSelect" aria-label="Select language"></select>
+      </div>
+    </div>
+    <section class="card">
+      <div class="brand">
+        <img class="brand-logo" src="logo.png" alt="KrishiCare+ logo"
+             onerror="this.remove(); this.parentElement.insertAdjacentHTML('afterbegin','<div class=&quot;brand-logo-fallback&quot; aria-hidden=&quot;true&quot;>K+</div>');" />
+        <div>KrishiCare+</div>
+      </div>
+
+      <h2 data-i18n="register_heading">Create account</h2>
+      <p class="sub" data-i18n="register_sub">Join KrishiCare+ to access personalized farm support.</p>
+
+      <form action="/register" method="post" autocomplete="on">
+        <div class="grid2">
+          <div>
+            <label for="firstName">First name</label>
+            <input class="field" id="firstName" name="firstName" type="text" placeholder="Deepa" required minlength="2" />
+          </div>
+          <div>
+            <label for="lastName" data-i18n="register_last_name">Last name</label>
+            <input class="field" id="lastName" name="lastName" type="text" placeholder="Kumari" required minlength="1" />
+          </div>
+        </div>
+
+        <div>
+          <label for="phone" data-i18n="register_phone">Mobile number</label>
+          <input class="field"
+                 id="phone"
+                 name="phone"
+                 type="tel"
+                 placeholder="10-digit number"
+                 data-i18n-placeholder="register_phone_ph"
+                 inputmode="numeric"
+                 maxlength="10"
+                 pattern="[0-9]{10}"
+                 required />
+          <div class="hint" data-i18n="register_phone_hint">Enter 10 digits only.</div>
+        </div>
+
+        <div class="grid2">
+          <div>
+            <label for="aadhar" data-i18n="register_aadhar">Aadhar number</label>
+            <input class="field"
+                   id="aadhar"
+                   name="aadhar"
+                   type="text"
+                   inputmode="numeric"
+                   maxlength="12"
+                   pattern="[0-9]{12}"
+                   placeholder="12-digit aadhar number"
+                   data-i18n-placeholder="register_aadhar_ph"
+                   required />
+            <div class="hint" data-i18n="register_aadhar_hint">Enter 12 digits only.</div>
+          </div>
+
+          <div>
+            <label for="age" data-i18n="register_age">Age</label>
+            <input class="field"
+                   id="age"
+                   name="age"
+                   type="number"
+                   min="0"
+                   max="120"
+                   step="1"
+                   placeholder="Enter your age"
+                   data-i18n-placeholder="register_age_ph"
+                   required />
+            <div class="hint" data-i18n="register_age_hint">Must be 18 or above.</div>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div>
+            <label for="password" data-i18n="register_password">Password</label>
+            <input class="field" id="password" name="password" type="password" placeholder="Create a password" data-i18n-placeholder="register_password_ph" required minlength="8" />
+            <div class="hint" data-i18n="register_password_hint">Use at least 8 characters.</div>
+          </div>
+          <div>
+            <label for="confirmPassword" data-i18n="register_confirm_password">Confirm password</label>
+            <input class="field" id="confirmPassword" name="confirmPassword" type="password" placeholder="Re-enter password" data-i18n-placeholder="register_confirm_password_ph" required minlength="8" />
+          </div>
+        </div>
+
+        <div class="row">
+          <label class="terms">
+            <input type="checkbox" name="terms" value="1" required />
+            <span data-i18n="register_terms_prefix">I agree to the</span>
+            <a class="link" href="/terms" data-i18n="register_terms">Terms</a>
+            <span data-i18n="register_terms_and">and</span>
+            <a class="link" href="/privacy" data-i18n="register_privacy">Privacy Policy</a>.
+          </label>
+        </div>
+
+        <button class="btn" type="submit" data-i18n="register_create_account">Create account</button>
+
+        <div class="footer">
+          <span data-i18n="register_have_account">Already have an account?</span>
+          <a class="link" href="./login.html" data-i18n="register_signin">Sign in</a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const form = document.querySelector("form");
+      const pw = document.getElementById("password");
+      const cpw = document.getElementById("confirmPassword");
+      const phone = document.getElementById("phone");
+      const age = document.getElementById("age");
+
+      function syncConfirmValidity() {
+        if (!pw || !cpw) return;
+        if (cpw.value && pw.value !== cpw.value) {
+          // Uses current language if available (fallback: English)
+          cpw.setCustomValidity((window.__kcTranslate && window.__kcTranslate("register_pw_mismatch")) || "Passwords do not match.");
+        } else {
+          cpw.setCustomValidity("");
+        }
+      }
+
+      function getInvalidAgeNumberMessage() {
+        return (window.__kcTranslate && window.__kcTranslate("register_invalid_age_number")) || "Invalid age and number";
+      }
+
+      function syncAgeAndMobileValidity() {
+        if (!phone || !age) return { phoneOk: true, ageOk: true };
+
+        // Clear previous custom validity so phoneOk is based on real input validity.
+        phone.setCustomValidity("");
+        age.setCustomValidity("");
+
+        // Browser will validate pattern/required for mobile number.
+        const phoneOk = phone.checkValidity();
+        const ageVal = Number(age.value);
+        const ageOk = Number.isFinite(ageVal) && ageVal >= 18;
+
+        const msg = getInvalidAgeNumberMessage();
+        if (!phoneOk) {
+          phone.setCustomValidity(msg);
+        } else {
+          phone.setCustomValidity("");
+        }
+
+        if (!ageOk) {
+          age.setCustomValidity(msg);
+        } else {
+          age.setCustomValidity("");
+        }
+
+        return { phoneOk, ageOk };
+      }
+
+      pw?.addEventListener("input", syncConfirmValidity);
+      cpw?.addEventListener("input", syncConfirmValidity);
+      phone?.addEventListener("input", syncAgeAndMobileValidity);
+      age?.addEventListener("input", syncAgeAndMobileValidity);
+      form?.addEventListener("submit", async function (e) {
+        syncConfirmValidity();
+        const { phoneOk, ageOk } = syncAgeAndMobileValidity();
+        if (!phoneOk || !ageOk) {
+          alert(getInvalidAgeNumberMessage());
+          e.preventDefault();
+          return;
+        }
+
+        e.preventDefault();
+        const firstName = document.getElementById('firstName').value.trim();
+        const lastName = document.getElementById('lastName').value.trim();
+        const phoneValue = document.getElementById('phone').value.trim();
+        const aadhar = document.getElementById('aadhar').value.trim();
+        const ageValue = document.getElementById('age').value.trim();
+        const passwordValue = document.getElementById('password').value;
+        const terms = document.querySelector('input[name="terms"]').checked;
+
+        try {
+          const response = await fetch('/api/register', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              firstName,
+              lastName,
+              phone: phoneValue,
+              aadhar,
+              age: ageValue,
+              password: passwordValue,
+              terms: terms ? '1' : ''
+            })
+          });
+
+          let result;
+          try {
+            result = await response.json();
+          } catch {
+            result = { message: response.statusText || 'Server returned an invalid response.' };
+          }
+
+          if (!response.ok) throw new Error(result.message || 'Registration failed.');
+          alert(result.message);
+          window.location.href = './login.html';
+        } catch (error) {
+          alert(error.message || 'Unable to complete registration.');
+        }
+      });
+    })();
+  </script>
+  <script src="./i18n.js"></script>
+</body>
+</html>

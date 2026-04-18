@@ -1,0 +1,904 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title data-i18n-title="title_dashboard">KrishiCare+ | Dashboard</title>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#0f1b2e;
+      --text:#e8eefc;
+      --muted:#a9b5d1;
+      --border:rgba(255,255,255,.10);
+      --primary:#22c55e;
+      --primary2:#16a34a;
+      --danger:#ef4444;
+      --shadow: 0 20px 60px rgba(0,0,0,.45);
+      --radius: 18px;
+      --focus: 0 0 0 4px rgba(34,197,94,.18);
+
+      /* Change these paths to your image locations */
+      --bg-image: url("bg.jpg");
+      --logo-image: url("logo.png");
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+      color:var(--text);
+      background: linear-gradient(180deg, #070b14, var(--bg));
+    }
+
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      background-image:
+        radial-gradient(1200px 700px at 20% 10%, rgba(34,197,94,.22), transparent 60%),
+        radial-gradient(1000px 600px at 85% 30%, rgba(59,130,246,.20), transparent 55%),
+        linear-gradient(180deg, #070b14, var(--bg)),
+        var(--bg-image);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      filter: saturate(1.05) contrast(1.05);
+      transform: scale(1.02);
+      z-index:-2;
+    }
+    body::after{
+      content:"";
+      position:fixed;
+      inset:0;
+      background:
+        radial-gradient(1000px 600px at 20% 10%, rgba(34,197,94,.20), transparent 60%),
+        radial-gradient(900px 500px at 85% 30%, rgba(59,130,246,.18), transparent 55%),
+        linear-gradient(180deg, rgba(7,11,20,.82), rgba(11,18,32,.90));
+      z-index:-1;
+    }
+
+    .shell{
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px;
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+    }
+
+    .panel{
+      border:1px solid var(--border);
+      background: rgba(15,27,46,.70);
+      backdrop-filter: blur(10px);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .sidebar{
+      padding:16px;
+      position: static;
+      display: none;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:8px;
+      border-radius:14px;
+    }
+    .brand strong{ letter-spacing:.2px; }
+    .brand small{ display:block; color: var(--muted); margin-top:2px; }
+
+    .brand-logo{
+      width:44px;
+      height:44px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background-color: rgba(255,255,255,.04);
+      object-fit: cover;
+      flex: 0 0 auto;
+    }
+    .brand-logo-fallback{
+      width:44px;
+      height:44px;
+      border-radius:14px;
+      background: linear-gradient(135deg, rgba(34,197,94,1), rgba(59,130,246,1));
+      display:grid;
+      place-items:center;
+      font-weight:900;
+      color:#051014;
+      border:1px solid rgba(255,255,255,.12);
+      flex: 0 0 auto;
+    }
+
+    .nav{
+      margin-top:12px;
+      display:grid;
+      gap:8px;
+    }
+    .profile-wrapper {
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      border-radius: 12px;
+      padding: 8px;
+    }
+    .profile-btn {
+      width:100%;
+      text-align:left;
+      border:none;
+      background: transparent;
+      color: var(--text);
+      font-size:14px;
+      padding: 10px 8px;
+      border-radius: 10px;
+      cursor:pointer;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+    .profile-submenu {
+      display: none;
+      margin-top: 8px;
+      display: grid;
+      gap: 8px;
+    }
+    .profile-submenu a {
+      padding: 8px;
+      border-radius: 10px;
+      background: rgba(255,255,255,.02);
+      text-decoration: none;
+      color: var(--text);
+      border:1px solid transparent;
+    }
+    .profile-submenu a:hover {
+      background: rgba(255,255,255,.04);
+      border-color: rgba(255,255,255,.10);
+    }
+    .profile-open .profile-submenu {
+      display:grid;
+    }
+    .nav a{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      padding:12px 12px;
+      border-radius:14px;
+      text-decoration:none;
+      color:var(--text);
+      border:1px solid transparent;
+      background: rgba(255,255,255,.02);
+      transition: transform .08s ease, border-color .15s ease, background .15s ease;
+    }
+    .nav a:hover{
+      background: rgba(255,255,255,.04);
+      border-color: rgba(255,255,255,.10);
+    }
+    .nav a:active{ transform: translateY(1px); }
+    .nav .hint{ color: var(--muted); font-size:12px; }
+
+    .danger{
+      color: #ffd2d2;
+    }
+    .danger:hover{
+      border-color: rgba(239,68,68,.35);
+      background: rgba(239,68,68,.10);
+    }
+
+    .main{
+      padding:18px;
+      width: 100%;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      gap: 16px;
+    }
+
+    .header-title h1 {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: 0.2px;
+    }
+
+    .header-profile {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .header-profile-wrapper {
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      border-radius: 12px;
+      padding: 8px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .profile-btn {
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 14px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease;
+    }
+
+    .profile-btn:hover {
+      background: rgba(255,255,255,.04);
+    }
+
+    .lang {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      background: rgba(15,27,46,.55);
+      border-radius: 14px;
+      backdrop-filter: blur(10px);
+    }
+
+    .lang label {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .lang select {
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.92);
+      color: #0b1220;
+      border-radius: 10px;
+      padding: 6px 8px;
+      outline: none;
+    }
+
+    .topbar{
+      display:none;
+    }
+
+    .bg-controls{
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      border: 1px solid rgba(255,255,255,.15);
+      background: rgba(255,255,255,.05);
+      padding: 8px;
+      border-radius: 12px;
+    }
+
+    .bg-controls input[type="text"]{
+      flex: 1 1 188px;
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 10px;
+      color: #0b1220;
+      padding: 6px 8px;
+      background: rgba(255,255,255,.95);
+    }
+
+    .bg-controls button{
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 10px;
+      padding: 6px 10px;
+      background: rgba(255,255,255,.90);
+      color: #0b1220;
+      cursor: pointer;
+    }
+
+    .chips{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+    .chip{
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      color: var(--text);
+      padding:8px 10px;
+      border-radius: 999px;
+      font-size:12px;
+      user-select:none;
+    }
+
+    .card-logo{
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid rgba(255,255,255,.20);
+      background: rgba(255,255,255,.1);
+      flex: 0 0 auto;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:12px;
+      margin-top:12px;
+      margin-bottom: 100px;
+    }
+
+    @media (max-width: 1200px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card{
+      border:1px solid var(--border);
+      background: rgba(15,27,46,.95);
+      border-radius: 18px;
+      padding:0;
+      text-decoration:none;
+      color: var(--text);
+      display:flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      text-align: center;
+      gap:0;
+      transition: transform .08s ease, border-color .15s ease, background .15s ease;
+      aspect-ratio: 1 / 1;
+      position: relative;
+      overflow: hidden;
+      max-width: 220px;
+    }
+
+    .card::before {
+      display: none;
+    }
+
+    .card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .card .icon-wrapper {
+      flex: 0 0 55%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, rgba(11,18,32,.80), rgba(11,18,32,.50));
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card .icon-wrapper::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .card .card-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      inset: 0;
+    }
+
+    .card .icon, .card .card-logo {
+      flex: 0 0 auto;
+      z-index: 3;
+      position: relative;
+    }
+
+    .card .text-wrapper {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 12px;
+      gap: 4px;
+    }
+
+    .card:hover{
+      background: rgba(255,255,255,.05);
+      border-color: rgba(255,255,255,.14);
+      transform: translateY(-4px);
+    }
+    .card:active{ transform: translateY(1px); }
+    .icon{
+      width:56px;
+      height:56px;
+      border-radius:14px;
+      display:none;
+      place-items:center;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(34,197,94,.14);
+      color: #dfffe9;
+      font-weight:900;
+      font-size: 28px;
+      flex: 0 0 auto;
+    }
+    .icon.blue{ background: rgba(59,130,246,.14); color:#e5efff; }
+    .icon.amber{ background: rgba(245,158,11,.14); color:#fff1d8; }
+    .icon.pink{ background: rgba(236,72,153,.14); color:#ffe4f2; }
+    .icon.purple{ background: rgba(168,85,247,.14); color:#f3e8ff; }
+    .card h3{
+      margin:0 0 2px;
+      font-size:14px;
+      letter-spacing:.15px;
+      font-weight: 600;
+    }
+    .card p{
+      margin:0;
+      color: var(--muted);
+      font-size:11px;
+      line-height:1.2;
+    }
+    .card-logo {
+      display: block;
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      object-fit: contain;
+      background: rgba(15,27,46,.72);
+      border: 1px solid rgba(255,255,255,.12);
+      padding: 6px;
+      z-index: 3;
+    }
+
+    .section{
+      margin-top:14px;
+      border-top:1px solid rgba(255,255,255,.08);
+      padding-top:14px;
+    }
+    .section h2{
+      margin:0 0 8px;
+      font-size:14px;
+      color: rgba(232,238,252,.92);
+      letter-spacing:.2px;
+    }
+    .note{
+      color: var(--muted);
+      font-size:13px;
+      line-height:1.4;
+      margin:0;
+    }
+
+    @media (max-width: 900px){
+      .shell{ flex-direction: column; }
+      .grid{ grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+      .header { flex-direction: column; align-items: flex-start; }
+      .header-profile { width: 100%; justify-content: flex-end; }
+    }
+
+    @media (max-width: 600px){
+      .grid{ grid-template-columns: repeat(2, 1fr); }
+      .header-profile { flex-direction: column; width: auto; }
+    }
+
+    .chatbot-widget {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 999;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .chatbot-button-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chatbot-btn-round {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(34,197,94,.9), rgba(22,163,74,1));
+      border: 2px solid rgba(34,197,94,.4);
+      color: #fff;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 24px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(34,197,94,.3);
+    }
+
+    .chatbot-btn-round:hover {
+      background: linear-gradient(135deg, rgba(34,197,94,1), rgba(22,163,74,.9));
+      box-shadow: 0 6px 16px rgba(34,197,94,.4);
+      transform: scale(1.05);
+    }
+
+    .chatbot-btn-round:active {
+      transform: scale(0.98);
+    }
+
+    .chatbot-btn-round img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .chatbot-label {
+      font-size: 12px;
+      color: var(--text);
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .chatbot-bubble {
+      width: 280px;
+      background: rgba(15,27,46,.98);
+      border: 1px solid rgba(34,197,94,.3);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 10px 40px rgba(0,0,0,.4);
+      backdrop-filter: blur(10px);
+      animation: slideIn 0.3s ease-out;
+      display: none;
+    }
+
+    .chatbot-bubble.active {
+      display: block;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .chatbot-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+
+    .chatbot-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(34,197,94,1), rgba(59,130,246,1));
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      color: #fff;
+      font-size: 18px;
+      flex: 0 0 auto;
+      border: 1px solid rgba(255,255,255,.1);
+      overflow: hidden;
+    }
+
+    .chatbot-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .chatbot-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .chatbot-close {
+      margin-left: auto;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 18px;
+      padding: 0;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.15s ease;
+    }
+
+    .chatbot-close:hover {
+      color: var(--text);
+    }
+
+    .chatbot-message {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(34,197,94,.2);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .chatbot-button {
+      width: 100%;
+      background: linear-gradient(135deg, rgba(34,197,94,.9), rgba(22,163,74,1));
+      border: 1px solid rgba(34,197,94,.4);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .chatbot-button:hover {
+      background: linear-gradient(135deg, rgba(34,197,94,1), rgba(22,163,74,.9));
+      box-shadow: 0 4px 12px rgba(34,197,94,.3);
+    }
+
+    .chatbot-button:active {
+      transform: translateY(1px);
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <main class="panel main">
+      <div class="header">
+        <div class="header-title">
+          <h1>Welcome to KrishiCare+</h1>
+        </div>
+        <div class="header-profile">
+          <div class="lang">
+            <label for="langSelect" data-i18n="common_language">Language</label>
+            <select id="langSelect" aria-label="Select language"></select>
+          </div>
+          <div class="header-profile-wrapper">
+            <button type="button" class="profile-btn" id="homeBtn" title="Home">
+              <span data-i18n="dashboard_home">Home</span>
+            </button>
+            <button type="button" class="profile-btn" id="profileToggle" title="Profile">
+              <span data-i18n="profile">Profile</span>
+            </button>
+            <button type="button" class="profile-btn" id="logoutBtn" title="Logout">
+              <span data-i18n="dashboard_logout">Logout</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <section id="services" class="grid" aria-label="Dashboard options">
+        <a class="card" href="./crop.html" data-logo="bg3.jpg" data-bg="bg2.jpg">
+          <div class="icon-wrapper">
+            <img class="card-image" src="bg2.jpg" alt="Crop Advisory" onerror="this.style.display='none'" />
+            
+            <div class="icon">C</div>
+          </div>
+          <div class="text-wrapper">
+            <h3 data-i18n="dashboard_card_advisory_title">Crop Advisory</h3>
+            <p data-i18n="dashboard_card_advisory_desc">Get guidance for crops, pests, best practices, and management.</p>
+          </div>
+        </a>
+
+        <a class="card" href="./disease.html" data-logo="bg9.jpg" data-bg="bg9.jpg">
+          <div class="icon-wrapper">
+            <img class="card-image" src="bg9.jpg" alt="Disease Detection" onerror="this.style.display='none'" />
+            <div class="icon pink">D</div>
+          </div>
+          <div class="text-wrapper">
+            <h3 data-i18n="dashboard_card_disease_title">Disease Detection</h3>
+            <p data-i18n="dashboard_card_disease_desc">Identify crop diseases from symptoms and images.</p>
+          </div>
+        </a>
+
+        <a class="card" href="./fertilizer.html" data-logo="bg7.jpg" data-bg="bg5.jpg">
+          <div class="icon-wrapper">
+            <img class="card-image" src="bg5.jpg" alt="Fertilizer" onerror="this.style.display='none'" />
+            <div class="icon amber">F</div>
+          </div>
+          <div class="text-wrapper">
+            <h3 data-i18n="dashboard_card_fertilizer_title">Fertilizer</h3>
+            <p data-i18n="dashboard_card_fertilizer_desc">Soil-based nutrient recommendations for healthy growth.</p>
+          </div>
+        </a>
+
+        <a class="card" href="./gov.html" data-logo="bg8.jpg" data-bg="bg8.jpg">
+          <div class="icon-wrapper">
+            <img class="card-image" src="bg8.jpg" alt="Gov Schema" onerror="this.style.display='none'" />
+            <div class="icon purple">G</div>
+          </div>
+          <div class="text-wrapper">
+            <h3 data-i18n="dashboard_card_gov_title">Gov Schema</h3>
+            <p data-i18n="dashboard_card_gov_desc">Access government schemes, subsidies and policy updates.</p>
+          </div>
+        </a>
+
+        <a class="card" href="./irrigation.html" data-logo="bg5.jpg" data-bg="bg5.jpg">
+          <div class="icon-wrapper">
+            <img class="card-image" src="bg5.jpg" alt="Irrigation Planner" onerror="this.style.display='none'" />
+            <div class="icon blue">I</div>
+          </div>
+          <div class="text-wrapper">
+            <h3 data-i18n="dashboard_card_irrigation_title">Irrigation Planner</h3>
+            <p data-i18n="dashboard_card_irrigation_desc">Optimize water scheduling using field and weather data.</p>
+          </div>
+        </a>
+
+        <a class="card" href="./market.html" data-logo="bg4.jpg" data-bg="bg4.jpg">
+          <div class="icon-wrapper">
+            <img class="card-image" src="bg4.jpg" alt="Market Analysis" onerror="this.style.display='none'" />
+            <div class="icon amber">A</div>
+          </div>
+          <div class="text-wrapper">
+            <h3 data-i18n="dashboard_card_market_analysis_title">Market Analysis</h3>
+            <p data-i18n="dashboard_card_market_analysis_desc">Analyze pricing trends, demand, and market opportunities.</p>
+          </div>
+        </a>
+
+        <a class="card" href="./marketplace.html" data-logo="bg4.jpg" data-bg="bg4.jpg">
+          <div class="icon-wrapper">
+            <img class="card-image" src="bg4.jpg" alt="Marketplace" onerror="this.style.display='none'" />
+            <div class="icon">M</div>
+          </div>
+          <div class="text-wrapper">
+            <h3 data-i18n="dashboard_card_marketplace_title">Marketplace</h3>
+            <p data-i18n="dashboard_card_marketplace_desc">Buy and sell inputs, produce, and services in a local network.</p>
+          </div>
+        </a>
+
+        <a class="card" href="./soil.html" data-logo="bg6.jpg" data-bg="bg6.jpg">
+          <div class="icon-wrapper">
+            <img class="card-image" src="bg6.jpg" alt="Soil" onerror="this.style.display='none'" />
+            <div class="icon purple">S</div>
+          </div>
+          <div class="text-wrapper">
+            <h3 data-i18n="dashboard_card_soil_title">Soil</h3>
+            <p data-i18n="dashboard_card_soil_desc">Track soil health, moisture, pH, and nutrient status.</p>
+          </div>
+        </a>
+
+        <a class="card" href="./weather.html" data-logo="bg10.jpg" data-bg="bg10.jpg">
+          <div class="icon-wrapper">
+            <img class="card-image" src="bg10.jpg" alt="Weather" onerror="this.style.display='none'" />
+            <div class="icon blue">W</div>
+          </div>
+          <div class="text-wrapper">
+            <h3 data-i18n="dashboard_card_weather_title">Weather</h3>
+            <p data-i18n="dashboard_card_weather_desc">View forecasts, alerts, and weather-driven action guidance.</p>
+          </div>
+        </a>
+      </section>
+
+      <div class="chatbot-widget">
+        <div class="chatbot-button-container">
+          <button type="button" id="chatbotToggle" class="chatbot-btn-round" title="AI Farmer" aria-label="Open AI Farmer chatbot">
+            <img id="chatbotButtonLogo" src="logo.png" alt="AI Farmer" onerror="this.parentElement.textContent='💬'" />
+          </button>
+          <span class="chatbot-label">AI Farmer</span>
+        </div>
+        <div class="chatbot-bubble" id="chatbotBubble">
+          <div class="chatbot-header">
+            <div class="chatbot-icon">
+              <img id="chatbotLogo" src="logo.png" alt="KrishiCare+ Logo" onerror="this.parentElement.textContent='💬'" />
+            </div>
+            <h2 class="chatbot-title" data-i18n="chatbot_title">KrishiCare+ Assistant</h2>
+            <button class="chatbot-close" id="chatbotClose" aria-label="Close chatbot">×</button>
+          </div>
+          <div class="chatbot-message" id="chatbotMessage" data-i18n="chatbot_help">May I help you?</div>
+          <button id="chatbotBtn" class="chatbot-button" data-i18n="chatbot_start_chat">Start Chat</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="./i18n.js"></script>
+  <script>
+    const setBg = (url) => {
+      if (!url) {
+        document.body.style.removeProperty('--bg-image');
+      } else {
+        document.body.style.setProperty('--bg-image', `url('${url}')`);
+      }
+    };
+
+    const profileToggle = document.getElementById('profileToggle');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const homeBtn = document.getElementById('homeBtn');
+    const chatbotToggle = document.getElementById('chatbotToggle');
+    const chatbotClose = document.getElementById('chatbotClose');
+    const chatbotBubble = document.getElementById('chatbotBubble');
+    const chatbotBtn = document.getElementById('chatbotBtn');
+    const langSelect = document.getElementById('langSelect');
+
+    if (profileToggle) {
+      profileToggle.addEventListener('click', () => {
+        window.location.href = './profile.html';
+      });
+    }
+
+    if (logoutBtn) {
+      logoutBtn.addEventListener('click', async () => {
+        try {
+          await fetch('/api/logout', { method: 'POST' });
+        } catch (_) {
+          // Ignore logout network errors and continue redirect
+        }
+        window.location.href = './login.html';
+      });
+    }
+
+    if (homeBtn) {
+      homeBtn.addEventListener('click', () => {
+        window.location.href = './dashboard.html';
+      });
+    }
+
+    // Chatbot functionality
+    if (chatbotToggle && chatbotBubble) {
+      chatbotToggle.addEventListener('click', () => {
+        chatbotBubble.classList.toggle('active');
+      });
+    }
+
+    if (chatbotClose && chatbotBubble) {
+      chatbotClose.addEventListener('click', () => {
+        chatbotBubble.classList.remove('active');
+      });
+    }
+
+    if (chatbotBtn) {
+      chatbotBtn.addEventListener('click', () => {
+        window.location.href = './chatbot.html';
+      });
+    }
+
+    // Close chatbot when clicking outside
+    document.addEventListener('click', (e) => {
+      if (chatbotBubble && !e.target.closest('.chatbot-widget')) {
+        chatbotBubble.classList.remove('active');
+      }
+    });
+
+    document.querySelectorAll('.card[data-logo]').forEach((card) => {
+      const logoUrl = card.dataset.logo;
+      const cardImage = card.querySelector('.card-image');
+      if (logoUrl && cardImage) {
+        cardImage.src = logoUrl;
+      }
+    });
+  </script>
+</body>
+</html>
+

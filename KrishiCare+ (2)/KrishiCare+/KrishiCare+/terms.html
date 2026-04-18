@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KrishiCare+ | Terms of Service</title>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#0f1b2e;
+      --text:#e8eefc;
+      --muted:#a9b5d1;
+      --border:rgba(255,255,255,.10);
+      --primary:#22c55e;
+      --primary2:#16a34a;
+      --shadow: 0 20px 60px rgba(0,0,0,.45);
+      --radius: 18px;
+    }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+      color:var(--text);
+      display:grid;
+      place-items:center;
+      padding:24px;
+      background: linear-gradient(180deg, #020617, #081426);
+    }
+    .card{
+      width:min(800px, 100%);
+      padding:24px;
+      background: rgba(15,27,46,.85);
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+    }
+    h1{ margin:0 0 14px; font-size:24px; }
+    h2{ margin:20px 0 10px; font-size:20px; }
+    p{ margin:0 0 14px; color:var(--muted); line-height:1.5; }
+    ul{ margin:0 0 14px; padding-left:20px; color:var(--muted); line-height:1.5; }
+    li{ margin-bottom:8px; }
+    .link{ display:inline-block; margin-top:18px; color:#b9d7ff; text-decoration:none; font-size:14px; }
+        .lang-bar{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-bottom:18px;
+    }
+    .lang-bar .lang-label{
+      white-space:nowrap;
+      color: var(--muted);
+      font-size:14px;
+    }
+.link:hover{ text-decoration:underline; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="lang-bar">
+      <label for="langSelect" class="lang-label" data-i18n="common_language">Language</label>
+      <select id="langSelect" class="field" aria-label="Select language"></select>
+    </div>
+    <h1>Terms of Service</h1>
+    <p>Welcome to KrishiCare+. By using our application, you agree to the following terms and conditions.</p>
+
+    <h2>1. Acceptance of Terms</h2>
+    <p>By accessing and using KrishiCare+, you accept and agree to be bound by the terms and provision of this agreement.</p>
+
+    <h2>2. Use License</h2>
+    <p>Permission is granted to temporarily use KrishiCare+ for personal, non-commercial transitory viewing only.</p>
+
+    <h2>3. User Responsibilities</h2>
+    <ul>
+      <li>Provide accurate and complete information during registration</li>
+      <li>Maintain the confidentiality of your account credentials</li>
+      <li>Use the application in accordance with applicable laws</li>
+      <li>Not engage in any harmful or malicious activities</li>
+    </ul>
+
+    <h2>4. Data Privacy</h2>
+    <p>Your privacy is important to us. Please review our Privacy Policy for details on how we collect, use, and protect your information.</p>
+
+    <h2>5. Limitation of Liability</h2>
+    <p>KrishiCare+ shall not be liable for any indirect, incidental, special, or consequential damages arising out of your use of the application.</p>
+
+    <h2>6. Modifications</h2>
+    <p>We reserve the right to modify these terms at any time. Continued use of the application constitutes acceptance of the modified terms.</p>
+
+    <h2>7. Contact Information</h2>
+    <p>If you have any questions about these Terms of Service, please contact us through the application.</p>
+
+    <a class="link" href="./register.html">← Back to Registration</a>
+  </div>
+  <script src="./i18n.js"></script>
+</body>
+</html>

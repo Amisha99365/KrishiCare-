@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KrishiCare+ | Weather</title>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --text:#e8eefc;
+      --muted:#a9b5d1;
+      --border:rgba(255,255,255,.10);
+      --shadow: 0 20px 60px rgba(0,0,0,.45);
+      --radius: 18px;
+      --primary:#22c55e;
+      --primary2:#16a34a;
+    }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+      color:var(--text);
+      padding:24px;
+      background: linear-gradient(180deg, #070b14, var(--bg));
+      position:relative;
+      overflow-x:hidden;
+    }
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      background-image:
+        radial-gradient(1200px 700px at 20% 10%, rgba(34,197,94,.22), transparent 60%),
+        radial-gradient(1000px 600px at 85% 30%, rgba(59,130,246,.20), transparent 55%),
+        linear-gradient(180deg, #070b14, var(--bg));
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      filter: saturate(1.05) contrast(1.05);
+      transform: scale(1.02);
+      z-index:-2;
+    }
+    body::after{
+      content:"";
+      position:fixed;
+      inset:0;
+      background:
+        radial-gradient(1000px 600px at 20% 10%, rgba(34,197,94,.20), transparent 60%),
+        radial-gradient(900px 500px at 85% 30%, rgba(59,130,246,.18), transparent 55%),
+        linear-gradient(180deg, rgba(7,11,20,.82), rgba(11,18,32,.90));
+      z-index:-1;
+    }
+    .wrap{
+      max-width: 820px;
+      margin: 0 auto;
+      display:grid;
+      gap:16px;
+    }
+    .top{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+    .top a{
+      color:#b9d7ff;
+      text-decoration:none;
+      font-size:14px;
+    }
+    .top a:hover{ text-decoration:underline; }
+    .top-actions{ display:flex; align-items:center; justify-content:flex-end; gap:10px; margin-bottom:18px; }
+    .top-actions label{ color:var(--muted); font-size:13px; }
+    .top-actions select{ border:1px solid var(--border); background: rgba(255,255,255,.05); color:var(--text); padding:8px 10px; border-radius:12px; outline:none; }
+    .panel{
+      border:1px solid var(--border);
+      background: rgba(15,27,46,.78);
+      backdrop-filter: blur(12px);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:24px;
+    }
+    h1{ margin:0; font-size:26px; letter-spacing:.2px; }
+    p{ margin:10px 0 0; color: var(--muted); font-size:14px; line-height:1.6; }
+    .form-grid{
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap:16px;
+      margin-top:20px;
+    }
+    label{
+      display:block;
+      margin-bottom:8px;
+      font-size:13px;
+      color:var(--muted);
+    }
+    .field{
+      width:100%;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.04);
+      color:var(--text);
+      padding:14px 12px;
+      border-radius:14px;
+      outline:none;
+      transition: box-shadow .15s ease, border-color .15s ease;
+    }
+    .field:focus{
+      border-color: rgba(34,197,94,.45);
+      box-shadow: 0 0 0 4px rgba(34,197,94,.12);
+    }
+    .full-width{ grid-column: span 2; }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      width:100%;
+      border:none;
+      cursor:pointer;
+      background: linear-gradient(135deg, var(--primary), var(--primary2));
+      color:#05210f;
+      font-weight:800;
+      padding:14px 18px;
+      border-radius:14px;
+      transition: transform .08s ease, filter .15s ease;
+      margin-top:10px;
+    }
+    .btn:hover{ filter: brightness(1.03); }
+    .btn:active{ transform: translateY(1px); }
+    .result{
+      margin-top:24px;
+      padding:22px;
+      background: rgba(255,255,255,.05);
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.08);
+    }
+    .result h2{ margin:0 0 14px; font-size:20px; }
+    .result p{ margin:10px 0; }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding:6px 12px;
+      border-radius:999px;
+      background: rgba(34,197,94,.14);
+      color:#dfffe9;
+      font-size:13px;
+      border:1px solid rgba(255,255,255,.10);
+    }
+    @media (max-width:720px){
+      .form-grid{ grid-template-columns: 1fr; }
+      .full-width{ grid-column:auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a href="./dashboard.html">← Dashboard</a>
+      <h1>Weather Forecast</h1>
+    </div>
+
+    <section class="panel">
+      <p>Enter your city to get real-time weather forecasts and crop-specific farm advice.</p>
+
+      <form id="weatherForm">
+        <div class="form-grid">
+          <div>
+            <label for="city">City</label>
+            <input id="city" class="field" type="text" placeholder="e.g., Delhi" required />
+          </div>
+          <div>
+            <label for="crop">Crop</label>
+            <select id="crop" class="field" required>
+              <option value="">Select crop</option>
+              <option value="wheat">Wheat</option>
+              <option value="rice">Rice</option>
+              <option value="maize">Maize</option>
+              <option value="cotton">Cotton</option>
+              <option value="vegetables">Vegetables</option>
+            </select>
+          </div>
+          <div class="full-width">
+            <label for="notes">Local conditions / notes</label>
+            <textarea id="notes" class="field" rows="3" placeholder="Optional: Example - low humidity, heavy cloud cover, or recent rainfall."></textarea>
+          </div>
+        </div>
+
+        <button class="btn" type="submit">Get Weather Advice</button>
+      </form>
+
+      <div id="result" class="result" style="display:none;"></div>
+    </section>
+  </div>
+
+  <script>
+    const weatherForm = document.getElementById('weatherForm');
+    const resultDiv = document.getElementById('result');
+
+    weatherForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const city = document.getElementById('city').value.trim();
+      const crop = document.getElementById('crop').value;
+      const notes = document.getElementById('notes').value.trim();
+
+      if (!city || !crop) {
+        alert('Please enter a city and select a crop.');
+        return;
+      }
+
+      try {
+        const response = await fetch('/api/weather', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ city, crop, notes })
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.message || 'Unable to retrieve weather advice.');
+
+        resultDiv.innerHTML = `
+          <h2>Weather Report for ${data.city.charAt(0).toUpperCase() + data.city.slice(1)}</h2>
+          <p><strong>Temperature:</strong> ${data.weather.temp.toFixed(1)}°C</p>
+          <p><strong>Humidity:</strong> ${data.weather.humidity}%</p>
+          <p><strong>Wind speed:</strong> ${data.weather.wind} m/s</p>
+          <p><strong>Condition:</strong> ${data.weather.condition}</p>
+          <p><strong>Advice:</strong> ${data.advice}</p>
+          <p><strong>Humidity risk:</strong> ${data.humidityRisk}</p>
+          ${notes ? `<p><strong>Your notes:</strong> ${notes}</p>` : ''}
+          <p><small>Weather source: ${data.weather.source}</small></p>
+        `;
+        resultDiv.style.display = 'block';
+      } catch (error) {
+        resultDiv.innerHTML = `<h2>Error</h2><p>${error.message}</p>`;
+        resultDiv.style.display = 'block';
+        console.error(error);
+      }
+    });
+  </script>
+  <script src="./i18n.js"></script>
+</body>
+</html>

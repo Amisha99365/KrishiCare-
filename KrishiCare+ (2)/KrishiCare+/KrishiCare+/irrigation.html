@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KrishiCare+ | Irrigation Planner</title>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#0f1b2e;
+      --text:#e8eefc;
+      --muted:#a9b5d1;
+      --border:rgba(255,255,255,.10);
+      --primary:#22c55e;
+      --primary2:#16a34a;
+      --shadow: 0 20px 60px rgba(0,0,0,.45);
+      --radius: 18px;
+      --focus: 0 0 0 4px rgba(34,197,94,.18);
+      --bg-image: url("bg6.jpg");
+    }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+      color:var(--text);
+      display:grid;
+      place-items:center;
+      padding:24px;
+      position:relative;
+      overflow-x:hidden;
+      background: linear-gradient(180deg, #070b14, var(--bg));
+    }
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      background-image:
+        radial-gradient(1200px 700px at 20% 10%, rgba(34,197,94,.22), transparent 60%),
+        radial-gradient(1000px 600px at 85% 30%, rgba(59,130,246,.20), transparent 55%),
+        linear-gradient(180deg, #070b14, var(--bg)),
+        var(--bg-image);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      filter: saturate(1.05) contrast(1.05);
+      transform: scale(1.02);
+      z-index:-2;
+    }
+    body::after{
+      content:"";
+      position:fixed;
+      inset:0;
+      background:
+        radial-gradient(1000px 600px at 20% 10%, rgba(34,197,94,.20), transparent 60%),
+        radial-gradient(900px 500px at 85% 30%, rgba(59,130,246,.18), transparent 55%),
+        linear-gradient(180deg, rgba(7,11,20,.82), rgba(11,18,32,.90));
+      z-index:-1;
+    }
+    .wrap{ width:min(600px, 100%); display:block; }
+    .card{
+      border:1px solid var(--border);
+      background: rgba(15,27,46,.75);
+      backdrop-filter: blur(10px);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:24px;
+    }
+    .brand{ display:flex; align-items:center; justify-content:center; gap:10px; font-weight:800; letter-spacing:.2px; font-size:18px; margin-bottom:16px; }
+    .brand-logo{ width:44px; height:44px; border-radius:14px; border:1px solid var(--border); background-color: rgba(255,255,255,.04); box-shadow: 0 12px 30px rgba(0,0,0,.25); object-fit: cover; }
+    h2{ margin:0 0 6px; font-size:24px; }
+    .sub{ margin:0 0 18px; color:var(--muted); font-size:14px; }
+    form{ display:grid; gap:14px; }
+    label{ display:block; font-size:13px; color:var(--muted); margin:0 0 6px; }
+    .field{ width:100%; border:1px solid var(--border); background: rgba(255,255,255,.03); color:var(--text); padding:12px 12px; border-radius:14px; outline:none; transition: box-shadow .15s ease, border-color .15s ease; }
+    .field:focus{ border-color: rgba(34,197,94,.45); box-shadow: var(--focus); }
+    .btn{ width:100%; border:none; cursor:pointer; background: linear-gradient(135deg, var(--primary), var(--primary2)); color:#05210f; font-weight:800; padding:12px 14px; border-radius:14px; transition: transform .08s ease, filter .15s ease; margin-top:4px; }
+    .btn:active{ transform: translateY(1px); }
+    .btn:hover{ filter: brightness(1.03); }
+    .result{ margin-top:20px; padding:16px; background: rgba(255,255,255,.05); border-radius:14px; border:1px solid rgba(255,255,255,.08); }
+    .result h3{ margin:0 0 10px; font-size:18px; }
+    .result p{ margin:0 0 8px; }
+        .lang-bar{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-bottom:18px;
+    }
+    .lang-bar .lang-label{
+      white-space:nowrap;
+      color: var(--muted);
+      font-size:14px;
+    }
+@media (max-width:420px){ .card{ padding:18px; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="lang-bar">
+      <label for="langSelect" class="lang-label" data-i18n="common_language">Language</label>
+      <select id="langSelect" class="field" aria-label="Select language"></select>
+    </div>
+    <section class="card">
+      <div class="brand">
+        <img class="brand-logo" src="logo.png" alt="KrishiCare+ logo" onerror="this.remove(); this.parentElement.insertAdjacentHTML('afterbegin','<div class=&quot;brand-logo-fallback&quot; aria-hidden=&quot;true&quot;>K+</div>');" />
+        <div>KrishiCare+</div>
+      </div>
+      <img src="bg5.jpg" alt="Irrigation Planner Logo" class="logo" style="width: 50px; height: 50px; border-radius: 10px; margin: 10px auto; display: block;">
+      <h2>Irrigation Planner</h2>
+      <p class="sub">Enter your details to get personalized irrigation recommendations based on real-time weather data.</p>
+
+      <form id="irrigationForm">
+        <div>
+          <label for="location">Location (City)</label>
+          <input class="field" id="location" name="location" type="text" placeholder="e.g., Delhi" required />
+        </div>
+        <div>
+          <label for="crop">Crop Type</label>
+          <select class="field" id="crop" name="crop" required>
+            <option value="">Select Crop</option>
+            <option value="wheat">Wheat</option>
+            <option value="rice">Rice</option>
+            <option value="maize">Maize</option>
+            <option value="cotton">Cotton</option>
+            <option value="sugarcane">Sugarcane</option>
+            <option value="other">Other (specify below)</option>
+          </select>
+        </div>
+        <div id="customCropDiv" style="display: none;">
+          <label for="customCrop">Specify crop name</label>
+          <input class="field" id="customCrop" name="customCrop" type="text" placeholder="Enter crop name" />
+        </div>
+        <div>
+          <label for="soil">Soil Type</label>
+          <select class="field" id="soil" name="soil" required>
+            <option value="">Select Soil</option>
+            <option value="sandy">Sandy</option>
+            <option value="loamy">Loamy</option>
+            <option value="clay">Clay</option>
+            <option value="other">Other (specify below)</option>
+          </select>
+        </div>
+        <div id="customSoilDiv" style="display: none;">
+          <label for="customSoil">Specify soil type</label>
+          <input class="field" id="customSoil" name="customSoil" type="text" placeholder="Enter soil type" />
+        </div>
+        <div>
+          <label for="fieldSize">Field Size (acres)</label>
+          <input class="field" id="fieldSize" name="fieldSize" type="number" min="0.1" step="0.1" placeholder="e.g., 5" required />
+        </div>
+        <button class="btn" type="submit">Get Irrigation Plan</button>
+      </form>
+
+      <div id="result" class="result" style="display:none;"></div>
+    </section>
+  </main>
+
+  <script src="./i18n.js"></script>
+  <script>
+    const form = document.getElementById('irrigationForm');
+    const resultDiv = document.getElementById('result');
+    const cropSelect = document.getElementById('crop');
+    const soilSelect = document.getElementById('soil');
+    const customCropDiv = document.getElementById('customCropDiv');
+    const customSoilDiv = document.getElementById('customSoilDiv');
+    const customCropInput = document.getElementById('customCrop');
+    const customSoilInput = document.getElementById('customSoil');
+
+    // Handle custom crop input
+    cropSelect.addEventListener('change', function() {
+      if (this.value === 'other') {
+        customCropDiv.style.display = 'block';
+        customCropInput.required = true;
+      } else {
+        customCropDiv.style.display = 'none';
+        customCropInput.required = false;
+      }
+    });
+
+    // Handle custom soil input
+    soilSelect.addEventListener('change', function() {
+      if (this.value === 'other') {
+        customSoilDiv.style.display = 'block';
+        customSoilInput.required = true;
+      } else {
+        customSoilDiv.style.display = 'none';
+        customSoilInput.required = false;
+      }
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const location = document.getElementById('location').value.trim();
+      let crop = document.getElementById('crop').value;
+      let soil = document.getElementById('soil').value;
+      const fieldSize = parseFloat(document.getElementById('fieldSize').value);
+
+      if (crop === 'other') {
+        const customCrop = customCropInput.value.trim();
+        if (!customCrop) {
+          alert('Please specify the crop name.');
+          return;
+        }
+        crop = customCrop.toLowerCase();
+      }
+
+      if (soil === 'other') {
+        const customSoil = customSoilInput.value.trim();
+        if (!customSoil) {
+          alert('Please specify the soil type.');
+          return;
+        }
+        soil = customSoil.toLowerCase();
+      }
+
+      if (!location || !crop || !soil || isNaN(fieldSize)) {
+        alert('Please fill all fields correctly.');
+        return;
+      }
+
+      const payload = { location, crop, soil, fieldSize };
+
+      try {
+        const response = await fetch('/api/irrigation', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.message || 'Unable to get irrigation recommendation.');
+
+        resultDiv.innerHTML = `
+          <h3>Irrigation Recommendation</h3>
+          <p><strong>Location:</strong> ${data.location}</p>
+          <p><strong>Crop:</strong> ${data.crop}</p>
+          <p><strong>Current Temperature:</strong> ${data.weather.temp}°C</p>
+          <p><strong>Humidity:</strong> ${data.weather.humidity}%</p>
+          <p><strong>Wind Speed:</strong> ${data.weather.wind} m/s</p>
+          <p><strong>Estimated Evapotranspiration:</strong> ${data.evapotranspiration} mm/day</p>
+          <p><strong>Total Water Recommended:</strong> ${data.recommendedWaterLiters} liters</p>
+          <p><strong>Suggested Irrigation Time:</strong> ${data.recommendedHours} hours</p>
+          <p><strong>Weather source:</strong> ${data.weather.source}</p>
+          <p><em>Note: This is an estimate. Consult local experts for precise planning.</em></p>
+        `;
+        resultDiv.style.display = 'block';
+      } catch (error) {
+        resultDiv.innerHTML = `<h3>Error</h3><p>${error.message}</p>`;
+        resultDiv.style.display = 'block';
+        console.error(error);
+      }
+    });
+  </script>
+</body>
+</html>
